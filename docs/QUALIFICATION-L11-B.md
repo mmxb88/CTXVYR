@@ -1,0 +1,5 @@
+# L11-B — bounded lexical retrieval
+
+Run `python -B -m unittest -v tests.test_relevance` on synthetic fixtures in an isolated copy. Record source hashes, environment, exit status and resources. PC qualification needs exact admission under the existing guard and sequential queue. No previous suite needs rerunning for this targeted lot.
+
+Opt-in immutable in-memory index pinned to project, source generation, checkpoint, cursor, anchor and explicit UTC time. Full bounded initial scan; latest visible nonexpired roots (evidence is retrieved through references). Exact NFKC/casefold word matches; weight 2 for key, 1 for value; ties use key order. All bounded candidates are verified with L11-A before top-k, with proof closure and no silent candidate truncation. Rebuild on new checkpoint or time. Source remains trusted append-only. No semantic search, complete context, action authority, physical resource bound or LLM quality claim. Index is not persisted or incrementally updated. No external model, network or provider dependency.
