@@ -45,7 +45,7 @@ def audit_claim_support(session, *, caps):
     return _audit_claim_support(session, caps=caps)
 
 
-def _audit_claim_support(session, *, caps, snapshot=None):
+def _audit_claim_support(session, *, caps, snapshot=None, structured=False):
     if type(session) is not CognitiveSession or type(caps) is not SupportCaps:
         raise ValueError('explicit session and support caps required')
     pin = session.describe()
@@ -121,10 +121,11 @@ def _audit_claim_support(session, *, caps, snapshot=None):
         results.append(dict(id=e['id'], kind=e['kind'], status=status,
             matching_ids=matches, contrary_ids=contrary, other_ids=other,
             truth_verified=False))
-    payload = canonical(dict(schema='aco-claim-support-v1', **meta, as_of=at,
+    report = dict(schema='aco-claim-support-v1', **meta, as_of=at,
         resume_token=session.token, claims=results, truth_verified=False,
-        action_authorized=False, journal_write_authorized=False)).encode('ascii')
+        action_authorized=False, journal_write_authorized=False)
+    payload = canonical(report).encode('ascii')
     if len(payload) > caps.output_bytes:
         raise LimitExceeded('support output budget exceeded')
     session.describe()
-    return payload
+    return report if structured else payload

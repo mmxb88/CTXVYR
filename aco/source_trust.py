@@ -80,7 +80,7 @@ def audit_source_trust(session, *, policy, attestations, review_at, caps):
         review_at=review_at, caps=caps)
 
 
-def _audit_source_trust(session, *, policy, attestations, review_at, caps, snapshot=None):
+def _audit_source_trust(session, *, policy, attestations, review_at, caps, snapshot=None, structured=False):
     if (type(session) is not CognitiveSession or type(policy) is not TrustPolicy
             or type(caps) is not SupportCaps or type(attestations) is not tuple):
         raise ValueError('explicit session, policy, attestations and caps required')
@@ -146,11 +146,12 @@ def _audit_source_trust(session, *, policy, attestations, review_at, caps, snaps
             status = 'authenticated' if hmac.compare_digest(expected, att.mac) else 'invalid_mac'
         results.append(dict(id=ident, source=proof['source'], status=status,
                             key_id=att.key_id if att else None, truth_verified=False))
-    payload = canonical(dict(schema='aco-source-trust-v1', **meta, as_of=session.as_of,
+    report = dict(schema='aco-source-trust-v1', **meta, as_of=session.as_of,
         resume_token=session.token, policy_revision=policy.revision, review_at=review_at,
         evidence=results, truth_verified=False, action_authorized=False,
-        journal_write_authorized=False)).encode('ascii')
+        journal_write_authorized=False)
+    payload = canonical(report).encode('ascii')
     if len(payload) > caps.output_bytes:
         raise LimitExceeded('source trust output budget exceeded')
     session.describe()
-    return payload
+    return report if structured else payload

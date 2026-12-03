@@ -21,7 +21,7 @@ def audit_quarantine(session, *, policy, attestations, review_at, caps):
         review_at=review_at, caps=caps)[0]
 
 
-def _audit_quarantine(session, *, policy, attestations, review_at, caps, snapshot=None):
+def _audit_quarantine(session, *, policy, attestations, review_at, caps, snapshot=None, structured=False):
     if (type(session) is not CognitiveSession or type(policy) is not TrustPolicy
             or type(caps) is not SupportCaps):
         raise ValueError('explicit session, policy and caps required')
@@ -31,9 +31,9 @@ def _audit_quarantine(session, *, policy, attestations, review_at, caps, snapsho
         trust = json.loads(audit_source_trust(session, policy=policy,
             attestations=attestations, review_at=review_at, caps=caps))
     else:
-        support = json.loads(_audit_claim_support(session, caps=caps, snapshot=snapshot))
-        trust = json.loads(_audit_source_trust(session, policy=policy,
-            attestations=attestations, review_at=review_at, caps=caps, snapshot=snapshot))
+        support = _audit_claim_support(session, caps=caps, snapshot=snapshot, structured=True)
+        trust = _audit_source_trust(session, policy=policy,
+            attestations=attestations, review_at=review_at, caps=caps, snapshot=snapshot, structured=True)
     for report, schema in ((support, 'aco-claim-support-v1'),
                            (trust, 'aco-source-trust-v1')):
         if (report.get('schema') != schema or any(report.get(k) != pin[k]
@@ -80,16 +80,17 @@ def _audit_quarantine(session, *, policy, attestations, review_at, caps, snapsho
         claims.append(dict(id=claim['id'], kind=claim['kind'],
             disposition='quarantined' if reasons else 'direct_review_candidate',
             reasons=reasons, untrusted_direct=untrusted, truth_verified=False))
-    payload = canonical(dict(schema='aco-claim-quarantine-v1',
+    report = dict(schema='aco-claim-quarantine-v1',
         **{k: pin[k] for k in ('project', 'checkpoint', 'cursor', 'as_of', 'resume_token')},
         policy_revision=policy.revision, review_at=review_at, claims=claims,
         transitive_authentication_verified=False, retrieval_filtered=False,
         truth_verified=False, action_authorized=False,
-        journal_write_authorized=False)).encode('ascii')
+        journal_write_authorized=False)
+    payload = canonical(report).encode('ascii')
     if len(payload) > caps.output_bytes:
         raise LimitExceeded('quarantine output budget exceeded')
     session.describe()
-    return payload, trust
+    return (report if structured else payload), trust
 
 
 def audit_transitive_quarantine(session, *, policy, attestations, review_at, caps):
@@ -98,6 +99,11 @@ def audit_transitive_quarantine(session, *, policy, attestations, review_at, cap
     Opt-in read-only report. Existing direct audit remains unchanged. Each
     stage has explicit caps; no truth inference or retrieval enforcement.
     """
+    return _audit_transitive_quarantine(session, policy=policy, attestations=attestations,
+        review_at=review_at, caps=caps)
+
+
+def _audit_transitive_quarantine(session, *, policy, attestations, review_at, caps, structured=False):
     if (type(session) is not CognitiveSession or type(policy) is not TrustPolicy
             or type(caps) is not SupportCaps):
         raise ValueError('explicit session, policy and caps required')
@@ -109,9 +115,8 @@ def audit_transitive_quarantine(session, *, policy, attestations, review_at, cap
     state, latest = _prefix(meta, history, session.as_of)
     # Private, synchronous snapshot only. Never cache across calls or phases.
     # All stages retain their independent visit/output budgets and pin checks.
-    raw, trust = _audit_quarantine(session, policy=policy, attestations=attestations,
-        review_at=review_at, caps=caps, snapshot=(meta, history, state, latest))
-    direct = json.loads(raw)
+    direct, trust = _audit_quarantine(session, policy=policy, attestations=attestations,
+        review_at=review_at, caps=caps, snapshot=(meta, history, state, latest), structured=True)
     session.describe()
     remaining = caps.visits
 
@@ -165,10 +170,11 @@ def audit_transitive_quarantine(session, *, policy, attestations, review_at, cap
         claims.append(dict(c, reasons=reasons, blocked_dependencies=blocked,
             closure_authenticated=bool(e['evidence']) and not blocked,
             disposition='quarantined' if reasons else 'closure_review_candidate'))
-    payload = canonical(dict(direct, schema='aco-transitive-quarantine-v1',
+    report = dict(direct, schema='aco-transitive-quarantine-v1',
         claims=claims, evidence=evidence, transitive_authentication_verified=False,
-        closure_authentication_evaluated=True)).encode('ascii')
+        closure_authentication_evaluated=True)
+    payload = canonical(report).encode('ascii')
     if len(payload) > caps.output_bytes:
         raise LimitExceeded('transitive quarantine output budget exceeded')
     session.describe()
-    return payload
+    return report if structured else payload

@@ -1,9 +1,8 @@
 """Opt-in fail-closed admission of a complete model context, not truth inference."""
-import json
 from dataclasses import dataclass, field
 
 from .bounded import LimitExceeded
-from .claim_quarantine import audit_transitive_quarantine
+from .claim_quarantine import _audit_transitive_quarantine
 from .claim_support import SupportCaps
 from .graph_checks import checkpoint
 from .journal import Conflict, instant
@@ -37,8 +36,8 @@ def admit(session, context, trust):
     pin = session.describe()
     if any(context.get(k) != pin[k] for k in ('project','checkpoint','cursor','as_of')):
         raise Conflict('trust context pin mismatch')
-    report = json.loads(audit_transitive_quarantine(session, policy=trust.policy,
-        attestations=trust.attestations, review_at=trust.review_at, caps=trust.caps))
+    report = _audit_transitive_quarantine(session, policy=trust.policy,
+        attestations=trust.attestations, review_at=trust.review_at, caps=trust.caps, structured=True)
     if (report.get('schema') != 'aco-transitive-quarantine-v1'
             or any(report.get(k) != pin[k] for k in ('project','checkpoint','cursor','as_of','resume_token'))
             or report.get('policy_revision') != trust.policy.revision
