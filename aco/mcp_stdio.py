@@ -1,0 +1,181 @@
+"""Minimal handshake-era MCP stdio adapter over one host-owned read SDK session."""
+import json
+import sqlite3
+from copy import deepcopy
+from dataclasses import dataclass
+
+from .bounded import LimitExceeded, _positive
+from .journal import Conflict, canonical
+from .logic import LogicCaps
+from .logic_reviews import ReviewPolicy
+from .retrieval import RetrievalCaps
+from .sdk import CognitiveSession
+
+VERSION = '2025-06-18'
+
+
+@dataclass(frozen=True)
+class WireCaps:
+    request_bytes: int
+    response_bytes: int
+    messages: int
+
+    def __post_init__(self):
+        for k in ('request_bytes', 'response_bytes', 'messages'):
+            _positive(k, getattr(self, k))
+        if self.response_bytes < 256:
+            raise ValueError('response budget too small for errors')
+
+
+def _unique(pairs):
+    result = {}
+    for k, v in pairs:
+        if k in result:
+            raise ValueError('duplicate JSON member')
+        result[k] = v
+    return result
+
+
+def _bad_constant(_):
+    raise ValueError('nonfinite JSON number')
+
+
+def _error(ident, code, message):
+    return dict(jsonrpc='2.0', id=ident, error=dict(code=code, message=message))
+
+
+def _result(ident, value):
+    return dict(jsonrpc='2.0', id=ident, result=value)
+
+
+def _tool_result(value, failed=False):
+    return dict(content=[dict(type='text', text=canonical(value))], isError=failed)
+
+
+class StdioServer:
+    """Single connection, one project/session; all engine limits host-owned.
+
+    No paths, project, time, rules, writes or credentials accepted from client.
+    Only a subset of MCP 2025-06-18; no concurrency, remote transport or auth.
+    """
+    def __init__(self, session, *, wire, retrieval, logic, stability_options,
+                 inspection_bytes, review_policy=None):
+        if type(session) is not CognitiveSession or type(wire) is not WireCaps:
+            raise ValueError('explicit session and wire caps required')
+        if type(retrieval) is not RetrievalCaps or type(logic) is not LogicCaps:
+            raise ValueError('explicit engine caps required')
+        if review_policy is not None and type(review_policy) is not ReviewPolicy:
+            raise ValueError('invalid review policy')
+        _positive('inspection_bytes', inspection_bytes)
+        self.session, self.wire = session, wire
+        self.retrieval, self.logic, self.review_policy = retrieval, logic, review_policy
+        self.stability_options = deepcopy(stability_options)
+        self.inspection_bytes = inspection_bytes
+        self.phase = 'new'
+        self.tools = [dict(name=name, description=description,
+            inputSchema=dict(type='object', properties=props, required=list(props),
+                             additionalProperties=False),
+            annotations=dict(readOnlyHint=True, destructiveHint=False, openWorldHint=False))
+            for name, description, props in (
+                ('describe', 'Describe the pinned advisory cognitive session.', {}),
+                ('lookup', 'Retrieve exact knowledge keys and current evidence.',
+                 {'keys': dict(type='array', items=dict(type='string', minLength=1),
+                               maxItems=retrieval.keys)}),
+                ('audit', 'Audit explicit rules and contradictions; not truth.', {}),
+                ('inspect', 'Combine stability and logic diagnostics; not authorization.', {}))]
+
+    def handle(self, raw):
+        if len(raw) > self.wire.request_bytes:
+            return _error(None, -32600, 'Request too large')
+        try:
+            obj = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique,
+                             parse_constant=_bad_constant)
+        except (ValueError, UnicodeError, RecursionError):
+            return _error(None, -32700, 'Parse error')
+        if type(obj) is not dict or obj.get('jsonrpc') != '2.0' or type(obj.get('method')) is not str:
+            return _error(None, -32600, 'Invalid request')
+        ident = obj.get('id')
+        notification = 'id' not in obj
+        if not notification and (type(ident) not in (str, int) or
+                (type(ident) is str and len(ident) > 64) or
+                (type(ident) is int and abs(ident) > 2**53-1)):
+            return _error(None, -32600, 'Invalid request ID')
+        params = obj.get('params', {})
+        method = obj['method']
+        if notification:
+            if method == 'notifications/initialized' and self.phase == 'initializing' and params == {}:
+                self.phase = 'ready'
+            return None
+        if type(params) is not dict:
+            return _error(ident, -32602, 'Invalid params')
+        if method == 'initialize':
+            if self.phase != 'new':
+                return _error(ident, -32600, 'Already initialized')
+            info = params.get('clientInfo')
+            if (type(params.get('protocolVersion')) is not str or
+                type(params.get('capabilities')) is not dict or type(info) is not dict or
+                any(type(info.get(k)) is not str for k in ('name','version'))):
+                return _error(ident, -32602, 'Invalid initialize params')
+            self.phase = 'initializing'
+            return _result(ident, dict(protocolVersion=VERSION, capabilities={'tools': {}},
+                serverInfo=dict(name='ai-context-optimizer', version='0.1')))
+        if method == 'ping':
+            return _result(ident, {})
+        if self.phase != 'ready':
+            return _error(ident, -32002, 'Not initialized')
+        if method == 'tools/list':
+            if set(params) - {'_meta'}:
+                return _error(ident, -32602, 'Invalid list params')
+            return _result(ident, dict(tools=self.tools))
+        if method != 'tools/call':
+            return _error(ident, -32601, 'Method not found')
+        name, args = params.get('name'), params.get('arguments', {})
+        if set(params) - {'name','arguments','_meta'} or type(name) is not str or type(args) is not dict:
+            return _error(ident, -32602, 'Invalid tool params')
+        if name not in ('describe','lookup','audit','inspect'):
+            return _error(ident, -32602, 'Unknown tool')
+        if name == 'lookup':
+            keys = args.get('keys')
+            if set(args) != {'keys'} or type(keys) is not list or len(keys) > self.retrieval.keys or any(type(k) is not str or not k.strip() for k in keys):
+                return _error(ident, -32602, 'Invalid lookup keys')
+        elif args:
+            return _error(ident, -32602, 'Unexpected arguments')
+        try:
+            if name == 'describe':
+                value = self.session.describe()
+            elif name == 'lookup':
+                value = json.loads(self.session.lookup(keys=keys,caps=self.retrieval))
+            elif name == 'audit':
+                value = json.loads(self.session.audit(caps=self.logic,review_policy=self.review_policy))
+            else:
+                value = json.loads(self.session.inspect(stability_options=deepcopy(self.stability_options),
+                    logic_caps=self.logic,review_policy=self.review_policy,output_bytes=self.inspection_bytes))
+            return _result(ident, _tool_result(value))
+        except LimitExceeded:
+            return _result(ident, _tool_result({'error':'budget_exceeded'}, True))
+        except (Conflict, ValueError, sqlite3.Error, RecursionError):
+            return _result(ident, _tool_result({'error':'cognitive_read_refused'}, True))
+
+    def serve(self, reader, writer):
+        """Binary streams (e.g. sys.stdin.buffer/stdout.buffer), one line/message.
+
+        Oversized or unterminated input closes the connection without draining
+        unbounded input. No logs on stdout. No hard CPU/time or memory guarantee.
+        """
+        for _ in range(self.wire.messages):
+            raw = reader.readline(self.wire.request_bytes + 1)
+            if not raw:
+                return
+            if len(raw) > self.wire.request_bytes or not raw.endswith(b'\n'):
+                return
+            reply = self.handle(raw)
+            if reply is None:
+                continue
+            data = canonical(reply).encode('ascii') + b'\n'
+            if len(data) > self.wire.response_bytes:
+                # Stop rather than let a failed handshake or partial result escape.
+                data = canonical(_error(reply.get('id'), -32000, 'Response too large')).encode('ascii') + b'\n'
+                if len(data) <= self.wire.response_bytes:
+                    writer.write(data); writer.flush()
+                return
+            writer.write(data); writer.flush()
