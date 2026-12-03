@@ -66,6 +66,54 @@ def _bad_constant(value):
     raise ValueError('nonfinite JSON constant')
 
 
+def _request_data(request, caps):
+    """Check both message layers; digest is equality, not authentication."""
+    if type(request) is not ModelRequest or type(caps) is not ExchangeCaps:
+        raise ValueError('host request and caps required')
+    if type(request.body) is not bytes:
+        raise Conflict('host request must be bytes')
+    if len(request.body) > caps.request_bytes:
+        raise LimitExceeded('model request exceeds byte budget')
+    try:
+        outer = json.loads(request.body.decode('ascii'), object_pairs_hook=_unique,
+                           parse_constant=_bad_constant)
+        if type(outer) is not dict or set(outer) != {'messages'}:
+            raise ValueError('invalid message envelope')
+        messages = outer['messages']
+        if type(messages) is not list or len(messages) != 2:
+            raise ValueError('two messages required')
+        system, user = messages
+        if (system != dict(role='system', content=_INSTRUCTION) or type(user) is not dict
+                or set(user) != {'role', 'content'} or user['role'] != 'user'
+                or type(user['content']) is not str):
+            raise ValueError('invalid message roles or instructions')
+        data = json.loads(user['content'], object_pairs_hook=_unique, parse_constant=_bad_constant)
+        if (type(data) is not dict or set(data) != {'schema','resume_token','question','context','request_id'}
+                or data['schema'] != 'aco-model-input-v1' or data['resume_token'] != request.resume_token
+                or data['request_id'] != request.request_id or canonical(data) != user['content']
+                or canonical(outer).encode('ascii') != request.body):
+            raise ValueError('invalid request payload')
+        data.pop('request_id')
+        if digest(data) != request.request_id:
+            raise ValueError('request digest mismatch')
+        nonempty(data['question'])
+        question_bytes = len(data['question'].encode('utf-8'))
+        c = data['context']
+        if (type(c) is not dict or c.get('schema') != 'aco-hierarchy-v1'
+                or c.get('action_authorized') is not False or c.get('complete_context') is not False
+                or any(k not in c for k in ('project','checkpoint','cursor','as_of'))):
+            raise ValueError('invalid context identity or flags')
+        for level in ('immediate','working','retrieved'):
+            if type(c[level]) is not list or any(type(e) is not dict or type(e.get('id')) is not str
+                                                  for e in c[level]):
+                raise ValueError('invalid context entries')
+    except (ValueError, KeyError, TypeError, RecursionError) as exc:
+        raise Conflict('invalid host request') from exc
+    if question_bytes > caps.text_bytes:
+        raise LimitExceeded('question exceeds text budget')
+    return system['content'], user['content'], data
+
+
 def validate(session, request, response, *, caps):
     """Return advisory proposals with checked reference IDs, not verified facts.
 
@@ -76,15 +124,15 @@ def validate(session, request, response, *, caps):
     if (type(session) is not CognitiveSession or type(request) is not ModelRequest
             or type(caps) is not ExchangeCaps or type(response) is not bytes):
         raise ValueError('explicit session, host request, bytes and caps required')
-    session.describe()
+    pin = session.describe()
     if request.resume_token != session.token:
         raise Conflict('request belongs to another session')
-    if len(request.body) > caps.request_bytes or len(response) > caps.response_bytes:
+    if len(response) > caps.response_bytes:
         raise LimitExceeded('exchange byte budget exceeded')
-    data = json.loads(json.loads(request.body)['messages'][1]['content'])
-    if data.pop('request_id') != request.request_id or digest(data) != request.request_id or data['resume_token'] != session.token:
-        raise Conflict('request integrity mismatch')
+    _, _, data = _request_data(request, caps)
     context = data['context']
+    if any(context[k] != pin[k] for k in ('project','checkpoint','cursor','as_of')):
+        raise Conflict('request context pin mismatch')
     allowed = {e['id'] for level in ('immediate', 'working', 'retrieved') for e in context[level]}
     try:
         result = json.loads(response.decode('utf-8'), object_pairs_hook=_unique, parse_constant=_bad_constant)

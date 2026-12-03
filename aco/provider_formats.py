@@ -2,9 +2,8 @@
 import json
 
 from .bounded import LimitExceeded, _positive
-from .journal import Conflict, canonical, digest
-from .model_adapter import (ExchangeCaps, ModelRequest, _INSTRUCTION, _bad_constant,
-                            _unique, validate)
+from .journal import Conflict, canonical
+from .model_adapter import _bad_constant, _request_data, _unique, validate
 
 FORMATS = ('chat_completions', 'anthropic_messages', 'gemini_generate_content')
 
@@ -25,22 +24,8 @@ def _parse(raw, budget):
 
 
 def _request(request, caps):
-    if type(request) is not ModelRequest or type(caps) is not ExchangeCaps:
-        raise ValueError('host request and caps required')
-    obj = _parse(request.body, caps.request_bytes)
-    try:
-        messages = obj['messages']
-        system, user = messages
-        if (set(obj) != {'messages'} or system != dict(role='system', content=_INSTRUCTION)
-                or set(user) != {'role', 'content'} or user['role'] != 'user'):
-            raise Conflict('unexpected host message envelope')
-        data = _parse(user['content'].encode('utf-8'), caps.request_bytes)
-        if (data.pop('request_id') != request.request_id or digest(data) != request.request_id
-                or data['resume_token'] != request.resume_token):
-            raise Conflict('host request integrity mismatch')
-    except (KeyError, TypeError, AttributeError, UnicodeError, ValueError) as exc:
-        raise Conflict('invalid host request') from exc
-    return system['content'], user['content']
+    system, user, _ = _request_data(request, caps)
+    return system, user
 
 
 def encode_request(provider, request, *, model, max_output_tokens, caps):

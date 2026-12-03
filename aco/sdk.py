@@ -63,9 +63,15 @@ class CognitiveSession:
     def _read(self, operation, schemas, **options):
         self._check()
         raw = operation(self.journal, as_of=self.as_of, **options)
-        result = json.loads(raw)
-        if (type(raw) is not bytes or canonical(result).encode('ascii') != raw
-                or result.get('schema') not in schemas
+        try:
+            if type(raw) is not bytes:
+                raise ValueError('report must be bytes')
+            result = json.loads(raw)
+            if type(result) is not dict or canonical(result).encode('ascii') != raw:
+                raise ValueError('report must be a canonical object')
+        except (ValueError, RecursionError) as exc:
+            raise Conflict('invalid SDK child report') from exc
+        if (result.get('schema') not in schemas
                 or any(result.get(k) != v or k not in result for k,v in self._meta().items())
                 or result.get('action_authorized') is not False
                 or result.get('truth_verified', False) is not False):
