@@ -8,6 +8,7 @@ import sqlite3
 from pathlib import Path
 
 from .bounded import LimitExceeded, _positive
+from .cache_checks import checked_object, checked_pin
 from .graph_checks import checkpoint
 from .incremental import _source
 from .journal import Conflict, canonical, digest, instant
@@ -33,15 +34,18 @@ def _connect(path, source):
 def _state(db, project, source, at):
     row = db.execute('SELECT body,sha FROM disk_meta_v1 WHERE project=?', (project,)).fetchone()
     if row is None:
+        if db.execute('SELECT 1 FROM disk_post_v1 WHERE project=? LIMIT 1', (project,)).fetchone():
+            raise Conflict('orphaned disk postings; use fresh cache')
         return dict(project=project, source=source, at=at, pin=[0,None,0,None], postings=0)
     body, sha = row
-    state = json.loads(body)
-    if canonical(state) != body or digest(state) != sha:
-        raise Conflict('disk metadata integrity mismatch')
-    if (state['project'],state['source'],state['at']) != (project,source,at):
+    state = checked_object(body, sha, {'project','source','at','pin','postings'})
+    checked_pin(state['pin'])
+    if (state['project'],canonical(state['source']),state['at']) != (project,canonical(source),at):
         raise Conflict('source or time mismatch; use fresh cache')
     if type(state['postings']) is not int or state['postings'] < 0:
         raise Conflict('invalid posting count')
+    if bool(state['postings']) != bool(db.execute('SELECT 1 FROM disk_post_v1 WHERE project=? LIMIT 1', (project,)).fetchone()):
+        raise Conflict('posting presence disagrees with metadata')
     return state
 
 
@@ -125,7 +129,10 @@ class _DiskPostings:
         self.db,self.project = db,project
 
     def get(self, term, default):
-        return self.db.execute('SELECT key,weight FROM disk_post_v1 WHERE project=? AND term=? ORDER BY key',(self.project,term))
+        for key, weight in self.db.execute('SELECT key,weight FROM disk_post_v1 WHERE project=? AND term=? ORDER BY key',(self.project,term)):
+            if type(key) is not str or not key.strip() or type(weight) is not int or weight not in (1,2,3):
+                raise Conflict('invalid disk posting')
+            yield key, weight
 
 
 def find(path, journal, *, source_epoch, as_of, query, limit, caps, retrieval_caps):

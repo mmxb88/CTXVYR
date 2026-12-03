@@ -1,10 +1,10 @@
 """Persistent lexical snapshots (L11-C1); trusted local cache, not authority."""
-import json
 import sqlite3
 from pathlib import Path
 from types import MappingProxyType
 
 from .bounded import LimitExceeded, _positive
+from .cache_checks import checked_object, checked_pin
 from .graph_checks import checkpoint
 from .incremental import _source
 from .journal import Conflict, canonical, digest, instant
@@ -101,14 +101,28 @@ def load_index(path, journal, *, source_epoch, as_of, max_bytes, max_postings):
         if meta[1] != 64:
             raise Conflict('invalid cache digest')
         body, sha = db.execute('SELECT body,sha FROM lexical_cache_v1 WHERE project=?', (journal.project,)).fetchone()
-        data = json.loads(body)
-        if canonical(data) != body or digest(data) != sha or data.get('schema') != 'aco-lexical-cache-v1':
-            raise Conflict('cache integrity mismatch')
-        if (data['project'], tuple(data['source']), data['as_of'], tuple(data['pin'])) != identity:
+        data = checked_object(body, sha, {'schema','project','source','as_of','pin',
+                                         'postings','decoded_rows','input_bytes'})
+        pin = checked_pin(data['pin'])
+        if (data['schema'] != 'aco-lexical-cache-v1' or
+                (data['project'], canonical(data['source']), data['as_of'], pin) !=
+                (identity[0], canonical(identity[1]), identity[2], identity[3])):
             raise Conflict('stale or foreign index')
+        if type(data['postings']) is not dict:
+            raise Conflict('invalid cached postings')
+        checked, count = {}, 0
+        for term, pairs in data['postings'].items():
+            checkpoint()
+            if type(pairs) is not list:
+                raise Conflict('invalid cached posting list')
+            count += len(pairs)
+            if count > max_postings:
+                raise LimitExceeded('cache postings exceeded')
+            if any(type(p) is not list or len(p) != 2 for p in pairs):
+                raise Conflict('invalid cached posting pair')
+            checked[term] = tuple(tuple(p) for p in pairs)
         index = LexicalIndex(identity[0], identity[1], as_of, identity[3],
-            MappingProxyType({k: tuple(tuple(p) for p in v) for k,v in data['postings'].items()}),
-            data['decoded_rows'], data['input_bytes'])
+            MappingProxyType(checked), data['decoded_rows'], data['input_bytes'])
         if _encode(index, max_postings) != data:
             raise Conflict('cache structure mismatch')
         checkpoint()
