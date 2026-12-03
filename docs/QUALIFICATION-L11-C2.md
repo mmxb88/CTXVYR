@@ -1,0 +1,5 @@
+# L11-C2 — incremental disk postings
+
+Run `python -B -m unittest -v tests.test_disk_index` only, synthetic fixtures, no external access. Record exact patch/tree, versions, elapsed time and RSS. PC qualification still requires the existing local guard.
+
+Fixed observation time and caller-controlled source epoch; change either with a new cache. Source and cache are trusted, distinct SQLite databases. The index follows the committed source cursor, updates postings by key and rejects stale pins, including empty checkpoints. Search streams matching posting rows into the L11-B bounded ranker and rechecks proofs via L11-A. New revisions at the fixed time replace their postings atomically; future revisions do not remove visible terms. Delta row/input and inserted/total posting limits are explicit; a delta exceeding them rolls back in full, not fractionated. Metadata has a checksum; postings are trusted, not independently authenticated. No physical file size/CPU/RAM ceiling, automatic time advance, full source integrity, semantic search or LLM-quality claim.
