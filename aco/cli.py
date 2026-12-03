@@ -5,7 +5,8 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
-from .journal import Journal, instant
+from .config import FIELDS, MAX_CONFIG_BYTES, checked, load
+from .journal import Journal, canonical, instant
 from .logic import LogicCaps
 from .mcp_stdio import StdioServer, WireCaps
 from .retrieval import RetrievalCaps
@@ -18,12 +19,28 @@ def main(argv=None):
                         version='%(prog)s ' + version('ai-context-optimizer'))
     subs = parser.add_subparsers(dest='command', required=True)
     mcp = subs.add_parser('mcp', help='serve one existing project over local stdio')
-    mcp.add_argument('--root', type=Path, required=True)
-    mcp.add_argument('--project', required=True)
-    mcp.add_argument('--source-epoch', required=True)
-    mcp.add_argument('--as-of', required=True)
+    mcp.add_argument('--config', type=Path)
+    config = subs.add_parser('config', help='print a local session configuration')
+    for command in (mcp, config):
+        for field in sorted(FIELDS):
+            command.add_argument('--' + field.replace('_', '-'), required=command is config)
     args = parser.parse_args(argv)
     try:
+        fields = {key: getattr(args, key) for key in FIELDS}
+        if args.command == 'config':
+            raw = canonical(checked(dict(schema='aco-local-v1', **fields)))
+            if len(raw) + 1 > MAX_CONFIG_BYTES:
+                raise ValueError('configuration too large')
+            print(raw)
+            return 0
+        if args.config is not None:
+            if any(value is not None for value in fields.values()):
+                raise ValueError('configuration and explicit flags are mutually exclusive')
+            for key, value in load(args.config).items():
+                if key in FIELDS:
+                    setattr(args, key, value)
+        elif any(value is None for value in fields.values()):
+            raise ValueError('all session fields required')
         instant(args.as_of)
         with Journal.open_readonly(args.root, args.project) as journal:
             session = CognitiveSession(journal, args.source_epoch, args.as_of)
