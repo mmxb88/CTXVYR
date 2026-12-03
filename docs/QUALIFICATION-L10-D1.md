@@ -1,0 +1,5 @@
+# L10-D1 — passive PSI admission and hysteresis
+
+Run only `python -m unittest -v tests.test_pressure` on synthetic fixtures in an isolated copy. Record exit, time, RSS and exact source identities. No prior suite or real system mutation. PC qualification requires existing guard admission.
+
+Explicit trusted PSI directory: `/proc/pressure` for host metrics or a cgroup directory for its `cpu.pressure` and `memory.pressure`. Read only `some avg10`, in hundredths of a percent, bounded to 1024 bytes per file. Explicit thresholds, freshness and span limits; CLOCK_BOOTTIME by default for the reader, same clock required for admission. Missing, malformed, overlapping, repeated or stale observations suspend. Immediate escalation; consecutive distinct low observations recover one level at a time. Restart begins suspended. Only rows and input bytes shrink; state and logical limits stay intact. No action authorization. Caller serializes the gate and selects the same trusted scope throughout. No hard CPU/RAM bound, no mid-slice cancellation, no calibrated thresholds or real PSI qualification. Exceptions from the engine propagate; no automatic retry.
