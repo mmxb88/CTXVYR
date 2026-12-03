@@ -74,7 +74,7 @@ class ProjectionStabilityTests(unittest.TestCase):
                 v=self.u._snapshot(('A','job'),state,self.caps,journal=self.j)
         finally: self.j._db.set_trace_callback(None)
         self.assertEqual(v['checkpoint'],'base')
-        reads=[q for q in trace if q.startswith('SELECT id,business_key,version,body,sha256 FROM events WHERE seq=')]
+        reads=[q for q in trace if q.startswith('SELECT e.id,e.business_key,e.version,e.body,e.sha256,')]
         self.assertEqual(len(reads),6)
         self.assertEqual({e['id'] for e in v['current']},{'p1','o1','a1','b1','f1','h1'})
         with self.assertRaises(Conflict): self.result()

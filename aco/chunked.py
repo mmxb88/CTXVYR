@@ -15,6 +15,11 @@ from .graph_checks import checkpoint as _graph_checkpoint
 from .journal import Conflict, canonical, _decode_body, instant, nonempty
 
 
+_SOURCE_REVISION = """SELECT e.id,e.business_key,e.version,e.body,e.sha256,
+    n.seq,json_extract(n.body,'$.at') FROM events AS e
+    LEFT JOIN events AS n ON n.business_key=e.business_key AND n.version=?
+    WHERE e.seq=?"""
+
 @dataclass(frozen=True)
 class SliceCaps:
     rows: int
@@ -224,23 +229,21 @@ class ChunkedProjection:
                 if isinstance(exc, (Conflict, LimitExceeded)):
                     raise
                 raise Conflict('invalid projection event') from exc
-            if source_db is not None and source_db.execute(
-                    'SELECT id,business_key,version,body,sha256 FROM events WHERE seq=?', (seq,)).fetchone() != (
-                        event['id'], k, event['version'], body, sha):
-                raise Conflict('projection row differs from source')
-            if source_db is not None and event['version'] < 2**63-1:
+            if source_db is not None:
+                # Combine the two indexed probes in one SQLite statement.
+                # Bind NULL at the signed integer boundary to avoid overflow.
+                next_version = event['version'] + 1 if event['version'] < 2**63-1 else None
+                source = source_db.execute(_SOURCE_REVISION, (next_version, seq)).fetchone()
+                if source is None or source[:5] != (event['id'], k, event['version'], body, sha):
+                    raise Conflict('projection row differs from source')
                 # Journal._append guarantees monotonic time and consecutive
-                # revisions per key. One successor suffices, even with a future
-                # suffix or later checkpoints. Expiry is deliberately ignored.
-                successor = source_db.execute(
-                    "SELECT seq,json_extract(body,'$.at') FROM events "
-                    'WHERE business_key=? AND version=?', (k, event['version']+1)).fetchone()
-                if successor is not None and successor[0] <= target:
+                # revisions per key. Expiry is deliberately ignored.
+                if source[5] is not None and source[5] <= target:
                     try:
-                        instant(successor[1])
+                        instant(source[6])
                     except (ValueError, TypeError) as exc:
                         raise Conflict('invalid successor timestamp') from exc
-                    if successor[1] <= at:
+                    if source[6] <= at:
                         raise Conflict('projection contains superseded visible revision')
             compact.append(event)
             last = seq

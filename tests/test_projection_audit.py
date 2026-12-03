@@ -86,6 +86,7 @@ class ProjectionAuditTests(unittest.TestCase):
         self.prepare(); trace=[]; self.j._db.set_trace_callback(trace.append)
         try: self.result()
         finally: self.j._db.set_trace_callback(None)
-        self.assertEqual(sum('WHERE business_key=' in q and 'json_extract' in q for q in trace),6)
-        plan=self.j._db.execute("EXPLAIN QUERY PLAN SELECT seq,json_extract(body,'$.at') FROM events WHERE business_key=? AND version=?",('goal',2)).fetchall()
+        self.assertEqual(sum('LEFT JOIN events AS n' in q and 'json_extract' in q for q in trace),6)
+        from aco.chunked import _SOURCE_REVISION
+        plan=self.j._db.execute("EXPLAIN QUERY PLAN "+_SOURCE_REVISION,(2,2)).fetchall()
         self.assertTrue(any('INDEX' in row[3] and 'SEARCH' in row[3] for row in plan))

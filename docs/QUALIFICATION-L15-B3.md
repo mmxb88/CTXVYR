@@ -1,0 +1,5 @@
+# L15-B3 — indexed projection source checks
+
+Combine membership and immediate successor lookup in one SELECT with an indexed LEFT JOIN. The original exact source comparison and visible-revision rejection remain; the signed SQLite integer boundary binds NULL rather than overflowing. Existing trusted append-only lineage assumption and optional completeness audit remain unchanged. No schema migration.
+
+Run `python -B -m unittest -v tests.test_sqlite_efficiency tests.test_projection_audit.ProjectionAuditTests.test_indexed_successor_cost tests.test_projection_stability.ProjectionStabilityTests.test_indexed_comparison_and_historical_pin`. Five new cases plus two explicitly affected historical SQL instrumentation cases. The paired reference adapter performs the former separate statements on the same pinned snapshot; compare exact rows and count statements, not index probes or physical I/O. Check query plan uses primary key and existing unique key/version index. No full regression, latency or RAM improvement claim. Synthetic fixtures only; no real-model calls or PC qualification.
