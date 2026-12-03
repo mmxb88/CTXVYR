@@ -1,0 +1,5 @@
+# L15-B1 — canonical event decode optimization
+
+Run only `python -B -m unittest -v tests.test_decode_efficiency`. The seven targeted tests cover value and byte parity, malformed or noncanonical input, bad digests and evidence, idempotent writes, metadata validation, integrated context parity, and serialization counts. Keep canonical equality before hashing the existing ASCII body; the public normalization roundtrip for caller-owned objects remains unchanged. No source membership, successor, budget, transaction, or evidence validation is removed.
+
+The paired CPU microbenchmark compares the exact previous decode algorithm to the new one on 2,048 in-memory synthetic hypothesis rows, five alternating-order repetitions. Report process CPU medians and all samples, not a universal speedup; no timing threshold. The count test excludes evidence payload hashing (still performed). Both arms materialize the same decoded list. This is not end-to-end SQLite throughput, a physical memory improvement measurement, full regression qualification, PC qualification, or model inference. Cache formats and stored checksums are unchanged.

@@ -12,7 +12,7 @@ from .bounded import LimitExceeded, _positive
 from .incremental import _source
 from .cache_checks import checked_pin
 from .graph_checks import checkpoint as _graph_checkpoint
-from .journal import Conflict, canonical, digest, instant, nonempty, normalize
+from .journal import Conflict, canonical, _decode_body, instant, nonempty
 
 
 @dataclass(frozen=True)
@@ -214,8 +214,8 @@ class ChunkedProjection:
                 total += actual
                 if total > max_state_bytes or len(compact) >= max_entries:
                     raise LimitExceeded('compact view exceeds budget')
-                event = normalize(json.loads(body))
-                if (event['key'] != k or canonical(event) != body or digest(event) != sha or
+                event = _decode_body(body, sha)
+                if (event['key'] != k or
                         event['at'] > at or cost != actual):
                     raise Conflict('staged row integrity mismatch')
             except (TypeError, UnicodeError, RecursionError) as exc:

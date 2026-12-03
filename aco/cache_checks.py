@@ -1,7 +1,7 @@
 """Structural checks for trusted lexical caches; not cryptographic authentication."""
 import json
 
-from .journal import Conflict, canonical, digest
+from .journal import Conflict, canonical, _digest_body
 
 
 def checked_object(body, sha, fields):
@@ -10,7 +10,7 @@ def checked_object(body, sha, fields):
             raise ValueError('text required')
         value = json.loads(body)
         if (type(value) is not dict or set(value) != fields or
-                canonical(value) != body or digest(value) != sha):
+                canonical(value) != body or _digest_body(body) != sha):
             raise ValueError('invalid cache object')
         return value
     except (ValueError, TypeError, RecursionError) as exc:

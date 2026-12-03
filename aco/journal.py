@@ -19,7 +19,12 @@ def canonical(value):
 
 
 def digest(value):
-    return hashlib.sha256(canonical(value).encode('ascii')).hexdigest()
+    return _digest_body(canonical(value))
+
+
+def _digest_body(body):
+    """Hash an already canonical ASCII representation; callers verify it first."""
+    return hashlib.sha256(body.encode('ascii')).hexdigest()
 
 
 def instant(s):
@@ -40,7 +45,10 @@ def nonempty(s):
 def normalize(raw):
     if not isinstance(raw, dict) or set(raw) != FIELDS:
         raise ValueError('invalid event fields')
-    e = json.loads(canonical(raw))
+    return _validate_event(json.loads(canonical(raw)))
+
+
+def _validate_event(e):
     for field in ('id', 'key', 'source'):
         nonempty(e[field])
     if e['kind'] not in KINDS or type(e['version']) is not int or e['version'] < 1:
@@ -61,6 +69,18 @@ def normalize(raw):
         v = e['value']
         if not isinstance(v, dict) or set(v) != {'content', 'sha256'} or digest(v['content']) != v['sha256']:
             raise ValueError('invalid evidence digest')
+    return e
+
+
+def _decode_body(body, sha):
+    # JSON decoding already produces plain JSON types. Canonical equality
+    # rejects duplicate keys, noncanonical numbers/escapes and whitespace.
+    e = json.loads(body)
+    if type(e) is not dict or set(e) != FIELDS:
+        raise ValueError('invalid event fields')
+    _validate_event(e)
+    if canonical(e) != body or _digest_body(body) != sha:
+        raise Conflict('event integrity mismatch')
     return e
 
 
@@ -100,8 +120,8 @@ class Journal:
 
     def _decode(self, row):
         seq, ident, key, version, body, sha = row
-        e = normalize(json.loads(body))
-        if (e['id'], e['key'], e['version']) != (ident, key, version) or canonical(e) != body or digest(e) != sha:
+        e = _decode_body(body, sha)
+        if (e['id'], e['key'], e['version']) != (ident, key, version):
             raise Conflict('event integrity mismatch')
         return seq, e
 
@@ -132,7 +152,8 @@ class Journal:
             latest = self._db.execute('SELECT MAX(version) FROM events WHERE business_key=?', (proof['key'],)).fetchone()[0]
             if latest != proof['version']:
                 raise Conflict('evidence superseded')
-        cur = self._db.execute('INSERT INTO events(id,business_key,version,body,sha256) VALUES (?,?,?,?,?)', (e['id'], e['key'], e['version'], canonical(e), digest(e)))
+        body = canonical(e)
+        cur = self._db.execute('INSERT INTO events(id,business_key,version,body,sha256) VALUES (?,?,?,?,?)', (e['id'], e['key'], e['version'], body, _digest_body(body)))
         return cur.lastrowid
 
     def commit(self, checkpoint, events):
