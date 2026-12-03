@@ -1,7 +1,8 @@
 """Opt-in advisory quarantine of structured claims, not a retrieval filter."""
 import json
 
-from .bounded import LimitExceeded
+from .anti_loop import _prefix
+from .bounded import LimitExceeded, _read
 from .claim_support import SupportCaps, audit_claim_support
 from .graph_checks import checkpoint
 from .journal import Conflict, canonical
@@ -16,6 +17,11 @@ def audit_quarantine(session, *, policy, attestations, review_at, caps):
     authentication is not established here; candidates require further review.
     Each child audit has its own caps; output and join visits are bounded too.
     """
+    return _audit_quarantine(session, policy=policy, attestations=attestations,
+        review_at=review_at, caps=caps)[0]
+
+
+def _audit_quarantine(session, *, policy, attestations, review_at, caps):
     if (type(session) is not CognitiveSession or type(policy) is not TrustPolicy
             or type(caps) is not SupportCaps):
         raise ValueError('explicit session, policy and caps required')
@@ -77,5 +83,81 @@ def audit_quarantine(session, *, policy, attestations, review_at, caps):
         journal_write_authorized=False)).encode('ascii')
     if len(payload) > caps.output_bytes:
         raise LimitExceeded('quarantine output budget exceeded')
+    session.describe()
+    return payload, trust
+
+
+def audit_transitive_quarantine(session, *, policy, attestations, review_at, caps):
+    """Propagate unavailable or unauthenticated evidence through exact ID edges.
+
+    Opt-in read-only report. Existing direct audit remains unchanged. Each
+    stage has explicit caps; no truth inference or retrieval enforcement.
+    """
+    raw, trust = _audit_quarantine(session, policy=policy, attestations=attestations,
+        review_at=review_at, caps=caps)
+    direct = json.loads(raw)
+    pin = session.describe()
+    meta, history = _read(session.journal, min(128, caps.rows), caps.rows,
+                          caps.row_bytes, caps.input_bytes)
+    if len(history) != meta['cursor'] or any(meta[k] != pin[k] for k in meta):
+        raise Conflict('transitive snapshot mismatch')
+    remaining = caps.visits
+
+    def tick():
+        nonlocal remaining
+        if not remaining:
+            raise LimitExceeded('transitive quarantine visit budget exceeded')
+        remaining -= 1
+        checkpoint()
+
+    for _ in history:
+        tick()
+    _, latest = _prefix(meta, history, session.as_of)
+    current = {e['id']: e for e in latest.values()}
+    sources = {e['id']: e['status'] for e in trust['evidence']}
+    if set(sources) != {i for i, e in current.items() if e['kind'] == 'evidence'}:
+        raise Conflict('transitive evidence set mismatch')
+    effective = {}
+    evidence = []
+    # Journal append only accepts references to earlier evidence IDs. Scan
+    # in committed sequence order, not key order; superseded IDs never revive.
+    for e in history:
+        tick()
+        ident = e['id']
+        if ident not in sources:
+            continue
+        blocked = []
+        for ref in e['evidence']:
+            tick()
+            if ref in sources and ref not in effective:
+                raise Conflict('noncausal evidence dependency')
+            if not effective.get(ref, False):
+                blocked.append(ref)
+        ok = sources[ident] == 'authenticated' and not blocked
+        effective[ident] = ok
+        evidence.append(dict(id=ident, source_status=sources[ident],
+            closure_authenticated=ok, blocked_dependencies=blocked))
+    claims = []
+    for c in direct['claims']:
+        tick()
+        e = current.get(c['id'])
+        if e is None:
+            raise Conflict('transitive claim set mismatch')
+        blocked = []
+        for ref in e['evidence']:
+            tick()
+            if not effective.get(ref, False):
+                blocked.append(ref)
+        reasons = list(c['reasons'])
+        if blocked:
+            reasons.append('evidence_closure_not_authenticated')
+        claims.append(dict(c, reasons=reasons, blocked_dependencies=blocked,
+            closure_authenticated=bool(e['evidence']) and not blocked,
+            disposition='quarantined' if reasons else 'closure_review_candidate'))
+    payload = canonical(dict(direct, schema='aco-transitive-quarantine-v1',
+        claims=claims, evidence=evidence, transitive_authentication_verified=False,
+        closure_authentication_evaluated=True)).encode('ascii')
+    if len(payload) > caps.output_bytes:
+        raise LimitExceeded('transitive quarantine output budget exceeded')
     session.describe()
     return payload
