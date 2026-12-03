@@ -76,6 +76,11 @@ def audit_source_trust(session, *, policy, attestations, review_at, caps):
     Revoked keys are rejected even when reviewing an earlier snapshot. HMAC
     authenticates possession of a shared key, not independent authorship.
     """
+    return _audit_source_trust(session, policy=policy, attestations=attestations,
+        review_at=review_at, caps=caps)
+
+
+def _audit_source_trust(session, *, policy, attestations, review_at, caps, snapshot=None):
     if (type(session) is not CognitiveSession or type(policy) is not TrustPolicy
             or type(caps) is not SupportCaps or type(attestations) is not tuple):
         raise ValueError('explicit session, policy, attestations and caps required')
@@ -103,13 +108,17 @@ def audit_source_trust(session, *, policy, attestations, review_at, caps):
         if type(att) is not Attestation or att.evidence_id in supplied:
             raise Conflict('invalid or duplicate attestation')
         supplied[att.evidence_id] = att
-    meta, history = _read(session.journal, min(128, caps.rows), caps.rows,
-                          caps.row_bytes, caps.input_bytes)
+    if snapshot is None:
+        meta, history = _read(session.journal, min(128, caps.rows), caps.rows,
+                              caps.row_bytes, caps.input_bytes)
+    else:
+        meta, history, state, latest = snapshot
     if len(history) != meta['cursor'] or any(meta[k] != pin[k] for k in meta):
         raise Conflict('source trust snapshot mismatch')
     for _ in history:
         tick()
-    state, latest = _prefix(meta, history, session.as_of)
+    if snapshot is None:
+        state, latest = _prefix(meta, history, session.as_of)
     active = {e['id'] for e in state['current']}
     proofs = {e['id']: e for e in latest.values() if e['kind'] == 'evidence'}
     if set(supplied) - set(proofs):

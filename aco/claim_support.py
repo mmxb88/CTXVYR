@@ -42,11 +42,18 @@ def audit_claim_support(session, *, caps):
     self-reported assertion, not an authenticated or independently true fact.
     Nothing is committed or authorized; existing retrieval is unchanged.
     """
+    return _audit_claim_support(session, caps=caps)
+
+
+def _audit_claim_support(session, *, caps, snapshot=None):
     if type(session) is not CognitiveSession or type(caps) is not SupportCaps:
         raise ValueError('explicit session and support caps required')
     pin = session.describe()
     journal, at = session.journal, session.as_of
-    meta, history = _read(journal, min(128, caps.rows), caps.rows, caps.row_bytes, caps.input_bytes)
+    if snapshot is None:
+        meta, history = _read(journal, min(128, caps.rows), caps.rows, caps.row_bytes, caps.input_bytes)
+    else:
+        meta, history, state, latest = snapshot
     if len(history) != meta['cursor'] or any(meta[k] != pin[k] for k in meta):
         raise Conflict('support snapshot mismatch')
     remaining = caps.visits
@@ -58,7 +65,8 @@ def audit_claim_support(session, *, caps):
         remaining -= 1
         checkpoint()
 
-    state, latest = _prefix(meta, history, at)
+    if snapshot is None:
+        state, latest = _prefix(meta, history, at)
     active = {e['id']: e for e in state['current']}
     claims, values = [], {}
     for key, e in sorted(latest.items()):

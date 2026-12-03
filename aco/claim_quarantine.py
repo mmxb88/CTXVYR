@@ -3,11 +3,11 @@ import json
 
 from .anti_loop import _prefix
 from .bounded import LimitExceeded, _read
-from .claim_support import SupportCaps, audit_claim_support
+from .claim_support import SupportCaps, audit_claim_support, _audit_claim_support
 from .graph_checks import checkpoint
 from .journal import Conflict, canonical
 from .sdk import CognitiveSession
-from .source_trust import TrustPolicy, audit_source_trust
+from .source_trust import TrustPolicy, audit_source_trust, _audit_source_trust
 
 
 def audit_quarantine(session, *, policy, attestations, review_at, caps):
@@ -21,14 +21,19 @@ def audit_quarantine(session, *, policy, attestations, review_at, caps):
         review_at=review_at, caps=caps)[0]
 
 
-def _audit_quarantine(session, *, policy, attestations, review_at, caps):
+def _audit_quarantine(session, *, policy, attestations, review_at, caps, snapshot=None):
     if (type(session) is not CognitiveSession or type(policy) is not TrustPolicy
             or type(caps) is not SupportCaps):
         raise ValueError('explicit session, policy and caps required')
     pin = session.describe()
-    support = json.loads(audit_claim_support(session, caps=caps))
-    trust = json.loads(audit_source_trust(session, policy=policy,
-        attestations=attestations, review_at=review_at, caps=caps))
+    if snapshot is None:
+        support = json.loads(audit_claim_support(session, caps=caps))
+        trust = json.loads(audit_source_trust(session, policy=policy,
+            attestations=attestations, review_at=review_at, caps=caps))
+    else:
+        support = json.loads(_audit_claim_support(session, caps=caps, snapshot=snapshot))
+        trust = json.loads(_audit_source_trust(session, policy=policy,
+            attestations=attestations, review_at=review_at, caps=caps, snapshot=snapshot))
     for report, schema in ((support, 'aco-claim-support-v1'),
                            (trust, 'aco-source-trust-v1')):
         if (report.get('schema') != schema or any(report.get(k) != pin[k]
@@ -93,14 +98,21 @@ def audit_transitive_quarantine(session, *, policy, attestations, review_at, cap
     Opt-in read-only report. Existing direct audit remains unchanged. Each
     stage has explicit caps; no truth inference or retrieval enforcement.
     """
-    raw, trust = _audit_quarantine(session, policy=policy, attestations=attestations,
-        review_at=review_at, caps=caps)
-    direct = json.loads(raw)
+    if (type(session) is not CognitiveSession or type(policy) is not TrustPolicy
+            or type(caps) is not SupportCaps):
+        raise ValueError('explicit session, policy and caps required')
     pin = session.describe()
     meta, history = _read(session.journal, min(128, caps.rows), caps.rows,
                           caps.row_bytes, caps.input_bytes)
     if len(history) != meta['cursor'] or any(meta[k] != pin[k] for k in meta):
         raise Conflict('transitive snapshot mismatch')
+    state, latest = _prefix(meta, history, session.as_of)
+    # Private, synchronous snapshot only. Never cache across calls or phases.
+    # All stages retain their independent visit/output budgets and pin checks.
+    raw, trust = _audit_quarantine(session, policy=policy, attestations=attestations,
+        review_at=review_at, caps=caps, snapshot=(meta, history, state, latest))
+    direct = json.loads(raw)
+    session.describe()
     remaining = caps.visits
 
     def tick():
@@ -112,7 +124,6 @@ def audit_transitive_quarantine(session, *, policy, attestations, review_at, cap
 
     for _ in history:
         tick()
-    _, latest = _prefix(meta, history, session.as_of)
     current = {e['id']: e for e in latest.values()}
     sources = {e['id']: e['status'] for e in trust['evidence']}
     if set(sources) != {i for i, e in current.items() if e['kind'] == 'evidence'}:
