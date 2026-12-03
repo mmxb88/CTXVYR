@@ -6,7 +6,8 @@ from copy import deepcopy
 from dataclasses import dataclass
 
 from .bounded import LimitExceeded, _positive
-from .journal import Conflict, canonical
+from .journal import Conflict, canonical, instant
+from .exchange_trust import ExchangeTrust, admit
 from .logic import LogicCaps
 from .logic_reviews import ReviewPolicy
 from .retrieval import RetrievalCaps
@@ -76,7 +77,7 @@ class StdioServer:
     Only a subset of MCP 2025-06-18; no concurrency, remote transport or auth.
     """
     def __init__(self, session, *, wire, retrieval, logic, stability_options,
-                 inspection_bytes, review_policy=None):
+                 inspection_bytes, review_policy=None, trust_provider=None):
         if type(session) is not CognitiveSession or type(wire) is not WireCaps:
             raise ValueError('explicit session and wire caps required')
         if type(retrieval) is not RetrievalCaps or type(logic) is not LogicCaps:
@@ -88,6 +89,10 @@ class StdioServer:
         self.retrieval, self.logic, self.review_policy = retrieval, logic, review_policy
         self.stability_options = deepcopy(stability_options)
         self.inspection_bytes = inspection_bytes
+        if trust_provider is not None and not callable(trust_provider):
+            raise ValueError('host trust provider must be callable')
+        self._trust_provider = trust_provider
+        self._last_review = None
         self.phase = 'new'
         self.tools = [dict(name=name, description=description,
             inputSchema=dict(type='object', properties=props, required=list(props),
@@ -100,6 +105,31 @@ class StdioServer:
                                maxItems=retrieval.keys)}),
                 ('audit', 'Audit explicit rules and contradictions; not truth.', {}),
                 ('inspect', 'Combine stability and logic diagnostics; not authorization.', {}))]
+
+        # Raw diagnostic tools may disclose quarantined knowledge. Do not
+        # expose them on a strict connection, even via a direct tool call.
+        if trust_provider is not None:
+            self.tools = [t for t in self.tools if t['name'] in ('describe','lookup')]
+
+    def _strict_lookup(self, value):
+        try:
+            trust = self._trust_provider()
+        except Exception:
+            raise Conflict('host trust unavailable') from None
+        if type(trust) is not ExchangeTrust:
+            raise Conflict('host trust unavailable')
+        review = instant(trust.review_at)
+        if self._last_review is not None and review < self._last_review:
+            raise Conflict('host review time regressed')
+        self._last_review = review
+        if any(s['status'] != 'available' for s in value['statuses']):
+            raise Conflict('strict lookup incomplete')
+        context = dict(value, immediate=[], working=[], retrieved=value['entries'])
+        value['trust_review'] = admit(self.session, context, trust)
+        if len(canonical(value).encode('ascii')) > self.retrieval.output_bytes:
+            raise LimitExceeded('strict lookup exceeds output budget')
+        self.session.describe()
+        return value
 
     def handle(self, raw):
         if self.phase == 'closed':
@@ -158,7 +188,7 @@ class StdioServer:
         name, args = params.get('name'), params.get('arguments', {})
         if set(params) - {'name','arguments','_meta'} or type(name) is not str or type(args) is not dict:
             return _error(ident, -32602, 'Invalid tool params')
-        if name not in ('describe','lookup','audit','inspect'):
+        if name not in {t['name'] for t in self.tools}:
             return _error(ident, -32602, 'Unknown tool')
         if name == 'lookup':
             keys = args.get('keys')
@@ -171,6 +201,8 @@ class StdioServer:
                 value = self.session.describe()
             elif name == 'lookup':
                 value = json.loads(self.session.lookup(keys=keys,caps=self.retrieval))
+                if self._trust_provider is not None:
+                    value = self._strict_lookup(value)
             elif name == 'audit':
                 value = json.loads(self.session.audit(caps=self.logic,review_policy=self.review_policy))
             else:
