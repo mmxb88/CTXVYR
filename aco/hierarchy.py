@@ -81,31 +81,56 @@ def compose(engine, index_path, journal, *, job, source_epoch, as_of, task_key,
         if active.get(e['id']) != e:
             raise Conflict('lexical and compact entries differ')
 
-    def encode(optional, selected):
-        def entries(ids):
-            return sorted((active[i] for i in ids), key=lambda e: (e['key'], e['id']))
-        return canonical(dict(schema='aco-hierarchy-v1', project=journal.project,
-            checkpoint=pin[1], cursor=pin[2], as_of=as_of, task=task_key,
-            complete_context=False, action_authorized=False,
-            immediate=entries(immediate), working=entries(mandatory),
-            retrieved=entries(optional), tasks=[tasks[k] for k in sorted(scope)],
-            selected_matches=selected, omitted_matches=len(ranked['matches'])-len(selected),
-            search_truncated=ranked['truncated'], unavailable_candidates=ranked['unavailable'],
-            history=dict(checkpoint=pin[1], cursor=pin[2], materialized=False))).encode('ascii')
+    def entries(ids):
+        return sorted((active[i] for i in ids), key=lambda e: (e['key'], e['id']))
 
-    optional, selected = set(), []
-    payload = encode(optional, selected)
-    if len(payload) > budget_bytes:
-        raise BudgetExceeded(budget_bytes, len(payload))
-    for match in ranked['matches']:
-        checkpoint()
-        root = latest[match['key']]['id']
-        candidate = optional | (closure([root]) - immediate - mandatory)
-        proposed = selected + [match]
-        encoded = encode(candidate, proposed)
-        if len(encoded) <= budget_bytes:
-            optional, selected, payload = candidate, proposed, encoded
+    envelope = dict(schema='aco-hierarchy-v1', project=journal.project,
+        checkpoint=pin[1], cursor=pin[2], as_of=as_of, task=task_key,
+        complete_context=False, action_authorized=False,
+        immediate=entries(immediate), working=entries(mandatory),
+        retrieved=[], tasks=[tasks[k] for k in sorted(scope)],
+        selected_matches=[], omitted_matches=len(ranked['matches']),
+        search_truncated=ranked['truncated'], unavailable_candidates=ranked['unavailable'],
+        history=dict(checkpoint=pin[1], cursor=pin[2], materialized=False))
+    payload = _budgeted_selection(envelope, active, ranked['matches'],
+        lambda match: closure([latest[match['key']]['id']]) - immediate - mandatory,
+        budget_bytes)
     checkpoint()
     if _source(journal, source_epoch) != source or _pin(journal) != pin or engine.current._job(*key) != state:
         raise Conflict('snapshot changed during composition')
+    return payload
+
+
+def _budgeted_selection(envelope, active, matches, dependencies, budget):
+    """Count exact canonical ASCII lengths before admitting optional entries.
+
+    Only the two initially empty arrays and omitted integer change. Ordering
+    changes array contents, not byte length. Never encode a rejected envelope.
+    """
+    size = len(canonical(envelope))
+    if size > budget:
+        raise BudgetExceeded(budget, size)
+    optional, selected = set(), []
+    for match in matches:
+        checkpoint()
+        added = dependencies(match) - optional
+        delta = 0
+        for ident in added:
+            checkpoint()
+            delta += len(canonical(active[ident])) + 1
+        if added and not optional:
+            delta -= 1  # first array element has no preceding comma
+        delta += len(canonical(match)) + bool(selected)
+        omitted = len(matches) - len(selected)
+        delta += len(str(omitted - 1)) - len(str(omitted))
+        if size + delta <= budget:
+            optional.update(added)
+            selected.append(match)
+            size += delta
+    envelope = dict(envelope, retrieved=sorted((active[i] for i in optional),
+        key=lambda e: (e['key'], e['id'])), selected_matches=selected,
+        omitted_matches=len(matches)-len(selected))
+    payload = canonical(envelope).encode('ascii')
+    if len(payload) != size or len(payload) > budget:
+        raise Conflict('canonical budget accounting mismatch')
     return payload
