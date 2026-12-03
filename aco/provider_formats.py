@@ -56,7 +56,7 @@ def _one(items):
     return items[0]
 
 
-def decode_response(provider, session, request, response, *, caps):
+def decode_response(provider, session, request, response, *, caps, trust=None):
     """Reject ambiguous, truncated, refused or non-text results; then use L13-C1."""
     if provider not in FORMATS:
         raise ValueError('unsupported provider format')
@@ -94,4 +94,4 @@ def decode_response(provider, session, request, response, *, caps):
         raw = text.encode('utf-8')
     except (KeyError, TypeError, AttributeError, UnicodeError) as exc:
         raise Conflict('invalid provider response structure') from exc
-    return validate(session, request, raw, caps=caps)
+    return validate(session, request, raw, caps=caps, trust=trust)
