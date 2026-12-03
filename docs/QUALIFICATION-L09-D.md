@@ -1,0 +1,7 @@
+# L09-D qualification — unified incremental diagnostics
+
+Parent: original L09-C2 applied after L01–L09, L09-B and L09-C1. Record exact local SHA/tree and patch hash. Preserve original sources. No remote, external tools, model, actions or real data. On the PC, admission under the existing five locks and sequential queue is mandatory; the sandbox run does not qualify the PC.
+
+Run only `PYTHONDONTWRITEBYTECODE=1 python -B -m unittest -v tests.test_unified` once after admission. Record Python/SQLite, exit status, journal hash, elapsed/CPU/RSS (cgroup where available). L08 is used only as oracle on these new synthetic fixtures. Expected 13 tests. Preserve logs and any failure before a separate corrective revision.
+
+The publication DB serializes cooperating writers. L09-C1 and C2 retain separate caches because C2 drops attempt receipts needed for exact L02 context selection. They may advance independently even on a failed publication. All output identities and task states must match; the final source checkpoint is pinned through publication. Last report is historical and never an authorization or freshness claim. A replay-required case needs fresh bounded reconstruction, not a silent fallback. No complete history digest, no proof of truth, no power-loss test, no global CPU/RAM cap. The read budgets are per child, not global; the same suffix is decoded twice. Trusted local append-only sources and cache files only.

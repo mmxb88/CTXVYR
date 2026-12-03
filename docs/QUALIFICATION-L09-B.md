@@ -1,0 +1,8 @@
+# L09-B — persisted incremental current projection
+Parent 984e3a67755227955b0da9875cacf8b04db9eca1; tree e3e2876239df7b0370e31edc8be747fdbd6efffe. Verify original patch SHA-256, three added paths only, exact candidate SHA/tree, clean local copy and no remote. Only after exact admission via the existing guard, five locks, sequential queue and network isolation, run once:
+
+    PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_incremental
+
+Expected 11 tests, exit 0. Record stdout/stderr, Python/SQLite versions, wall/CPU, peak cgroup/RSS, swap/OOM and log SHA-256. L01 recovery is an oracle only on new synthetic fixtures; do not rerun any old suite. On failure preserve original patch and report. No guard change, external service, remote compute, push, GitHub Actions or fees.
+
+Scope: current entries and unsupported fact IDs match L01 on admitted fixtures, not full L08 report or history. Future events retained; expired latest revisions retained internally. No automatic action. Positive explicit limits on decoded suffix rows, bytes, pages and stored entries; limits are not global CPU/RAM/disk bounds. Trusted append-only source, trusted local cache, caller-managed source epoch; use a fresh cache on restore/replacement or time regression. Path/device/inode, prior checkpoint and boundary digest checks do not authenticate historical prefix or protect against arbitrary local modification. No claim of power-loss safety or freshness after snapshot release. Cache is separate from journal; no concurrent source replacement supported. Serialization and projection still scan compact state; no quality or speed claim. Do not integrate with L08 until separate qualification.
