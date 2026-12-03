@@ -30,7 +30,7 @@ class ConfigTests(unittest.TestCase):
         self.path.write_text(canonical(self.data | kw),encoding='ascii')
 
     def test_generation_and_installed_version(self):
-        self.assertEqual(self.invoke(['--version']).stdout,b'aco 0.1.0a3\n')
+        self.assertEqual(self.invoke(['--version']).stdout,b'aco 0.1.0a4\n')
         r = self.invoke(['config',*self.flags]); self.assertEqual(r.returncode,0,r.stderr)
         self.path.write_bytes(r.stdout); self.assertEqual(load(self.path),self.data)
         before = set(self.root.iterdir())
