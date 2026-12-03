@@ -1,0 +1,5 @@
+# L12-A — explicit ground-rule audit
+
+Run only `python -B -m unittest -v tests.test_logic` on synthetic fixtures. Record exact patch/tree, interpreter, exit, timing and RSS. PC qualification needs the existing guard and queue; no network, model or action execution.
+
+Rules are explicit ground implications carried by constraints. Derivations reference exact current rule and premise IDs; matches are syntactic, not truth. Contradictory base facts cannot support a derivation; conflicts introduced by matched conclusions are reported globally, and a rule match can depend on a disputed derived conclusion. Cycles and their downstream dependents are conservatively grouped. No automatic correction, temporal reasoning, revision novelty check or natural-language interpretation. One bounded historical read, not an incremental audit. Visit budget counts selected loops, not all Python/SQLite work; no physical quota. The journal is trusted append-only. The result is always advisory and never an authorization.
