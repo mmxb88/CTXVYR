@@ -1,5 +1,6 @@
 """Minimal handshake-era MCP stdio adapter over one host-owned read SDK session."""
 import json
+import math
 import sqlite3
 from copy import deepcopy
 from dataclasses import dataclass
@@ -38,6 +39,22 @@ def _unique(pairs):
 
 def _bad_constant(_):
     raise ValueError('nonfinite JSON number')
+
+
+def _valid_json_values(value):
+    """Reject nonfinite numbers and lone surrogates, including ignored fields."""
+    pending = [value]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, str):
+            item.encode('utf-8', errors='strict')
+        elif isinstance(item, float) and not math.isfinite(item):
+            raise ValueError('nonfinite JSON number')
+        elif isinstance(item, dict):
+            pending.extend(item.keys())
+            pending.extend(item.values())
+        elif isinstance(item, list):
+            pending.extend(item)
 
 
 def _error(ident, code, message):
@@ -85,14 +102,19 @@ class StdioServer:
                 ('inspect', 'Combine stability and logic diagnostics; not authorization.', {}))]
 
     def handle(self, raw):
+        if self.phase == 'closed':
+            return None
         if len(raw) > self.wire.request_bytes:
             return _error(None, -32600, 'Request too large')
         try:
             obj = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique,
                              parse_constant=_bad_constant)
+            _valid_json_values(obj)
         except (ValueError, UnicodeError, RecursionError):
             return _error(None, -32700, 'Parse error')
-        if type(obj) is not dict or obj.get('jsonrpc') != '2.0' or type(obj.get('method')) is not str:
+        if (type(obj) is not dict or obj.get('jsonrpc') != '2.0' or
+                type(obj.get('method')) is not str or not obj['method'] or
+                set(obj) - {'jsonrpc', 'method', 'id', 'params'}):
             return _error(None, -32600, 'Invalid request')
         ident = obj.get('id')
         notification = 'id' not in obj
@@ -103,23 +125,27 @@ class StdioServer:
         params = obj.get('params', {})
         method = obj['method']
         if notification:
-            if method == 'notifications/initialized' and self.phase == 'initializing' and params == {}:
+            if (method == 'notifications/initialized' and self.phase == 'initializing'
+                    and type(params) is dict and not set(params) - {'_meta'}
+                    and type(params.get('_meta', {})) is dict):
                 self.phase = 'ready'
             return None
-        if type(params) is not dict:
+        if type(params) is not dict or type(params.get('_meta', {})) is not dict:
             return _error(ident, -32602, 'Invalid params')
         if method == 'initialize':
             if self.phase != 'new':
                 return _error(ident, -32600, 'Already initialized')
             info = params.get('clientInfo')
-            if (type(params.get('protocolVersion')) is not str or
+            if (type(params.get('protocolVersion')) is not str or not params['protocolVersion'].strip() or
                 type(params.get('capabilities')) is not dict or type(info) is not dict or
-                any(type(info.get(k)) is not str for k in ('name','version'))):
+                any(type(info.get(k)) is not str or not info[k].strip() for k in ('name','version'))):
                 return _error(ident, -32602, 'Invalid initialize params')
             self.phase = 'initializing'
             return _result(ident, dict(protocolVersion=VERSION, capabilities={'tools': {}},
                 serverInfo=dict(name='ai-context-optimizer', version='0.1')))
         if method == 'ping':
+            if set(params) - {'_meta'}:
+                return _error(ident, -32602, 'Invalid ping params')
             return _result(ident, {})
         if self.phase != 'ready':
             return _error(ident, -32002, 'Not initialized')
@@ -162,20 +188,31 @@ class StdioServer:
         Oversized or unterminated input closes the connection without draining
         unbounded input. No logs on stdout. No hard CPU/time or memory guarantee.
         """
-        for _ in range(self.wire.messages):
-            raw = reader.readline(self.wire.request_bytes + 1)
-            if not raw:
-                return
-            if len(raw) > self.wire.request_bytes or not raw.endswith(b'\n'):
-                return
-            reply = self.handle(raw)
-            if reply is None:
-                continue
-            data = canonical(reply).encode('ascii') + b'\n'
-            if len(data) > self.wire.response_bytes:
-                # Stop rather than let a failed handshake or partial result escape.
-                data = canonical(_error(reply.get('id'), -32000, 'Response too large')).encode('ascii') + b'\n'
-                if len(data) <= self.wire.response_bytes:
-                    writer.write(data); writer.flush()
-                return
-            writer.write(data); writer.flush()
+        if self.phase == 'closed':
+            raise Conflict('stdio session already closed')
+        try:
+            for _ in range(self.wire.messages):
+                raw = reader.readline(self.wire.request_bytes + 1)
+                if not raw:
+                    return
+                if len(raw) > self.wire.request_bytes or not raw.endswith(b'\n'):
+                    return
+                reply = self.handle(raw)
+                if reply is None:
+                    continue
+                data = canonical(reply).encode('ascii') + b'\n'
+                if len(data) > self.wire.response_bytes:
+                    # Stop rather than let a failed handshake or partial result escape.
+                    data = canonical(_error(reply.get('id'), -32000, 'Response too large')).encode('ascii') + b'\n'
+                    if len(data) <= self.wire.response_bytes:
+                        self._write_frame(writer, data)
+                    return
+                self._write_frame(writer, data)
+        finally:
+            self.phase = 'closed'
+
+    @staticmethod
+    def _write_frame(writer, data):
+        if writer.write(data) != len(data):
+            raise OSError('short stdio write')
+        writer.flush()
