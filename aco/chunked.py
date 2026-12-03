@@ -191,7 +191,8 @@ class ChunkedProjection:
         """Read bounded compact rows inside the caller's staging transaction.
 
         Optional source comparison uses indexed sequence lookups, not history replay.
-        It proves membership, not completeness against a coordinated cache rewrite.
+        It proves membership and latest visible revision under source lineage,
+        not completeness against a coordinated cache rewrite.
         """
         _, at, ordinal, cp, target, target_anchor, _, _, entries, size = state
         if entries > max_entries or size > max_state_bytes:
@@ -227,6 +228,20 @@ class ChunkedProjection:
                     'SELECT id,business_key,version,body,sha256 FROM events WHERE seq=?', (seq,)).fetchone() != (
                         event['id'], k, event['version'], body, sha):
                 raise Conflict('projection row differs from source')
+            if source_db is not None and event['version'] < 2**63-1:
+                # Journal._append guarantees monotonic time and consecutive
+                # revisions per key. One successor suffices, even with a future
+                # suffix or later checkpoints. Expiry is deliberately ignored.
+                successor = source_db.execute(
+                    "SELECT seq,json_extract(body,'$.at') FROM events "
+                    'WHERE business_key=? AND version=?', (k, event['version']+1)).fetchone()
+                if successor is not None and successor[0] <= target:
+                    try:
+                        instant(successor[1])
+                    except (ValueError, TypeError) as exc:
+                        raise Conflict('invalid successor timestamp') from exc
+                    if successor[1] <= at:
+                        raise Conflict('projection contains superseded visible revision')
             compact.append(event)
             last = seq
         if (len(compact), total) != (entries, size):
