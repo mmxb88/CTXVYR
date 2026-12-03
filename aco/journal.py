@@ -109,6 +109,26 @@ class Journal:
             self._db.close()
             raise
 
+    @classmethod
+    def open_readonly(cls, root, project):
+        """Open an existing trusted source without schema creation or writes."""
+        obj = cls.__new__(cls)
+        obj.project = nonempty(project)
+        path = (Path(root) / (hashlib.sha256(project.encode('utf-8')).hexdigest()
+                             + '.sqlite3')).resolve(strict=True)
+        obj._db = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True,
+                                  isolation_level=None, timeout=5)
+        try:
+            obj._db.execute('PRAGMA query_only=ON')
+            if obj._db.execute('SELECT project,schema_version FROM meta WHERE singleton=1').fetchone() != (project, 1):
+                raise Conflict('project or schema mismatch')
+            obj._db.execute('SELECT seq,id,business_key,version,body,sha256 FROM events LIMIT 0')
+            obj._db.execute('SELECT ordinal,id,cursor,request FROM checkpoints LIMIT 0')
+        except BaseException:
+            obj._db.close()
+            raise
+        return obj
+
     def close(self):
         self._db.close()
 
