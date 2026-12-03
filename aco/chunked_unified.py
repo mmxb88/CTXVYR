@@ -10,7 +10,7 @@ from .chunked_loops import ChunkedLoops
 from .context import build_context
 from .contradictions import project_contradictions
 from .incremental import _source
-from .journal import Conflict, canonical, digest, instant, normalize, nonempty
+from .journal import Conflict, canonical, instant, nonempty
 from .progress import project_progress
 from .reflection import PREFIX, _review, plan_reflection
 from .single_scan import SingleScanLoops
@@ -92,7 +92,7 @@ class ChunkedUnified:
         complete = a['complete'] and b['complete']
         report = None
         if complete:
-            snapshot = self._snapshot(key, state, current_caps)
+            snapshot = self._snapshot(key, state, current_caps, journal=journal)
             view = _Snapshot(snapshot, as_of)
             current = dict(project=key[0], checkpoint=state[3], cursor=state[4], as_of=as_of,
                 context=json.loads(build_context(view, as_of=as_of, budget_bytes=context_bytes)),
@@ -111,32 +111,30 @@ class ChunkedUnified:
                     complete=complete, report=report, historical=True, action_authorized=False,
                     rows=a['rows']+b['rows'], input_bytes=a['input_bytes']+b['input_bytes'])
 
-    def _snapshot(self, key, state, caps):
+    def _snapshot(self, key, state, caps, *, journal=None):
         db = self.current.db
+        source = journal._db if journal is not None else None
+        if db.in_transaction or (source is not None and (source is db or source.in_transaction)):
+            raise Conflict('independent projection transactions required')
+        if journal is not None and journal.project != key[0]:
+            raise Conflict('foreign projection source')
         db.execute('BEGIN')
         try:
+            if source is not None:
+                source.execute('BEGIN')
             if self.current._job(*key) != state or state[4] != state[6]:
                 raise Conflict('current pin changed or incomplete')
-            _, at, _, cp, target, _, _, _, entries, size = state
-            compact, total = [], 0
-            for k, seq, body, sha, cost in db.execute('SELECT key,seq,body,sha,bytes FROM slice_latest_v1 WHERE project=? AND job=? ORDER BY seq', key):
-                _graph_checkpoint()
-                total += sum(len(s.encode('utf-8')) for s in (k, body, sha))
-                if total > caps.state_bytes or len(compact) >= caps.state_entries:
-                    raise LimitExceeded('compact view exceeds budget')
-                event = normalize(json.loads(body))
-                if event['key'] != k or canonical(event) != body or digest(event) != sha or not 1 <= seq <= target or event['at'] > at:
-                    raise Conflict('staged row integrity mismatch')
-                if cost != sum(len(s.encode('utf-8')) for s in (k, body, sha)):
-                    raise Conflict('staged byte count mismatch')
-                compact.append(event)
-            if (len(compact), total) != (entries, size):
-                raise Conflict('staging totals mismatch')
+            _, at, _, cp, target, _, _, _, _, _ = state
+            compact = self.current._compact(key, state, caps.state_entries, caps.state_bytes, source)
             view, _ = _prefix({'project': key[0]}, compact, at)
             view.update(checkpoint=cp, cursor=target)
+            if source is not None:
+                source.execute('COMMIT')
             db.execute('COMMIT')
             return view
         except BaseException:
+            if source is not None and source.in_transaction:
+                source.execute('ROLLBACK')
             if db.in_transaction:
                 db.execute('ROLLBACK')
             raise

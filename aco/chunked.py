@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from .anti_loop import _prefix
 from .bounded import LimitExceeded, _positive
 from .incremental import _source
+from .cache_checks import checked_pin
+from .graph_checks import checkpoint as _graph_checkpoint
 from .journal import Conflict, canonical, digest, instant, nonempty, normalize
 
 
@@ -48,7 +50,31 @@ class ChunkedProjection:
         self.db.close()
 
     def _job(self, project, job):
-        return self.db.execute('SELECT source,at,ordinal,checkpoint,target,target_anchor,cursor,anchor,entries,bytes FROM slice_jobs_v1 WHERE project=? AND job=?', (project, job)).fetchone()
+        state = self.db.execute('SELECT source,at,ordinal,checkpoint,target,target_anchor,cursor,anchor,entries,bytes FROM slice_jobs_v1 WHERE project=? AND job=?', (project, job)).fetchone()
+        present = self.db.execute('SELECT 1 FROM slice_latest_v1 WHERE project=? AND job=? LIMIT 1', (project, job)).fetchone()
+        if state is None:
+            if present:
+                raise Conflict('orphaned projection rows')
+            return None
+        source, at, ordinal, cp, target, target_anchor, cursor, anchor, entries, size = state
+        checked_pin([ordinal, cp, target, target_anchor])
+        try:
+            src = json.loads(source)
+            if (type(src) is not list or len(src) != 4 or canonical(src) != source or
+                    type(src[1]) is not int or src[1] < 0 or type(src[2]) is not int or src[2] < 0):
+                raise ValueError('invalid source')
+            nonempty(src[0]); nonempty(src[3]); instant(at)
+        except (ValueError, TypeError, RecursionError) as exc:
+            raise Conflict('invalid projection identity') from exc
+        if (any(type(n) is not int for n in (cursor, entries, size)) or
+                not 0 <= entries <= cursor <= target or size < 0 or
+                bool(entries) != bool(size) or bool(entries) != bool(present) or
+                (cursor == 0 and anchor is not None) or
+                (cursor > 0 and (type(anchor) is not str or len(anchor) != 64 or
+                    any(c not in '0123456789abcdef' for c in anchor))) or
+                (cursor == target and anchor != target_anchor)):
+            raise Conflict('invalid projection counters or anchor')
+        return state
 
     def step(self, journal, *, job, source_epoch, as_of, caps):
         nonempty(job)
@@ -97,7 +123,11 @@ class ChunkedProjection:
                 if decoded_seq != seq:
                     raise Conflict('decoded sequence mismatch')
                 if event['at'] <= as_of:
-                    previous = self.db.execute('SELECT bytes FROM slice_latest_v1 WHERE project=? AND job=? AND key=?', (*key, event['key'])).fetchone()
+                    previous = self.db.execute('SELECT bytes,seq FROM slice_latest_v1 WHERE project=? AND job=? AND key=?', (*key, event['key'])).fetchone()
+                    if previous is not None and (type(previous[0]) is not int or
+                            not 0 < previous[0] <= size or type(previous[1]) is not int or
+                            not 1 <= previous[1] <= cursor):
+                        raise Conflict('invalid previous projection row')
                     # Account for key, body and checksum bytes (not SQLite overhead).
                     new_size = sum(len(s.encode('utf-8')) for s in (event['key'], raw[4], raw[5]))
                     next_entries = entries + (previous is None)
@@ -145,20 +175,7 @@ class ChunkedProjection:
             _, at, _, cp, target, _, _, _, entries, size = state
             if entries > max_entries or size > max_state_bytes:
                 raise LimitExceeded('view state budget exceeded')
-            compact = []
-            actual = 0
-            for key, seq, body, sha, cost in self.db.execute('SELECT key,seq,body,sha,bytes FROM slice_latest_v1 WHERE project=? AND job=? ORDER BY seq', (project, job)):
-                actual += sum(len(s.encode('utf-8')) for s in (key, body, sha))
-                if actual > max_state_bytes or len(compact) >= max_entries:
-                    raise LimitExceeded('view state budget exceeded')
-                e = normalize(json.loads(body))
-                if e['key'] != key or canonical(e) != body or digest(e) != sha or not 1 <= seq <= target or e['at'] > at:
-                    raise Conflict('staged row integrity mismatch')
-                if cost != sum(len(s.encode('utf-8')) for s in (key, body, sha)):
-                    raise Conflict('staged byte count mismatch')
-                compact.append(e)
-            if (len(compact), actual) != (entries, size):
-                raise Conflict('staging totals mismatch')
+            compact = self._compact((project, job), state, max_entries, max_state_bytes)
             view, _ = _prefix({'project': project}, compact, at)
             result = dict(project=project, checkpoint=cp, cursor=target, as_of=at,
                           current=view['current'], unsupported_fact_ids=view['unsupported_fact_ids'],
@@ -169,3 +186,49 @@ class ChunkedProjection:
             if self.db.in_transaction:
                 self.db.execute('ROLLBACK')
             raise
+
+    def _compact(self, key, state, max_entries, max_state_bytes, source_db=None):
+        """Read bounded compact rows inside the caller's staging transaction.
+
+        Optional source comparison uses indexed sequence lookups, not history replay.
+        It proves membership, not completeness against a coordinated cache rewrite.
+        """
+        _, at, ordinal, cp, target, target_anchor, _, _, entries, size = state
+        if entries > max_entries or size > max_state_bytes:
+            raise LimitExceeded('compact view exceeds budget')
+        if source_db is not None:
+            if ordinal and source_db.execute('SELECT 1 FROM checkpoints WHERE ordinal=? AND id=? AND cursor=?',
+                    (ordinal, cp, target)).fetchone() is None:
+                raise Conflict('projection checkpoint missing from source')
+            if self._anchor(source_db, target) != target_anchor:
+                raise Conflict('projection source anchor mismatch')
+        compact, total, last = [], 0, 0
+        for k, seq, body, sha, cost in self.db.execute('SELECT key,seq,body,sha,bytes FROM slice_latest_v1 WHERE project=? AND job=? ORDER BY seq', key):
+            _graph_checkpoint()
+            if (any(type(v) is not str for v in (k, body, sha)) or
+                    type(seq) is not int or not last < seq <= target or type(cost) is not int):
+                raise Conflict('invalid projection row structure')
+            try:
+                actual = sum(len(v.encode('utf-8')) for v in (k, body, sha))
+                total += actual
+                if total > max_state_bytes or len(compact) >= max_entries:
+                    raise LimitExceeded('compact view exceeds budget')
+                event = normalize(json.loads(body))
+                if (event['key'] != k or canonical(event) != body or digest(event) != sha or
+                        event['at'] > at or cost != actual):
+                    raise Conflict('staged row integrity mismatch')
+            except (TypeError, UnicodeError, RecursionError) as exc:
+                raise Conflict('invalid projection row encoding') from exc
+            except ValueError as exc:
+                if isinstance(exc, (Conflict, LimitExceeded)):
+                    raise
+                raise Conflict('invalid projection event') from exc
+            if source_db is not None and source_db.execute(
+                    'SELECT id,business_key,version,body,sha256 FROM events WHERE seq=?', (seq,)).fetchone() != (
+                        event['id'], k, event['version'], body, sha):
+                raise Conflict('projection row differs from source')
+            compact.append(event)
+            last = seq
+        if (len(compact), total) != (entries, size):
+            raise Conflict('staging totals mismatch')
+        return compact

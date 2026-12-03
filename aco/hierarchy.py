@@ -36,7 +36,7 @@ def compose(engine, index_path, journal, *, job, source_epoch, as_of, task_key,
     state = engine.current._job(*key)
     if state is None or state[:6] != (canonical(source), as_of, *pin) or state[6] != pin[2]:
         raise Conflict('missing, stale or incomplete compact job')
-    snapshot = engine._snapshot(key, state, current_caps)
+    snapshot = engine._snapshot(key, state, current_caps, journal=journal)
     active = {e['id']: e for e in snapshot['current']}
     latest = {e['key']: e for e in snapshot['history']}
     progress = project_progress(_Snapshot(snapshot, as_of), as_of=as_of)
