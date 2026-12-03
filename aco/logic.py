@@ -6,7 +6,7 @@ from .anti_loop import _prefix
 from .bounded import LimitExceeded, _positive, _read
 from .contradictions import _claim
 from .graph_checks import checkpoint
-from .journal import Conflict, canonical, instant
+from .journal import Conflict, canonical, digest, instant
 
 RULE = 'logic:rule:'
 DERIVE = 'logic:derive:'
@@ -34,7 +34,7 @@ def _literal(v):
     return canonical(v)
 
 
-def audit_logic(journal, *, as_of, caps):
+def audit_logic(journal, *, as_of, caps, propagate=False):
     """Check ground rules and immutable premise IDs in one bounded snapshot.
 
     Rules are caller-declared constraints, not learned truths. The result is
@@ -42,6 +42,8 @@ def audit_logic(journal, *, as_of, caps):
     Historical reads are bounded, not incremental. No physical quota claim.
     """
     instant(as_of)
+    if type(propagate) is not bool:
+        raise ValueError('propagate must be boolean')
     if type(caps) is not LogicCaps:
         raise ValueError('explicit logic caps required')
     if journal._db.in_transaction:
@@ -172,10 +174,50 @@ def audit_logic(journal, *, as_of, caps):
             disagreements.append({'coordinate': list(coordinate),
                 'alternatives': [{'canonical_value': v, 'ids': sorted(ids)}
                                  for v, ids in sorted(group.items())]})
-    payload = canonical(dict(schema='aco-logic-audit-v1', **pin, as_of=as_of,
+    result = dict(schema='aco-logic-audit-v1', **pin, as_of=as_of,
         matched_rules=sorted(matched), issues=sorted(issues, key=lambda r: (r['id'], r['reason'])),
         disagreements=disagreements, status='review_required' if issues or disagreements else 'no_detected_issue',
-        truth_verified=False, action_authorized=False)).encode('ascii')
+        truth_verified=False, action_authorized=False)
+    if propagate:
+        result.update(_propagate(pin, matched, users, disagreements, tick))
+    payload = canonical(result).encode('ascii')
     if len(payload) > caps.output_bytes:
         raise LimitExceeded('logic output budget exceeded')
     return payload
+
+
+def _propagate(pin, matched, users, disagreements, tick):
+    """Conservative quarantine; never resolve a conflict by choosing a side.
+
+    Follow only previously matched derivations, with one traversal per
+    disagreement coordinate. All traversals share the original visit budget.
+    Stable review IDs are advisory deduplication keys, not persisted receipts.
+    """
+    eligible = set(matched)
+    quarantined, reviews = set(), []
+    for disagreement in disagreements:
+        tick()
+        roots = set()
+        for alternative in disagreement['alternatives']:
+            tick()
+            for ident in alternative['ids']:
+                tick()
+                roots.add(ident)
+        seen = set(roots)
+        pending = deque(sorted(roots))
+        while pending:
+            tick()
+            ident = pending.popleft()
+            for child in users.get(ident, ()):
+                tick()
+                if child in eligible and child not in seen:
+                    seen.add(child)
+                    pending.append(child)
+        affected = sorted(seen & eligible)
+        quarantined.update(affected)
+        review = dict(disagreement=disagreement, affected=affected)
+        review['review_id'] = digest(dict(project=pin['project'], **review))
+        reviews.append(review)
+    return dict(schema='aco-logic-audit-v2', syntactic_matches=sorted(eligible),
+        matched_rules=sorted(eligible - quarantined), quarantined=sorted(quarantined),
+        conflict_reviews=reviews, review_receipts_persisted=False)

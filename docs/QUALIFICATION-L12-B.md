@@ -1,0 +1,5 @@
+# L12-B — conservative contradiction propagation
+
+Run only `python -B -m unittest -v tests.test_logic_propagation` on the exact candidate, using synthetic fixtures. Record interpreter, SQLite, exit status, elapsed/CPU time and RSS. PC qualification requires the existing guard and sequential queue.
+
+`audit_logic(..., propagate=True)` returns v2 with syntactic matches, remaining matches, quarantined derivations, and per-coordinate review proposals. The original v1 default is retained. Both alternatives and all previously matched descendants are quarantined, even if removing one premise might make an apparent conflict disappear. No automatic resolution or write. All propagation traversals share the original visit budget, with cooperative checkpoints. Review IDs exclude the journal checkpoint and include project, conflicting alternatives and affected IDs; no durable receipt or suppression yet. Previously unmatched derivations remain covered by v1 issues. Unaffected matches are not evidence of truth or safe action. Whole-history read remains bounded rather than incremental; no hard physical quota or semantic-language claim.
