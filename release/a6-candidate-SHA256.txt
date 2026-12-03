@@ -1,0 +1,5 @@
+d5c678fb70a587975f155e3bd89f37a3ebe9a9174e51ae5447ee1f35178a7a18  ACO-0.1.0a6-candidat-prive.zip
+78e9ddc0d9d732d2f84478b587d0943e3ee178b74d7f5bd70c5d6df8c9f5226a  ACO-a6-phase3-suite.log
+9e4538825af0158a8decf892f5e27d4abd2be653acd42a46cbf47e69e51a520c  ACO-a6-phase3-sources.zip
+9b4794c2066538467f6dbcd0a5cf5bb077f773911bd8ca068f83b9b91b3a6b1f  ACO-a6-bundle-tests.log
+bc6aafed5d73f0f18228d1b59db9de29920e55957826c02b9253d82ac9ff8876  test_a6_bundle.py
