@@ -7,6 +7,7 @@ from .bounded import LimitExceeded, _positive, _read
 from .contradictions import _claim
 from .graph_checks import checkpoint
 from .journal import Conflict, canonical, digest, instant
+from .logic_reviews import ReviewPolicy, plan_reviews
 
 RULE = 'logic:rule:'
 DERIVE = 'logic:derive:'
@@ -34,7 +35,7 @@ def _literal(v):
     return canonical(v)
 
 
-def audit_logic(journal, *, as_of, caps, propagate=False):
+def audit_logic(journal, *, as_of, caps, propagate=False, review_policy=None):
     """Check ground rules and immutable premise IDs in one bounded snapshot.
 
     Rules are caller-declared constraints, not learned truths. The result is
@@ -44,6 +45,8 @@ def audit_logic(journal, *, as_of, caps, propagate=False):
     instant(as_of)
     if type(propagate) is not bool:
         raise ValueError('propagate must be boolean')
+    if review_policy is not None and (type(review_policy) is not ReviewPolicy or not propagate):
+        raise ValueError('explicit propagation and review policy required')
     if type(caps) is not LogicCaps:
         raise ValueError('explicit logic caps required')
     if journal._db.in_transaction:
@@ -180,6 +183,8 @@ def audit_logic(journal, *, as_of, caps, propagate=False):
         truth_verified=False, action_authorized=False)
     if propagate:
         result.update(_propagate(pin, matched, users, disagreements, tick))
+    if review_policy is not None:
+        result.update(plan_reviews(pin, history, active, as_of, result['conflict_reviews'], review_policy, tick))
     payload = canonical(result).encode('ascii')
     if len(payload) > caps.output_bytes:
         raise LimitExceeded('logic output budget exceeded')
