@@ -1,4 +1,5 @@
 """Advisory loop diagnostics over immutable attempt receipts and L03 states."""
+from .graph_checks import checkpoint as _graph_checkpoint
 from .journal import Conflict, digest, instant
 from .progress import project_progress
 
@@ -21,12 +22,14 @@ def _prefix(state, history, at):
     now = instant(at)
     latest = {}
     for e in history:
+        _graph_checkpoint()
         if instant(e['at']) <= now:
             latest[e['key']] = e
     current = {e['id']: e for e in latest.values()
                if e['expires'] is None or instant(e['expires']) > now}
     active, unsupported = [], []
     for e in sorted(current.values(), key=lambda x: x['key']):
+        _graph_checkpoint()
         if e['kind'] == 'fact' and not all(
                 ref in current and current[ref]['kind'] == 'evidence'
                 for ref in e['evidence']):
@@ -53,6 +56,7 @@ def _receipt(e):
 def _scope(task, latest):
     seen, pending = set(), [task]
     while pending:
+        _graph_checkpoint()
         key = pending.pop()
         if key in seen:
             continue
@@ -64,6 +68,7 @@ def _scope(task, latest):
 
 def _cycle(actions, max_period):
     for p in range(1, min(max_period, len(actions) // 2) + 1):
+        _graph_checkpoint()
         if actions[-p:] == actions[-2*p:-p]:
             return p
     return None
@@ -86,6 +91,7 @@ def diagnose_loops(journal, *, as_of, max_attempts, max_stagnant,
     current = project_progress(_Snapshot(state, as_of), as_of=as_of)
     tracks = {}
     for i, e in records:
+        _graph_checkpoint()
         v = _receipt(e)
         key, at = v['task'], e['at']
         old = tracks.get(key)
@@ -120,6 +126,7 @@ def diagnose_loops(journal, *, as_of, max_attempts, max_stagnant,
             old['actions'].append(v['action'])
     items = []
     for row in current['tasks']:
+        _graph_checkpoint()
         key = row['key']
         t = tracks.get(key, {'count': 0, 'stagnant': 0, 'credits': 0, 'actions': []})
         period = _cycle(t['actions'], max_cycle_period)

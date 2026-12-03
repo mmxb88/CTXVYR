@@ -2,6 +2,7 @@
 import json
 import sqlite3
 
+from .graph_checks import checkpoint as _graph_checkpoint
 from .anti_loop import PREFIX, _prefix
 from .bounded import LimitExceeded, _positive
 from .chunked import SliceCaps, ChunkedProjection
@@ -53,6 +54,7 @@ class SingleScanLoops:
         limits = dict(max_attempts=max_attempts, max_stagnant=max_stagnant,
                       max_cycle_period=max_cycle_period, max_receipts=max_receipts)
         for name, value in limits.items():
+            _graph_checkpoint()
             _positive(name, value)
         key = (journal.project, job)
         db = journal._db
@@ -83,6 +85,7 @@ class SingleScanLoops:
             if s['ordinal'] and db.execute('SELECT 1 FROM checkpoints WHERE ordinal=? AND id=? AND cursor=?', (s['ordinal'], s['checkpoint'], target)).fetchone() is None:
                 raise Conflict('pinned checkpoint missing')
             for seq, sha in ((target,s['target_anchor']), (s['scan'],s['scan_anchor']), (s['replay'],s['replay_anchor'])):
+                _graph_checkpoint()
                 if not 0 <= seq <= target or anchor(db,seq) != sha:
                     raise Conflict('pinned boundary changed')
             self._bound(s, caps)
@@ -92,6 +95,7 @@ class SingleScanLoops:
                 raise Conflict('invalid replay phase')
             if phase == 'scan':
                 while s['scan'] < target and rows < caps.rows:
+                    _graph_checkpoint()
                     meta = db.execute('SELECT seq,length(CAST(id AS BLOB))+length(CAST(business_key AS BLOB))+length(CAST(body AS BLOB))+length(CAST(sha256 AS BLOB)) FROM events WHERE seq>? AND seq<=? ORDER BY seq LIMIT 1', (s['scan'],target)).fetchone()
                     if meta is None or meta[0] != s['scan']+1:
                         raise Conflict('gap in pinned journal')
@@ -144,6 +148,7 @@ class SingleScanLoops:
     def _advance(s, at):
         pending = []
         for seq, e in s['future']:
+            _graph_checkpoint()
             if e['at'] <= at:
                 _activate(s,seq,e)
             else:

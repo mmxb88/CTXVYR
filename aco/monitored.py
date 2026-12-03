@@ -5,6 +5,7 @@ from threading import Lock
 from .bounded import _positive
 from .chunked import SliceCaps
 from .chunked_unified import ChunkedUnified
+from .graph_checks import graph_scope
 from .journal import Conflict
 from .pressure import PressureGate
 
@@ -84,9 +85,11 @@ class MonitoredUnified(ChunkedUnified):
         return result
 
     def step(self, journal, *, gate, reader, clock, constrained_rows,
-             constrained_bytes, **opts):
+             constrained_bytes, graph_interval=None, **opts):
         if type(gate) is not PressureGate:
             raise ValueError('explicit gate required')
+        if graph_interval is not None:
+            _positive('graph_interval', graph_interval)
         _positive('constrained_rows', constrained_rows)
         _positive('constrained_bytes', constrained_bytes)
         for key in ('current_caps', 'loop_caps'):
@@ -104,8 +107,9 @@ class MonitoredUnified(ChunkedUnified):
                     opts[key] = replace(caps, rows=min(caps.rows, constrained_rows),
                                         input_bytes=min(caps.input_bytes, constrained_bytes))
             try:
-                result = super().step(_GuardedJournal(journal, self._check), **opts)
-                self._check()
+                with graph_scope(self._check, graph_interval):
+                    result = super().step(_GuardedJournal(journal, self._check), **opts)
+                    self._check()
             except _Suspend:
                 return dict(pressure=gate.level, suspended=True, result=None)
             return dict(pressure=gate.level, suspended=False, result=result)

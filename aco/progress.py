@@ -1,6 +1,7 @@
 """Read-only task projection from one L01 snapshot; no action authorization."""
 import heapq
 
+from .graph_checks import checkpoint as _graph_checkpoint
 from .journal import Conflict, instant
 
 PREFIX = 'task:'
@@ -47,6 +48,7 @@ def project_progress(journal, *, as_of):
     state = journal.recover(as_of=as_of)
     latest = {}
     for e in state['history']:
+        _graph_checkpoint()
         if instant(e['at']) <= now:
             latest[e['key']] = e
     active = {e['id']: e for e in state['current']}
@@ -55,6 +57,7 @@ def project_progress(journal, *, as_of):
         seen = set()
         pending = list(e['evidence'])
         while pending:
+            _graph_checkpoint()
             ident = pending.pop()
             if ident in seen:
                 continue
@@ -67,6 +70,7 @@ def project_progress(journal, *, as_of):
 
     critical = [e for e in latest.values() if e['kind'] in ('objective', 'constraint')]
     for e in critical:
+        _graph_checkpoint()
         if e['id'] not in active or not supported(e):
             raise Conflict('critical entry unavailable: ' + e['id'])
     critical_ids = sorted(e['id'] for e in critical)
@@ -79,7 +83,9 @@ def project_progress(journal, *, as_of):
     outgoing = {k: [] for k in tasks}
     degree = dict.fromkeys(tasks, 0)
     for k, v in values.items():
+        _graph_checkpoint()
         for dep in v['depends_on']:
+            _graph_checkpoint()
             if dep in tasks:
                 degree[k] += 1
                 outgoing[dep].append(k)
@@ -87,6 +93,7 @@ def project_progress(journal, *, as_of):
     heapq.heapify(queue)
     results = {}
     while queue:
+        _graph_checkpoint()
         k = heapq.heappop(queue)
         e, v = tasks[k], values[k]
         declared = v['status']
@@ -99,6 +106,7 @@ def project_progress(journal, *, as_of):
         if not supported(e):
             review.append('evidence_unavailable')
         for dep in v['depends_on']:
+            _graph_checkpoint()
             if dep not in results:
                 blocked.append('dependency_missing:' + dep)
             elif results[dep]['effective'] != 'complete':
@@ -120,6 +128,7 @@ def project_progress(journal, *, as_of):
                       'reasons': sorted(set(review + blocked)),
                       'ready_for_review': effective == 'pending'}
         for child in outgoing[k]:
+            _graph_checkpoint()
             degree[child] -= 1
             if degree[child] == 0:
                 heapq.heappush(queue, child)

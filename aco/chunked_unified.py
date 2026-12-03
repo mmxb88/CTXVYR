@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+from .graph_checks import checkpoint as _graph_checkpoint
 from .anti_loop import _prefix, _Snapshot
 from .bounded import LimitExceeded, _positive
 from .chunked import ChunkedProjection, SliceCaps
@@ -62,6 +63,7 @@ class ChunkedUnified:
         _positive('report_bytes', report_bytes)
         _positive('max_attempts_per_issue', max_attempts_per_issue)
         for n in (context_bytes, max_proposals):
+            _graph_checkpoint()
             if type(n) is not int or n < 0:
                 raise ValueError('nonnegative integer required')
         if type(current_caps) is not SliceCaps or type(loop_caps) is not SliceCaps:
@@ -70,6 +72,7 @@ class ChunkedUnified:
                 'max_attempts', 'max_stagnant', 'max_cycle_period', 'max_receipts'}:
             raise ValueError('invalid loop limits')
         for k, v in loop_limits.items():
+            _graph_checkpoint()
             _positive(k, v)
         source = _source(journal, source_epoch)
         key = (journal.project, job)
@@ -117,6 +120,7 @@ class ChunkedUnified:
             _, at, _, cp, target, _, _, _, entries, size = state
             compact, total = [], 0
             for k, seq, body, sha, cost in db.execute('SELECT key,seq,body,sha,bytes FROM slice_latest_v1 WHERE project=? AND job=? ORDER BY seq', key):
+                _graph_checkpoint()
                 total += sum(len(s.encode('utf-8')) for s in (k, body, sha))
                 if total > caps.state_bytes or len(compact) >= caps.state_entries:
                     raise LimitExceeded('compact view exceeds budget')

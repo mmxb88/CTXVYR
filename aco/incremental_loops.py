@@ -2,6 +2,7 @@
 import json
 import sqlite3
 
+from .graph_checks import checkpoint as _graph_checkpoint
 from .anti_loop import PREFIX, _Snapshot, _cycle, _prefix, _receipt, _scope
 from .bounded import LimitExceeded, _Meter, _Replay, _positive
 from .incremental import _source
@@ -52,6 +53,7 @@ def _report(state, snapshot, limits):
     current = project_progress(_Snapshot(snapshot, at), as_of=at)
     items = []
     for row in current['tasks']:
+        _graph_checkpoint()
         key = row['key']
         t = state['tracks'].get(key, {'count': 0, 'stagnant': 0, 'credits': 0, 'actions': []})
         period = _cycle(t['actions'], limits['max_cycle_period'])
@@ -77,6 +79,7 @@ def _report(state, snapshot, limits):
 def _check_entries(state, cap):
     count = len(state['latest']) + len(state['future']) + len(state['tracks'])
     for t in state['tracks'].values():
+        _graph_checkpoint()
         count += sum(len(t[k]) for k in ('scope', 'seen', 'previous', 'actions'))
     if count > cap:
         raise LimitExceeded('loop state entry budget exceeded')
@@ -97,6 +100,7 @@ def _activate(state, seq, e):
 def _advance_time(state, at, meter):
     pending = []
     for seq, e in state['future']:
+        _graph_checkpoint()
         meter.visit()
         if e['at'] <= at:
             if e['key'].startswith(PREFIX):
@@ -179,10 +183,12 @@ class IncrementalLoops:
                     raise Conflict('cached boundary missing')
                 delta = []
                 while last < cursor:
+                    _graph_checkpoint()
                     page = db.execute('SELECT seq,length(CAST(id AS BLOB))+length(CAST(business_key AS BLOB))+length(CAST(body AS BLOB))+length(CAST(sha256 AS BLOB)) FROM events WHERE seq>? AND seq<=? ORDER BY seq LIMIT ?', (last, cursor, min(page_size, max_delta_rows-len(delta)+1))).fetchall()
                     if not page:
                         raise Conflict('checkpoint cursor missing')
                     for seq, size in page:
+                        _graph_checkpoint()
                         if len(delta) == max_delta_rows or size > max_row_bytes or size > max_delta_bytes-total:
                             raise LimitExceeded('delta budget exceeded')
                         row = db.execute('SELECT seq,id,business_key,version,body,sha256 FROM events WHERE seq=?', (seq,)).fetchone()
@@ -202,11 +208,13 @@ class IncrementalLoops:
                     history = [e for _, e in delta]
                     replay = _Replay(state, history, meter)
                     for i, e in records:
+                        _graph_checkpoint()
                         snapshot, latest = replay.project(i, e['at'])
                         _record(state['tracks'], e, snapshot, latest, max_cycle_period)
                         _check_entries(state, max_entries)
                     # Current projection only needs non-receipt latest entries.
                     for seq, e in delta:
+                        _graph_checkpoint()
                         meter.visit()
                         if e['at'] > as_of:
                             state['future'].append([seq, e])
@@ -216,6 +224,7 @@ class IncrementalLoops:
                 else:
                     at = state['as_of']
                     for seq, e in delta:
+                        _graph_checkpoint()
                         meter.visit()
                         if e['key'].startswith(PREFIX) and e['at'] <= as_of:
                             if e['at'] < at:

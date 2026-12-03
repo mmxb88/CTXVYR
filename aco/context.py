@@ -1,4 +1,5 @@
 """Deterministic, byte-budgeted context; no model or external actions."""
+from .graph_checks import checkpoint as _graph_checkpoint
 from .journal import Conflict, canonical, instant
 
 
@@ -26,11 +27,13 @@ def build_context(journal, *, as_of, budget_bytes):
     state = journal.recover(as_of=as_of)
     latest = {}
     for e in state['history']:
+        _graph_checkpoint()
         if instant(e['at']) <= now:
             latest[e['key']] = e
     active = {e['id']: e for e in state['current']}
     # Expired critical revisions must not silently disappear or fall back.
     for e in latest.values():
+        _graph_checkpoint()
         if e['kind'] in CRITICAL and e['id'] not in active:
             raise Conflict('critical entry unavailable: ' + e['id'])
 
@@ -42,6 +45,7 @@ def build_context(journal, *, as_of, budget_bytes):
         found = set()
         pending = [ident]
         while pending:
+            _graph_checkpoint()
             ref = pending.pop()
             if ref in found:
                 continue
@@ -50,6 +54,7 @@ def build_context(journal, *, as_of, budget_bytes):
                 return None
             found.add(ref)
             for dep in e['evidence']:
+                _graph_checkpoint()
                 if dep not in active or active[dep]['kind'] != 'evidence':
                     return None
                 pending.append(dep)
@@ -60,6 +65,7 @@ def build_context(journal, *, as_of, budget_bytes):
     # Exclusions are explicit counts, not an unbounded list of omitted IDs.
     unsupported = set(state['unsupported_fact_ids'])
     for ident in sorted(active, key=order):
+        _graph_checkpoint()
         dependencies = closure(ident)
         if active[ident]['kind'] in CRITICAL:
             if dependencies is None:
@@ -87,6 +93,7 @@ def build_context(journal, *, as_of, budget_bytes):
     if len(payload) > budget_bytes:
         raise BudgetExceeded(budget_bytes, len(payload))
     for ident, dependencies in optional:
+        _graph_checkpoint()
         if ident in selected:
             continue
         candidate = selected | dependencies

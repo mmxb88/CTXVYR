@@ -1,4 +1,5 @@
 """Read-only bounded review proposals for exact structured disagreements."""
+from .graph_checks import checkpoint as _graph_checkpoint
 from .contradictions import project_contradictions
 from .journal import Conflict, digest, instant
 
@@ -56,6 +57,7 @@ def plan_reflection(journal, *, as_of, max_attempts_per_issue, max_proposals):
     report = project_contradictions(_Snapshot(state, as_of), as_of=as_of)
     attempted = {}
     for e in state['history']:
+        _graph_checkpoint()
         if instant(e['at']) > now or not e['key'].startswith(PREFIX):
             continue
         coordinate, basis = _review(e)
@@ -69,6 +71,7 @@ def plan_reflection(journal, *, as_of, max_attempts_per_issue, max_proposals):
     ordered = sorted(report['disagreements'], key=lambda d: (
         PRIORITY[d['category']], d['scope'], d['subject'], d['predicate']))
     for d in ordered:
+        _graph_checkpoint()
         coordinate = (d['scope'], d['subject'], d['predicate'])
         basis = digest({'coordinate': list(coordinate), 'category': d['category'],
                         'alternatives': d['alternatives']})
