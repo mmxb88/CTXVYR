@@ -1,0 +1,9 @@
+# L19-E — optimized alpha a5 qualification
+
+Parent 5bac3b5faa199047e7b44b3b12f92eae55fe2576. Reconstructed local checkout, not exhaustive remote tree attestation. Python 3.13.5, SQLite 3.46.1. Source suite 499/499 first run, 14.894 s unittest, 16.01 s elapsed, 197264 KiB peak RSS. Installed/historical artifact suites excluded explicitly. No engine code changes in this lot.
+
+Offline build with local setuptools, no dependency resolution or build isolation, SOURCE_DATE_EPOCH=1796328000. Wheel 91149 bytes, SHA-256 04779b0c810d8898083ca9f537b9ea2b793072196dbdd3181ee28eb8b5eb19b3. All 42 engine module bytes match local sources and installed wheel. Exactly four engine modules differ from the pinned a4 wheel. Python 3.10 grammar checked, not execution on Python 3.10.
+
+Fresh a5 venv, external directory with only copied tests/examples and runner, PYTHONPATH/PYTHONHOME removed. Installed suite 40/40 first run, 2.588 s unittest, 2.72 s elapsed, 25832 KiB peak RSS. Includes 17 strict adapter and optimization tests, CLI/config/client/portability tests and three a5 artifact checks; a4/a5/a4 MCP parity on synthetic journal, journal unchanged. Reused prior a4 venv for rollback. No historical result double-counting. Python audit hooks in test parent block network and unapproved subprocess operations, not inherited confinement or native OS isolation.
+
+Run source qualification from source root: python -B benchmarks/qualification_l19.py. For installed runner copy tests, examples and qualification_installed_a5.py outside source, set ACO_WHEEL, ACO_RELEASE_A4_WHEEL, ACO_INSTALLED_CLI and ACO_RELEASE_A4_CLI to exact artifact/CLI paths. L19-D comparative performance logs are prior measurements, not repeated in this lot. No model calls, native Windows/macOS test, official MCP SDK, signature, main merge, deployment or PC changes. Strict mode remains opt-in Python only.
