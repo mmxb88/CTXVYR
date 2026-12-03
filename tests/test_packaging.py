@@ -45,12 +45,12 @@ class PackagingTests(unittest.TestCase):
             self.assertIn('aco/journal.py',names)
             self.assertFalse(any(n.startswith(('tests/','benchmarks/','docs/')) for n in names))
             meta = z.read(next(n for n in names if n.endswith('/METADATA'))).decode()
-            self.assertIn('Version: 0.1.0a2',meta)
+            self.assertIn('Version: 0.1.0a3',meta)
             self.assertNotIn('Requires-Dist:',meta)
 
     def test_installed_version_and_help(self):
         r = self.invoke(['--version']); self.assertEqual(r.returncode,0)
-        self.assertEqual(r.stdout,b'aco 0.1.0a2\n')
+        self.assertEqual(r.stdout,b'aco 0.1.0a3\n')
         r = self.invoke(['mcp','--help']); self.assertEqual(r.returncode,0)
         self.assertIn(b'--source-epoch',r.stdout)
 
