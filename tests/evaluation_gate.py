@@ -4,8 +4,10 @@ from tests.cognitive_pairs import ARMS, CASES, score
 import json
 
 
-def freeze(prompts, manifest):
-    expected = {c.key: (c.expected, list(c.refs)) for c in CASES}
+def freeze(prompts, manifest, *, cases=CASES):
+    expected = {c.key: (c.expected, list(c.refs)) for c in cases}
+    if not expected or len(expected) != len(cases):
+        raise ValueError('empty or duplicate case keys')
     if len(prompts) != len(expected)*len(ARMS) or len(manifest) != len(prompts):
         raise ValueError('incomplete paired experiment')
     lookup = {p['trial']: p for p in prompts}
@@ -27,8 +29,8 @@ def freeze(prompts, manifest):
                        manifest=sorted(manifest,key=lambda x:x['trial'])))
 
 
-def compare(prompts, manifest, responses, *, frozen_sha, provenance):
-    if freeze(prompts, manifest) != frozen_sha:
+def compare(prompts, manifest, responses, *, frozen_sha, provenance, cases=CASES):
+    if freeze(prompts, manifest, cases=cases) != frozen_sha:
         raise ValueError('experiment changed after freezing')
     if set(responses) - {m['trial'] for m in manifest}:
         raise ValueError('unknown response trial')
@@ -40,7 +42,7 @@ def compare(prompts, manifest, responses, *, frozen_sha, provenance):
     wrong = {'wrong_answer','wrong_reference'}
     comparisons = {}
     for baseline in ('history','current'):
-        pairs = [(outcomes[c.key,baseline],outcomes[c.key,'aco']) for c in CASES]
+        pairs = [(outcomes[c.key,baseline],outcomes[c.key,'aco']) for c in cases]
         eligible = [(a,b) for a,b in pairs if a in valid and b in valid]
         a_errors = sum(a in wrong for a,b in eligible)
         b_errors = sum(b in wrong for a,b in eligible)
