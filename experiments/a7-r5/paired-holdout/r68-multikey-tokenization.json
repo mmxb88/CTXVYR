@@ -1,0 +1,103 @@
+{
+  "schema": "ctxvyr-r68-multikey-prompt-tokenization-v1",
+  "date": "2026-12-05",
+  "scope": "Actual local SDK retrieval, deterministic preparation/verification, and tokenization only. Nine cases (4/8/16 requested keys × 0/16/64 distractors), five initial revisions per available key.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "model_sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "verified_sources": 51,
+    "sqlite_bytes_unchanged": true
+  },
+  "cases": {
+    "4-0": {
+      "plain": 958,
+      "selected": 323,
+      "resolved": 240
+    },
+    "4-16": {
+      "plain": 1806,
+      "selected": 323,
+      "resolved": 240
+    },
+    "4-64": {
+      "plain": 4350,
+      "selected": 323,
+      "resolved": 240
+    },
+    "8-0": {
+      "plain": 1765,
+      "selected": 490,
+      "resolved": 323
+    },
+    "8-16": {
+      "plain": 2613,
+      "selected": 490,
+      "resolved": 323
+    },
+    "8-64": {
+      "plain": 5157,
+      "selected": 490,
+      "resolved": 323
+    },
+    "16-0": {
+      "plain": 3389,
+      "selected": 826,
+      "resolved": 491
+    },
+    "16-16": {
+      "plain": 4237,
+      "selected": 826,
+      "resolved": 491
+    },
+    "16-64": {
+      "plain": 6781,
+      "selected": 826,
+      "resolved": 491
+    }
+  },
+  "totals": {
+    "plain": 31056,
+    "selected": 4917,
+    "resolved": 3162
+  },
+  "reduction_pct": {
+    "selected": 84.16731066460588,
+    "resolved": 89.81839258114374
+  },
+  "largest_case_reduction_pct": {
+    "selected": 87.81890576611119,
+    "resolved": 92.75918006193777
+  },
+  "fits_512_prompt_only": {
+    "plain": 0,
+    "selected": 6,
+    "resolved": 9
+  },
+  "execution": {
+    "cases": 9,
+    "tokenizations": 27,
+    "model_inferences": 0,
+    "verified_sources": 51,
+    "wall_seconds": 2.969912,
+    "exit": 0
+  },
+  "method": "llama-tokenize --ids --no-bos --no-escape --log-disable -f; special token parsing enabled. Plain includes compact historical and foreign records; selected includes SDK statuses and selected records; resolved includes deterministic rows; common instruction and request metadata.",
+  "provenance": {
+    "runner_sha256": "d718a4e9102a1a318fdb138187fda96dd46eaf4154d88898c236129ca6be741b",
+    "receipts_sha256": "7840f1c157b9c439e5a8d1c77d5ca45cbe916ee26f4182c118d4308c160f56b9",
+    "result_sha256": "ce4f444cab731e3a309c5cbab81c3fa4720234fb927baf4b13f540a87a57f17f",
+    "evidence_zip_sha256": "201960c4b2316f8d872cb97065ad75036450eb4a105cc0716675d306a052890c",
+    "evidence_zip_bytes": 46752,
+    "manifest_verified": 60
+  },
+  "limitations": [
+    "Tokenization of serialized input prompts, not actual generation or total-token accounting. No accuracy, latency or model throughput comparison in R68.",
+    "Full-history baseline includes foreign and irrelevant records by construction; savings depend on baseline and workload. Optimized retrieval does not prove generic compression or production security.",
+    "512-token fit is input-only, excluding generation reserve. Multi-key generation requires a separate output format and context-budget admission.",
+    "Synthetic scenarios, not independent evaluation. No new Actions, costs or original engine changes. Prior 252 comparative inferences unchanged."
+  ]
+}
