@@ -1,0 +1,69 @@
+{
+  "schema": "ctxvyr-r87-explicit-mcp-cancellation-v1",
+  "scope": "Experimental single-active-request Linux stdio transport, integrated into R86 launcher, 15 subprocess-based transport tests and one real model interruption/recovery session with a raw client.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "adaptive_mcp": "0.1.0a1",
+    "protocol": "2025-06-18 subset",
+    "specification": "https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/cancellation",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "request_bytes": 8192,
+    "response_bytes": 8192,
+    "session_messages": 32,
+    "cpu_cap_seconds": 24,
+    "wall_cap_seconds": 25,
+    "poll_interval_seconds": 0.05
+  },
+  "tests": {
+    "passed": 15,
+    "total": 15,
+    "seconds": 0.84
+  },
+  "integration": {
+    "verified_installed_sources": 61,
+    "active_model_pids": [
+      10593
+    ],
+    "wrong_type_ignored": true,
+    "cancelled_request_id": 2,
+    "cancelled_reply_absent": true,
+    "model_processes_gone": true,
+    "seconds_to_ping_reply": 0.031798163001440116,
+    "post_cancel_request_id": 4,
+    "post_cancel_correct_rows": 2,
+    "session_exit": 0,
+    "sqlite_bytes_unchanged": true,
+    "wall_seconds": 3.2424145840013807
+  },
+  "provenance": {
+    "prior_r86_zip_sha256": "eff75c3c4f18839e355f4a435e43876e52a0b5639790e33851c346f3afca338a",
+    "protocol_cancel_sha256": "66d353ddfb2cd59de4c174100d41a3a0cbefd185d770c635b8cfffdc7a57a01a",
+    "ai_launcher_sha256": "6a8c46ae4b360f0bd1476463db35e5f95c5f2686a4d09b46af753ccc1d659244",
+    "direct_launcher_sha256": "ed4a265b46ff48caa071809944959539dcc79acd092acc5abc507f2ce675c9a2",
+    "unified_launcher_sha256": "d3bf4df52ba4a869bbe67ba4e14d8c53b83bfea215d4e15c8e944b52134a6ec0",
+    "tests_sha256": "f32da89adebdf68154ada1aac6eb9a0ce5cf0e77101ab0ea08e2796ee24cec96",
+    "integration_sha256": "a33678ca8f4afb407e38bc3bd0d09eb5547e6fd7c7765bd1a5d19dde4bbcfd30",
+    "result_sha256": "83e2d00d7495c99acd450a61cc86046ed277f1fb690ccdf53e5f483e6ed43f56",
+    "tests_log_sha256": "9eff30f35c4b82a3042f18826623d9ecf12e5ce72b8d07c780fdda7f0083bcd2",
+    "archive_sha256": "2525cad5d2e9b1b67c176703a46b143930e53512f848cd9ea584d9b35a2d5014",
+    "archive_bytes": 13980,
+    "manifest_verified": 13,
+    "source_commits": [
+      "02ee9458e7209664fdb662ac3198c0acfd382924",
+      "ab9a5f44910c2339d7026588c81cb0e1df3eac05",
+      "72cfad7676bf222a790e8453664c5d62eb84bccf",
+      "3fa9ceb3d338d1128531b711f0e2c4ce7b34f5aa",
+      "25288694dfa4494eed19a4b879c2e357d650fb96",
+      "9aed1f67a500a939fdebd88f3b0773a61825bf31"
+    ]
+  },
+  "limitations": [
+    "Single active request; other frames queued subject to session bounds. Cancellation for not-yet-active queued requests is ignored. Once message cap reached, no further notification is read. Cooperative polling only; synchronous deterministic operations checked at boundaries; race at response publication remains possible.",
+    "Observed model PID absent by ping response and same session usable, not a general latency guarantee or proof against escaped descendants. No raw model output or signal receipt retained in this integration. No official MCP client, remote transport, concurrency within one session, or hard aggregate resource certification.",
+    "New 15 tests use synthetic host callback; real model integration covers AI path only, not separate full direct launcher regression. Historical 132 checks not rerun. Integration script and traces in archive. Six source/test files published with matching blobs.",
+    "No new GitHub Actions initiated, paid API, PyPI publication or original wheel change."
+  ]
+}
