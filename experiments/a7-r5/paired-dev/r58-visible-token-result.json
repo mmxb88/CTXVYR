@@ -1,0 +1,103 @@
+{
+  "schema": "ctxvyr-r58-paired-development-extension-v1",
+  "date": "2026-12-05",
+  "scope": "Six new development cases, one per stratum, excluding all R56/R57 cases; 18 actual local inference calls; retokenization of all 54 visible outputs from R56–R58",
+  "configuration": {
+    "base": "R56/R57",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "grammar_sha256": "b92784391e04fc293d0f96d2ec369c74effdcc48048a8c4f8178a90d1601ce8d",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "installed_sources_verified": 51,
+    "sqlite_bytes_unchanged": true
+  },
+  "provenance": {
+    "runner_sha256": "833ca84f14535372bb27169d34933d3f0a8e89fe372125d06cae14fdd8559b1d",
+    "receipts_sha256": "e3be744018fb46894eb13e7acfcccffc834acebe07936cb8d13f7f7fc027ce09",
+    "stdout_sha256": "8178722532abc713ba3362d784127131cc423862ec5dcde3d00cbd40a27a9b2c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "visible_count_script_sha256": "3c5df1b1392f4b61a4ab8fab63b7233171fe086fa30dcdd0f2bd0f01b82a89c5",
+    "visible_count_receipts_sha256": "eab079fea18504b67f5af1c52f401d70ceb7341797deeb3126f61c9c98aa61df"
+  },
+  "results": {
+    "plain": {
+      "n": 6,
+      "correct_accepted": 0,
+      "incorrect_accepted": 5,
+      "malformed": 1,
+      "input_tokens": 1586,
+      "eval_runs": 119,
+      "visible_output_retokenized": 119,
+      "wall_seconds": 12.610288,
+      "cpu_seconds": 24.154435
+    },
+    "selected": {
+      "n": 6,
+      "correct_accepted": 5,
+      "incorrect_accepted": 0,
+      "malformed": 1,
+      "input_tokens": 832,
+      "eval_runs": 120,
+      "visible_output_retokenized": 120,
+      "wall_seconds": 8.091666,
+      "cpu_seconds": 15.0455
+    },
+    "resolved": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 696,
+      "eval_runs": 126,
+      "visible_output_retokenized": 126,
+      "wall_seconds": 6.95157,
+      "cpu_seconds": 12.977226
+    }
+  },
+  "cumulative_r56_r58": {
+    "distinct_cases": 18,
+    "paired_evaluations": 54,
+    "plain": {
+      "n": 18,
+      "correct_accepted": 1,
+      "incorrect_accepted": 8,
+      "malformed": 9,
+      "input_tokens": 4768,
+      "visible_output_retokenized": 426,
+      "wall_seconds": 38.747509,
+      "cpu_seconds": 74.352043
+    },
+    "selected": {
+      "n": 18,
+      "correct_accepted": 14,
+      "incorrect_accepted": 0,
+      "malformed": 4,
+      "input_tokens": 2501,
+      "visible_output_retokenized": 367,
+      "wall_seconds": 23.348413,
+      "cpu_seconds": 43.481079
+    },
+    "resolved": {
+      "n": 18,
+      "correct_accepted": 18,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 2095,
+      "visible_output_retokenized": 385,
+      "wall_seconds": 20.885542,
+      "cpu_seconds": 38.86184
+    }
+  },
+  "token_method": "llama-tokenize from verified runtime; trim outer whitespace and CLI end-of-text marker, then tokenize visible text with --ids --no-bos --no-escape --no-parse-special --log-disable. Counts matched aggregate eval_runs in each arm/lot; this is not proof of actual sampled token sequence, EOS accounting or provider billing tokens. Input plus visible output is a descriptive measure, not complete generation accounting.",
+  "limitations": [
+    "Public development corpus, not held-out; fixed arm order; resolved arm receives exact deterministic data. No general hallucination or accuracy guarantee.",
+    "Timing excludes fixture setup, initial admission and separate retokenization; CPU measurements are host plus child timing as in R57.",
+    "No new Actions run, no paid API, no changes to original a7 or R19."
+  ]
+}
