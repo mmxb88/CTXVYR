@@ -1,0 +1,63 @@
+{
+  "schema": "ctxvyr-r102-streaming-admission-v1",
+  "scope": "In-process experimental admission optimization for trusted frozen segmented constraints. Same R101 fixture and original five-wheel installation; original guard unchanged.",
+  "tests": {
+    "passed": 23,
+    "total": 23,
+    "inherited": 19,
+    "new": 4,
+    "seconds": 0.213
+  },
+  "fixture": {
+    "events": 1000032,
+    "segments": 32,
+    "sqlite_hashes_unchanged": 32
+  },
+  "benchmark": {
+    "baseline": {
+      "admission_seconds": 13.697039884002152,
+      "admission_maxrss_kib": 116068,
+      "final_maxrss_kib": 116068,
+      "requests": 6,
+      "exact_rows": 56,
+      "median_ms": 441.7873460006376
+    },
+    "streaming": {
+      "admission_seconds": 13.260675189001631,
+      "admission_maxrss_kib": 25080,
+      "final_maxrss_kib": 25592,
+      "requests": 6,
+      "exact_rows": 56,
+      "median_ms": 437.48238350053725
+    },
+    "admission_memory_reduction_percent": 78.39197711686253,
+    "installed_sources_verified": 67,
+    "model_calls": 0
+  },
+  "provenance": {
+    "prior_r101_commit": "f7efd6c0f2f257d2119bd07726c1396cf07b00cd",
+    "prior_archive_sha256": "afc3037b3dec555ff827dbed14e29f391926174a66f3a4f324173e09dbae3aac",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "streaming_sha256": "4e85156b0104424cf3220a50eebaf23576183335479827605df0e0e5ac529265",
+    "tests_sha256": "13172f85164371e244a2889ae47ec1d7aecf89e51dda5c4970345e367e433902",
+    "benchmark_sha256": "0e1d267ea7e899f77dfaad646b950e17e3c97b1da5fa499b5a2b90be9cbeccf6",
+    "baseline_result_sha256": "67b40fb0bc50a5098cab132e474e7d280173d64fc025569e7bfa65a282736c97",
+    "streaming_result_sha256": "353314459c4191d86cb46e4a515c2225ef3f8bce7d38e0bd15fa13af20083e7b",
+    "tests_log_sha256": "1b37560e19565b4d856b16c37807f33e79363b7b213b0162284ecb0f8655518e",
+    "verification_sha256": "12569d6de53791472e1941d98f6d0f7ea78fd508ed6f56ba61c0ff095596199d",
+    "integrity_log_sha256": "e690fa4dee9e0322b1ac4ee32cb622f0751edfc696db30d4f9fdecf06b2cf918",
+    "archive_sha256": "b0bd987d30205d2d3ffe1db97b5d9498e27e135cdc996a837bc3c9f092828071",
+    "archive_bytes": 13979,
+    "manifest_entries": 18,
+    "source_commits": [
+      "56311f2ce056f1b8dae5f6cd09eb8029f95c6233",
+      "319c175b9d57b8d5e3dc51a20337e318472ae357",
+      "8e076499b4876887251317695cf7cc71a67410e6"
+    ]
+  },
+  "limitations": [
+    "One separate process per mode, baseline first, synthetic repeated keys. RSS high-water at admission, not aggregate memory or hard bound. SQLite cache size is a suggested page cache budget, not hard memory ceiling. Query latency is effectively unchanged; no speedup guarantee. Streaming IDs relies on valid SQLite BINARY index order and explicitly rejects non-monotonic inputs.",
+    "Read transactions held during admission only; no cross-file atomicity, ABA protection or concurrent-writer qualification. All full-file hashes and lineage validation retained; no arbitrary migration. Initial final integrity command used wrong working directory, corrected and all 32 hashes matched.",
+    "No new MCP integration or official SDK replay, installation packaging or full historical regression run. New sources published; inherited imports available in prior R100 branch directory and evidence archive. No new Actions initiated, paid API, PyPI or public release."
+  ]
+}
