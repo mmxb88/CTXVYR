@@ -1,0 +1,88 @@
+{
+  "schema": "ctxvyr-r108-cooperative-readers-v1",
+  "scope": "Linux x86-64 CPython 3.13.5 experimental companion a3, shared reader lock during admission and lookup, exclusive maintenance retained; unchanged five original wheels and full pre/post digest validation.",
+  "build": {
+    "name": "ctxvyr-segmented-mcp",
+    "version": "0.1.0a3",
+    "wheel_sha256": "9dcdb2f4f0c921afeecab85aec52b6c1094dcbb0c3c6c4364a06de9f6e996c26",
+    "identical_builds": 2,
+    "backend": "setuptools 82.0.1",
+    "source_date_epoch": 1767225600
+  },
+  "tests": {
+    "passed": 71,
+    "total": 71,
+    "inherited": 61,
+    "new": 10,
+    "seconds": 1.082,
+    "interruptions": {
+      "passed": 5,
+      "total": 5,
+      "removed": 3,
+      "exact_rows": 10,
+      "power_loss_tested": false
+    },
+    "pip_check": "No broken requirements found."
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "events": 100004,
+    "segments": 4,
+    "normal_requests": 9,
+    "normal_exact_rows": 84,
+    "shared_reader_exact_rows": 1,
+    "exclusive_lock_refusals": 1,
+    "public_refusal_reason": "execution",
+    "invalid_argument_refusals": 2,
+    "initialization_seconds": 1.4535114369999746,
+    "median_ms_by_keys": {
+      "4": 34.16771899998139,
+      "8": 36.4025330000004,
+      "16": 38.56803400003628
+    },
+    "max_ms": 39.703327999973226,
+    "reaped_child_maxrss_kib": 49936,
+    "sqlite_and_manifest_unchanged": 5,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_wheels": 6,
+    "server_sources": 78,
+    "client_wheels": 29,
+    "client_sources": 691,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "prior_kit_sha256": "737e98f1a49a56a6b9e96f1ed11ac09f446aae840491c5ee81caaa15cb1b8a1a",
+    "prior_evidence_sha256": "8ce38b42bd83ce6677a9cd79f78956e3ccfaec082fc24f25a03331fbd393aec6",
+    "client_archive_sha256": "0c218d0e5a1cd26fea74d83fd9c6c0b34eb4f43a87534ab67eadd4def29ea851"
+  },
+  "artifacts": {
+    "kit": {
+      "filename": "CTXVYR-R108-installation-candidate.zip",
+      "bytes": 122795,
+      "sha256": "ba894e3901650b321bed1e01da91add3fc1c1a3e1adcedd7741e59184a5d0c99",
+      "manifest_entries": 13
+    },
+    "evidence": {
+      "filename": "CTXVYR-R108-evidence.zip",
+      "bytes": 54017,
+      "sha256": "ef74a176bbbfd30ea69edb173080acf0c09f921efa1bdd5af8fd201435a2f94b",
+      "manifest_entries": 52
+    },
+    "official_result_sha256": "97d425c3f5e92113045b3f3bcac71f00c620c8e814866b5663b524b9864fb074",
+    "tests_sha256": "cb99bf55f5bfe07b8a1881101f5d19668eae786dba01ed8cc7d07cf6f9cbf430"
+  },
+  "source_commits": [
+    "69bcbf4c9103d1a96daebaccd3a8c0c480093ec3",
+    "f1887944fb8f84791ac553214dc6c93697b29d6a",
+    "ed32e3b1dd8bd04528ddd03d6e863a0acbb198b7",
+    "dfbb3a1942c5113bb7d30977115b85c62f0a5d48",
+    "6668cbcb9bf1cd2b3d43448cec54c8457618e5b7",
+    "4d84ecc251e8bc28d299f231622a347b6ce59c30"
+  ],
+  "limitations": [
+    "Cooperative flock on trusted stable directory, not protection against arbitrary external writers, hostile rename, ABA or power loss. Shared lock ends before response transport. Cancellation tested via injected callback, not an official cancel notification. No actual million-event replay or paired performance improvement claim.",
+    "First official test expected internal maintenance_busy; unchanged adapter normalizes to execution. Corrected expectation only, initial failure preserved. Local builds directly used setuptools backend; install and tests guarded. Full historical suite not rerun. Full source and logs in archive; changed source/test files and receipt on experimental branch. No paid API, PyPI, new GitHub Actions initiated or public distribution release."
+  ]
+}
