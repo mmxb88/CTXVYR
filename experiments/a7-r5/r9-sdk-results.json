@@ -1,0 +1,22 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R9 host request scope and bounded concurrent read/write",
+  "engine": "0.1.0a7",
+  "checks": 16,
+  "passed": 16,
+  "concurrent_read_attempts": 24,
+  "accepted_coherent": 23,
+  "rejected": 1,
+  "writer_commits": 12,
+  "incoherent_accepted": 0,
+  "verified_runtime_sources": 47,
+  "model_calls": 0,
+  "guard_sha256": "65e0778a0c8e6d7084759ed21059a484c993f2bb5b3ead8985c1b6b943d784f2",
+  "wheel_sha256": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+  "limitations": [
+    "One bounded threaded synthetic run, not production load qualification.",
+    "PreparedRequest is a trusted in-process host handle, not an authentication credential. Never reconstruct it from model or external input.",
+    "Not a freshness guarantee after the verification returns.",
+    "Adapter remains external to the distributed wheel. Packaging and clean end-to-end agent installation pending."
+  ]
+}
