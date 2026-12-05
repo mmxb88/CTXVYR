@@ -1,0 +1,51 @@
+{
+  "schema": "ctxvyr-r94-distribution-candidate-v1",
+  "status": "EXPERIMENTAL_LINUX_EVALUATION_CANDIDATE_NOT_RELEASED",
+  "scope": "Consolidated five unchanged CTXVYR wheels, exact inventory verifier, hash-pinned installation, optional official SDK lock and quickstart. Actual fresh offline installation from extracted final ZIP and official SDK demo on synthetic data.",
+  "target": "Linux x86-64 CPython 3.13.5",
+  "tests": {
+    "inventory_tests": 10,
+    "passed": 10,
+    "seconds": 0.005,
+    "manifest_files_verified": 18,
+    "installed_wheels": 5,
+    "installed_python_and_so_files_matched": 67,
+    "pip_check": "No broken requirements found.",
+    "official_client": {
+      "version": "1.30.0",
+      "protocol": "2025-06-18",
+      "rows": 5,
+      "exact": true,
+      "journal_bytes_unchanged": true,
+      "model_calls": 0
+    }
+  },
+  "artifacts": {
+    "kit": {
+      "filename": "CTXVYR-R94-installation-candidate.zip",
+      "bytes": 115111,
+      "sha256": "642b107952628ce334b7ad50cb93214df32c66f08171c594774435ee2e61fb38"
+    },
+    "evidence": {
+      "filename": "CTXVYR-R94-evidence.zip",
+      "bytes": 11948,
+      "sha256": "7a422d9a0621116a399bfd67f1c89f4300e6f6991883f576ade76c6fe51fab4a",
+      "manifest_files": 23
+    },
+    "optional_r92_sdk": {
+      "bytes": 9886614,
+      "sha256": "0c218d0e5a1cd26fea74d83fd9c6c0b34eb4f43a87534ab67eadd4def29ea851"
+    }
+  },
+  "source_commits": [
+    "bcd46c3e2c9485ae7c1ecf0a3fbe07fefdbc02fe",
+    "7cca73bb0feb933a1386137506a94f73549f8f31",
+    "15b0f4ae1a2f2a7cf09b5c7053c79bdb6d071116"
+  ],
+  "limitations": [
+    "Integrity manifest requires a trusted external digest; it is not a digital signature or proof against a concurrent filesystem mutation. Trusted local directory required.",
+    "The official SDK client used the already qualified R92 environment and its distinct local IPC guard; the CTXVYR server was freshly installed and used original strict guard. No fresh SDK installation in R94, no new AI inference or cancellation qualification. R93 evidence is historical.",
+    "No cumulative regression rerun, external agent host, MCP Inspector, Windows/macOS or remote transport qualification. The ordinary documented launcher does not install the laboratory seccomp guard.",
+    "Five original wheels unchanged. No new GitHub Actions initiated, paid API, PyPI or new public distribution release."
+  ]
+}
