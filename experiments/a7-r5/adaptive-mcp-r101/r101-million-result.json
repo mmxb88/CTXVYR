@@ -1,0 +1,127 @@
+{
+  "schema": "ctxvyr-r101-million-event-official-mcp-v1",
+  "scope": "Unchanged R100 frozen segmented prototype and R94 installed five-wheel server, 32 segments in one logical alpha project. Synthetic creation and sealing in separate bounded guarded processes. One official client session followed by two independently launched simultaneous official client sessions.",
+  "configuration": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "segments": 32,
+    "hash_workers": 2,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "file_size_limit_bytes": 33554432,
+    "server_wheels": 5,
+    "client_wheels": 29,
+    "matched_server_sources": 67,
+    "matched_client_sources": 691,
+    "all_wheels_match_prior_pins": true
+  },
+  "tests": {
+    "passed": 27,
+    "total": 27,
+    "seconds": 0.169
+  },
+  "fixture": {
+    "events": 1000032,
+    "base_events": 1000000,
+    "revision_events": 32,
+    "segment_events": [
+      31145,
+      31255,
+      31230,
+      31429,
+      30968,
+      31347,
+      31292,
+      31116,
+      31504,
+      31370,
+      31148,
+      31681,
+      31344,
+      31347,
+      31079,
+      30877,
+      31235,
+      31168,
+      31376,
+      31314,
+      31333,
+      31102,
+      31328,
+      31442,
+      31151,
+      30921,
+      31443,
+      31344,
+      31291,
+      31152,
+      31063,
+      31237
+    ],
+    "storage_mib": 582.6953125,
+    "max_file_bytes": 19361792,
+    "creation_seconds": 24.54860581199864,
+    "seal_seconds": 12.772793861000537,
+    "pin": "633cd8a216ed7c09e736477da0e5b3d2cc476e92eab0391bb31086324a56556e"
+  },
+  "results": {
+    "serial": {
+      "requests": 9,
+      "exact_rows": 84,
+      "rejected_invalid_args": 2,
+      "initialization_seconds": 12.521926679999524,
+      "median_ms_by_keys": [
+        428.4149459999753,
+        446.8276120005612,
+        446.03490899862663
+      ],
+      "max_ms": 467.376021999371,
+      "reaped_child_maxrss_kib": 115660,
+      "wall_seconds": 16.541318911000417
+    },
+    "parallel": {
+      "sessions": 2,
+      "requests": 18,
+      "exact_rows": 168,
+      "rejected_invalid_args": 4,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "median_16_keys_ms": 465.8752479999748,
+      "max_ms": 471.9204289995105,
+      "per_session_child_maxrss_kib": [
+        115672,
+        115652
+      ],
+      "per_session_wall_seconds": [
+        16.388189533001423,
+        16.385126396000487
+      ]
+    },
+    "total_requests": 27,
+    "total_exact_rows": 252,
+    "total_invalid_argument_refusals": 6,
+    "sqlite_unchanged": true,
+    "model_calls": 0
+  },
+  "provenance": {
+    "prior_r100_commit": "fcff76bae75d61576e77f5f9d40483af547072b1",
+    "prior_archive_sha256": "a720e255944000ff4b510ce0b1813852c9ee763802abd03920e5998a5f11a824",
+    "create_fixture_sha256": "8a2aff6e71ca08e79dc0890cb6006b0f25f6a3a78e8b29ee4ff0f4f5e8064237",
+    "seal_fixture_sha256": "67b9cbae355b2f06d4e85d350ab1a4bc033f92a5b4d96b5b2538ece8445bcf14",
+    "seven_r100_sources_unchanged": true,
+    "archive_sha256": "afc3037b3dec555ff827dbed14e29f391926174a66f3a4f324173e09dbae3aac",
+    "archive_bytes": 20821,
+    "manifest_files_verified": 29,
+    "source_commits": [
+      "876672f46e3f21c18a03a657a1e73bef0ae9086b",
+      "0110916954e5216b07c85fef9ddfa00572e1e75a"
+    ]
+  },
+  "limitations": [
+    "Frozen constraint-only snapshot; no cross-file atomic transaction, concurrent writer guarantee, ABA protection, arbitrary migration, or new storage package. All-file hashing remains unchanged; no new latency optimization. Separate creation and sealing both under original per-process guard.",
+    "Synthetic repeated rows, not one million distinct retrievals. Benchmark reads up to sixteen keys from the 32-segment fixture, not every event via MCP; admission scans and verifies all events. Two client processes launched simultaneously but request-level overlap not instrumented. Child RSS per process not aggregate. No general performance guarantee.",
+    "Only 27 segmented/config regressions rerun, not full historical suite. No paid APIs, new Actions initiated, PyPI, public release or original wheel/guard modifications. Fixture not included in evidence; reproducible creation/sealing scripts published."
+  ]
+}
