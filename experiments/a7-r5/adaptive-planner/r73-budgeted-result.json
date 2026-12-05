@@ -1,0 +1,82 @@
+{
+  "schema": "ctxvyr-r73-budgeted-segmentation-v1",
+  "scope": "Experimental planner and one additional synthetic sixteen-key case with sixteen distractors and changed values, four real local model calls",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "context": 4096,
+    "max_group": 4,
+    "max_calls": 4,
+    "total_reserved_token_cap": 2200,
+    "output_reserve_per_group": 256,
+    "margin_per_group": 8,
+    "threads": 2,
+    "batch_threads": 2,
+    "seed": 42,
+    "temperature": 0,
+    "cpu_limit_seconds_per_process": 30
+  },
+  "planner": {
+    "tests_passed": 12,
+    "tests_total": 12,
+    "measured_intervals": 4,
+    "planned_calls": 4,
+    "prompt_tokens_reserved": 962,
+    "output_tokens_reserved": 1024,
+    "margin_tokens": 32,
+    "reserved_tokens": 2018,
+    "unused_reservation": 182,
+    "insufficient_plans_refused": 2,
+    "planner_commit": "2db238a00f911b79f811cbf631408f98791fbad7",
+    "tests_commit": "4f61eea2830f37ee6ba0c1357cc1f94331e875ce"
+  },
+  "result": {
+    "accepted": true,
+    "budget_refusals": 2,
+    "child_cpu_seconds": 20.67,
+    "correct": true,
+    "final_router_verification": "accepted",
+    "groups_accepted": 4,
+    "input_eval_tokens": 958,
+    "matching_rows": 16,
+    "measured_intervals": 4,
+    "model_calls": 4,
+    "model_wall_seconds": 10.842153,
+    "negative_checks": {
+      "authorization": true,
+      "duplicate": true,
+      "missing": true,
+      "wrong_value": true
+    },
+    "peak_child_rss_kib": 499748,
+    "phase_wall_seconds": 11.246722,
+    "planned_calls": 4,
+    "reserved_tokens": 2018,
+    "sqlite_bytes_unchanged": true,
+    "status": "completed",
+    "total_rows": 16,
+    "verified_sources": 51,
+    "wall_seconds": 11.336964
+  },
+  "evidence": {
+    "planner_sha256": "05fd6b5ac91aee72c29272124306710e1d15345164ea4143254634a3158cafc4",
+    "test_sha256": "782068000e18b64efe0d10533736d2cc4fb74e3bae9f4e8578b2ea7b02f0865d",
+    "runner_sha256": "ea007bc6d5115cf9d56116925dc4dc369edd4e6b363c70a00af4ea4d98036fa8",
+    "receipts_sha256": "664eb152793304450fede34dc792ec0740ba3020a5f65ca8685a64fae9885817",
+    "result_sha256": "6472bff31c35b47a115071bf172b42118f4cab73968c2d0c447a9c983d142b72",
+    "plan_sha256": "059f2ca8711aac09d30fd9ea92ac86883fadc5c801ca0e7b88ce49b0326dbd7d",
+    "tests_log_sha256": "f41982997c786b338172fe719f6606c3e0d04d98092619bb35e69bc69c946fdb",
+    "zip_sha256": "511dd5bf5cf4162e66dcfd91bcbb758c425fb051d6aac82e485716a339e334f2",
+    "zip_bytes": 30300,
+    "manifest_verified": 32
+  },
+  "limitations": [
+    "Actual scenario measures only four required intervals; with sixteen keys, max_group=4 and max_calls=4, four equal groups are mandatory. Variable group sizes covered by synthetic unit tests only.",
+    "Global token reservation is a planning bound based on measured prompts, configured maximum generated tokens and margins, not exact sampled token accounting. Per-process CPU guard unchanged; no hard aggregate CPU/memory/wall limit established.",
+    "One additional related synthetic scenario; no independent accuracy guarantee or performance comparison. Exact deterministic data provided to model. No output repair; full-scope final verification required.",
+    "No new GitHub Actions, paid API or original engine changes."
+  ]
+}
