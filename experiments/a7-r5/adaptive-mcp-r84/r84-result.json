@@ -1,0 +1,68 @@
+{
+  "schema": "ctxvyr-r84-expanded-launcher-v1",
+  "scope": "Candidate R84 Linux launcher, two actual synthetic stdio requests against original installed wheels and pinned local model. Four additional deterministic tests; no cumulative regression rerun.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "adaptive_mcp": "0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "protocol": "2025-06-18 subset",
+    "context": 4096,
+    "max_group": 4,
+    "max_model_calls": 4,
+    "max_token_reservation": 2400,
+    "cpu_cap_seconds": 24,
+    "wall_cap_seconds": 25,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c"
+  },
+  "results": {
+    "sixteen": {
+      "requested_rows": 16,
+      "correct_rows": 16,
+      "accepted": true,
+      "sqlite_bytes_unchanged": true,
+      "exit": 0,
+      "wall_seconds": 13.158020393000697
+    },
+    "unicode": {
+      "requested_rows": 4,
+      "accepted": false,
+      "output": {
+        "action_authorized": false,
+        "reason": "group_verification",
+        "response": null,
+        "status": "unavailable"
+      },
+      "sqlite_bytes_unchanged": true,
+      "exit": 0,
+      "wall_seconds": 4.475179021001168
+    },
+    "deterministic": {
+      "passed": 4,
+      "total": 4,
+      "seconds": 0.018,
+      "unicode_values_exact": true,
+      "altered_value_rejected": true,
+      "scope_sizes_planned": 16
+    }
+  },
+  "provenance": {
+    "prior_r83_archive_sha256": "f5878207d5d9dc531042cf861b2d93ff074ab744bcf2cbaf347af790713966d7",
+    "launcher_commit": "0360096fdb047c6149d0bc970f81126f5d22d825",
+    "launcher_sha256": "ed70062781953942fffaf053867358379d6a12ba91fff96c77c72ff598d20b2d",
+    "runner_sha256": "dcafa4af20b506bbd68f2982b6e2b4d78dc61aa20189247e45534d116fc91d35",
+    "test_sha256": "7b6329658989a6ab1013a68b64765919977ea0ecc4dd47031ff3f7d867dd8a86",
+    "tests_log_sha256": "6d6fd3de253bdaf962679aff1c29aa770e744fc6e46e2b3091fbeafd7024de86",
+    "sixteen_result_sha256": "09d52d835383ffbb86b429dd7670c4110b386496b18307545489378402528767",
+    "unicode_result_sha256": "cca39a351e37ab066533bd6d658f6e2c0598b9c3553ddf30bf1333d700866189",
+    "archive_sha256": "dfedda79f27ad896f21e7d324b8c84cbf0f5b42afe88fcd4db2f255a2fec6e0c",
+    "archive_bytes": 10440,
+    "manifest_verified": 18
+  },
+  "limitations": [
+    "Only one sixteen-key success and one Unicode model refusal; no broad accuracy claim. Raw model outputs not retained by launcher; cannot localize exact Unicode generation discrepancy. Deterministic Unicode lookup and verification independently succeeded.",
+    "Token reservation increased above eight keys; child count now derived from feasible intervals plus call cap. CPU and wall budgets unchanged, sequential supervisor limitations remain. No cumulative regression rerun; tests and runner in evidence only.",
+    "Official MCP SDK absent; explicit protocol cancellation not implemented in this lot. No new Actions initiated, paid API, PyPI or original wheel changes."
+  ]
+}
