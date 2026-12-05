@@ -1,0 +1,138 @@
+{
+  "schema": "ctxvyr-r59-paired-development-extension-v1",
+  "date": "2026-12-05",
+  "scope": "Six new development cases, first previously unseen per stratum; 18 actual local model calls and visible-output retokenization",
+  "configuration": {
+    "base": "R56–R58",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "grammar_sha256": "b92784391e04fc293d0f96d2ec369c74effdcc48048a8c4f8178a90d1601ce8d",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "installed_sources_verified": 51,
+    "sqlite_bytes_unchanged": true
+  },
+  "hashes": {
+    "runner": "5ce1b71855ee2d9f1276a04a4557cc3f2458252bfb6576c444ed30b9f280c016",
+    "receipts": "f2ca6a2d8044c1bb1ed1268a75461da7bd81a8e218ae3da8439bd0a3e4cc9b8f",
+    "stdout": "5ce107b037f7cb2edc3776dbb0050c72c9062674ae115ffc64a93d98af40a878",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retokenization_script": "94d6798bae4054895c576f305963d0a077906789d6105e5156bf1443507d6212",
+    "retokenization_receipts": "acba6daecf97e1f7df7354a79f46be6f368f1893a6300e135a7ba3add72a2c84"
+  },
+  "results": {
+    "plain": {
+      "n": 6,
+      "correct_accepted": 1,
+      "incorrect_accepted": 3,
+      "malformed": 2,
+      "input_tokens": 1607,
+      "visible_output_retokenized": 128,
+      "wall_seconds": 14.692006,
+      "cpu_seconds": 28.308185
+    },
+    "selected": {
+      "n": 6,
+      "correct_accepted": 4,
+      "incorrect_accepted": 0,
+      "malformed": 2,
+      "input_tokens": 837,
+      "visible_output_retokenized": 123,
+      "wall_seconds": 9.379258,
+      "cpu_seconds": 17.677418
+    },
+    "resolved": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 699,
+      "visible_output_retokenized": 129,
+      "wall_seconds": 8.488884,
+      "cpu_seconds": 15.73959
+    }
+  },
+  "cumulative_r56_r59": {
+    "distinct_cases": 24,
+    "distinct_case_arm_pairs": 72,
+    "plain": {
+      "n": 24,
+      "correct_accepted": 2,
+      "incorrect_accepted": 11,
+      "malformed": 11,
+      "input_tokens": 6375,
+      "visible_output_retokenized": 554,
+      "wall_seconds": 53.439515,
+      "cpu_seconds": 102.660228
+    },
+    "selected": {
+      "n": 24,
+      "correct_accepted": 18,
+      "incorrect_accepted": 0,
+      "malformed": 6,
+      "input_tokens": 3338,
+      "visible_output_retokenized": 490,
+      "wall_seconds": 32.727671,
+      "cpu_seconds": 61.158497
+    },
+    "resolved": {
+      "n": 24,
+      "correct_accepted": 24,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 2794,
+      "visible_output_retokenized": 514,
+      "wall_seconds": 29.374426,
+      "cpu_seconds": 54.60143
+    }
+  },
+  "correct_accepted_per_stratum": {
+    "columns": [
+      "plain",
+      "selected",
+      "resolved"
+    ],
+    "n_per_arm": 4,
+    "conflicting": [
+      0,
+      4,
+      4
+    ],
+    "expired": [
+      0,
+      4,
+      4
+    ],
+    "isolation": [
+      0,
+      1,
+      4
+    ],
+    "missing": [
+      0,
+      1,
+      4
+    ],
+    "unauthorized": [
+      2,
+      4,
+      4
+    ],
+    "valid": [
+      0,
+      4,
+      4
+    ]
+  },
+  "limitations": [
+    "Development corpus only; not independent holdout. No guarantee of general accuracy or isolation/security in production.",
+    "Resolved arm receives exact deterministic data, with host permission refusals distinct from engine lookups. Selected arm receives SDK status.",
+    "Input prompt-evaluation tokens plus visible retokenized output, not complete generation accounting. Timing excludes fixture setup and admission and separate retokenization. Fixed arm order.",
+    "No new Actions run, no paid API, no changes to original a7 or R19."
+  ]
+}
