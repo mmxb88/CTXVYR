@@ -1,0 +1,38 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R6 structured records and status enumeration",
+  "engine": "0.1.0a7",
+  "model": "SmolLM2-360M-Instruct-Q4_K_M",
+  "allowed_statuses": [
+    "available",
+    "missing",
+    "expired",
+    "unsupported"
+  ],
+  "inferences": 8,
+  "admitted": 8,
+  "status_enum_compliant": 8,
+  "raw_correct": 1,
+  "correct_accepted": 1,
+  "incorrect_rejected": 7,
+  "wrong_accepted": 0,
+  "correct_rejected": 0,
+  "maximum_cpu_seconds": 4.79745,
+  "maximum_rss_kib": 418608,
+  "prior_archives_unchanged": true,
+  "databases_unchanged": true,
+  "original_prompts_replayed": 0,
+  "cumulative_r5_r6": {
+    "inferences": 20,
+    "correct_accepted": 3,
+    "incorrect_rejected": 17,
+    "wrong_accepted": 0,
+    "abstention_rate": 0.85
+  },
+  "limitations": [
+    "Fresh synthetic closed tasks, with host-selected keys and manually structured records.",
+    "Both instruction formatting and grammar changed; not a controlled causal comparison.",
+    "No demonstrated improvement in semantic accuracy; high abstention remains.",
+    "No private prompts, responses, databases or proof archives published."
+  ]
+}
