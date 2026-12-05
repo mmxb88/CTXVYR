@@ -1,0 +1,32 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R7 deterministic resolution and model restitution",
+  "engine": "0.1.0a7",
+  "model": "SmolLM2-360M-Instruct-Q4_K_M",
+  "deterministic_correct": 8,
+  "deterministic_total": 8,
+  "model_inferences": 8,
+  "admitted": 8,
+  "status_enum_compliant": 8,
+  "raw_correct": 7,
+  "correct_accepted": 7,
+  "incorrect_rejected": 1,
+  "wrong_accepted": 0,
+  "correct_rejected": 0,
+  "model_input_tokens": 671,
+  "model_output_tokens": 373,
+  "maximum_model_cpu_seconds": 3.040083,
+  "maximum_model_rss_kib": 412172,
+  "sum_model_process_cpu_seconds": 23.501563,
+  "sum_resolve_process_cpu_seconds": 7.832209,
+  "databases_unchanged": true,
+  "prior_archives_unchanged": true,
+  "original_prompts_replayed": 0,
+  "limitations": [
+    "Eight fresh synthetic closed tasks with host-selected keys.",
+    "The model copies already resolved rows; not independent reasoning or a controlled causal comparison with prior experiments.",
+    "The deterministic resolver makes two read-only lookups through the existing gate; production snapshot consistency and concurrency not qualified.",
+    "Process CPU totals include different process startup and verification work, not an isolated latency benchmark.",
+    "No private prompts, candidate responses, databases or archives published."
+  ]
+}
