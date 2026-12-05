@@ -1,0 +1,68 @@
+{
+  "schema": "ctxvyr-r77-unified-sdk-v1",
+  "scope": "Experimental unified in-process read-only host SDK, 12 unit tests, one actual six-key synthetic scenario with 64 distractors, six tokenizations and two model calls.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "context": 4096,
+    "threads": 2,
+    "batch_threads": 2,
+    "seed": 42,
+    "temperature": 0,
+    "cpu_cap_seconds": 24,
+    "wall_cap_seconds": 25,
+    "max_supervised_children": 8,
+    "max_group": 4,
+    "max_model_calls": 2,
+    "token_reservation_cap": 1100
+  },
+  "unit_tests": {
+    "passed": 12,
+    "total": 12,
+    "seconds": 0.007,
+    "exhaustive_parameter_combinations": 256
+  },
+  "result": {
+    "correct": true,
+    "accepted": true,
+    "matching_rows": 6,
+    "total_rows": 6,
+    "all_contiguous_intervals": 18,
+    "measured_intervals": 6,
+    "group_sizes": [
+      2,
+      4
+    ],
+    "model_outputs": 2,
+    "child_calls": 8,
+    "reserved_tokens": 841,
+    "supervised_cpu_seconds": 9.536208,
+    "supervised_wall_seconds": 5.171921348000069,
+    "wall_seconds": 5.2876108279997425,
+    "sqlite_bytes_unchanged": true,
+    "verified_sources": 51
+  },
+  "provenance": {
+    "unified_commit": "124a548bbd4846201432105270d47b670c68458c",
+    "tests_commit": "77607a5b11f4b4d07bcd12a4e0cc386be0cbd97a",
+    "unified_sha256": "871680addfb5969b15d195bc0022905b9005c6a0b9c0114b7a30181c61f2b462",
+    "tests_sha256": "5d055e1f420b5136086a6d3a507271b85a0f3bb9a0af6ac67df34052c5457199",
+    "runner_sha256": "ed51aeec4d1b9b4c16111999cf4d0ef8da2c921432304133e29a47e4336d3e84",
+    "result_sha256": "0b0442d821728e2fd68e77648a0a15700ff176d54abc6bbfb3ed0b25c882388b",
+    "measurements_sha256": "c313b0705a7c35e60882f973b48dc1f1e534323179ef17d66b9d84cce07fd9f8",
+    "receipts_sha256": "7515ed4885f4c807949b9de78dca7e9bae8f169439a34b8702d174985fd4af02",
+    "tests_log_sha256": "8e9fbfd4d82a4a41d37aa8a7d22c9227c8cfa3c3eb10f88d71433b6fe2ba0a60",
+    "zip_sha256": "32908f76423def85a8ce2cbe564b4a24f58f65101b8ac7389825df62c87035ee",
+    "zip_bytes": 23683,
+    "manifest_verified": 27
+  },
+  "limitations": [
+    "Pruning covers intervals belonging to at least one partition under size/call caps before token cost checks; 6 versus 18 is a combinatorial count, not a measured speedup. Prior R75 measured four manually chosen intervals, not 18. Unit tests compare 256 configurations to enumerated partitions.",
+    "Trusted callbacks must measure identical prompt, honor output reserve, and use shared supervisor; the unified coordinator does not independently enforce callback resource behavior. Actual runner checks prompt hash and context equality. No API/MCP or packaged SDK release; flat experimental modules only.",
+    "One related synthetic scenario with actual deterministic resolved context. No independent accuracy guarantee, concurrent writer or adversarial isolation test. R74 aggregate resource limitations remain. Runner retains inherited R76 docstring; executable body is R77.",
+    "No original engine or wheel changes, no new GitHub Actions, no paid API."
+  ]
+}
