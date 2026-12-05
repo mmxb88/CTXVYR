@@ -1,0 +1,83 @@
+{
+  "schema": "ctxvyr-r91-local-agent-kit-v1",
+  "scope": "R90 five pinned wheels unchanged; local agent configuration generator and disposable synthetic demo, actual fresh offline installation and guarded raw stdio integration tests.",
+  "installation": {
+    "wheels": 5,
+    "verified_installed_python_sources": 67,
+    "pip_check": "No broken requirements found."
+  },
+  "tests": {
+    "agent": 11,
+    "demo": 1,
+    "total": 12,
+    "passed": 12,
+    "seconds_agent": 0.679,
+    "seconds_demo": 0.21
+  },
+  "agent_integration": {
+    "rows": 16,
+    "available": 14,
+    "expired": 1,
+    "missing": 1,
+    "foreign_project_rejected": true,
+    "sqlite_unchanged": true,
+    "mode": "auto/direct",
+    "model_calls": 0,
+    "tokenizer_calls": 0,
+    "raw_jsonrpc_responses": 4,
+    "wall_seconds": 0.08944970199991076,
+    "exit": 0
+  },
+  "demo": {
+    "rows": 5,
+    "exact": true,
+    "existing_directory_refused": true,
+    "files_unchanged": true,
+    "official_client": false
+  },
+  "official_client": {
+    "target": "mcp==1.30.0",
+    "source": "https://pypi.org/project/mcp/1.30.0/",
+    "published_wheel_sha256": "666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0",
+    "acquisition": "pip download returned no matching distribution; direct official URL download also failed; no wheel obtained",
+    "installed": false,
+    "executed": false,
+    "smoke_script_syntax_parsed": true
+  },
+  "artifacts": {
+    "installation_kit": {
+      "sha256": "7a4e13daa19b08326f4f894839504fbf71d05f5a2ef6e87798c957d317d2f909",
+      "bytes": 110000,
+      "entries": 14
+    },
+    "evidence": {
+      "sha256": "743f941ac1737e087a6c9ba6e200723e991f6536e795443ac70071b65f1ebed9",
+      "bytes": 118727,
+      "entries": 28
+    }
+  },
+  "provenance": {
+    "r90_kit_sha256": "55dce57a7610848debc4fc62bd64fc3bdcb0c74d8990beb7fcede4607f1fbe45",
+    "r90_evidence_sha256": "1ed5851ea8a846013905fc233dcb1181e65973ce6169c697c85c81be1ae50842",
+    "source_commits": [
+      "4da74742f2c38bb6263572c87e3b20a20db5da3e",
+      "39e9a848e9ff2e95fe9d1238aad685c038d69da9",
+      "1614275057effa784b831403534d4dc30c693af8",
+      "93515ec6a33d3d4bc1d313172e0bde2bc55eaf70"
+    ],
+    "agent_config_sha256": "06da73677db05382c1cd25db19af7497d2a51c9d8bd44e55fda8acc6b0df90d4",
+    "demo_fixture_sha256": "d830464f8d202ace3f746cef39aa9a3d548220e35b309617d741c9d784c47755",
+    "official_smoke_sha256": "9478fe4e2a5541ee837a9651b82f69ed64c8f5176c87aadab915c941c3877baf",
+    "quickstart_sha256": "a796b23f9fe66563a86af051d67bdd25317cfba002a85e9998a2bf4161794ba3",
+    "agent_tests_sha256": "1c7697bc170adf555d036b8dc26cf09422102ab02b1cbc8cd326ae598a53d454",
+    "demo_tests_sha256": "327b12c4ef75510641371dadb3308ca64f1b1feddde9b00a2654816648e0a47d",
+    "agent_result_sha256": "df1949ef65c717164e2d90f8fcaa72a0a2d9bfa4b045fefb5cbe12e0dade86fe",
+    "demo_result_sha256": "902ee48ad5ef88c6da576fcc90860dc70041cdacddd14c72faac0564452c3ed8",
+    "official_acquisition_log_sha256": "6390f113040318edaf578e31f3b8b3f8c7bfab3f61b618717d6e6fff18a54add"
+  },
+  "limitations": [
+    "Two synthetic scenarios, raw local stdio client only; no official MCP SDK, external agent host or Inspector qualification. The generator emits a profile but does not configure or launch an agent host; interpreter validation checks path and executable bit, not installation identity.",
+    "Demo writes only to a newly created directory and refuses existing directory. Retrieval uses fixed host as_of, no live freshness guarantee. Single observation of timing.",
+    "No cumulative R90 suite rerun in R91. Test scripts, raw results and installation logs are retained in evidence archive. Five wheels unchanged. Source candidate published only to experimental branch; no public release, PyPI publication, paid API or new GitHub Actions initiated."
+  ]
+}
