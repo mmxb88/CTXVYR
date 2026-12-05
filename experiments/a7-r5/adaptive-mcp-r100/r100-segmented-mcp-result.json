@@ -1,0 +1,89 @@
+{
+  "schema": "ctxvyr-r100-segmented-official-mcp-v1",
+  "scope": "Separate experimental host-pinned frozen segmented constraint snapshot via unchanged installed R90 local MCP transport and R94 wheels, one official SDK 1.30.0 measured session, Linux.",
+  "configuration": {
+    "segments": 16,
+    "hash_workers": 2,
+    "engine": "0.1.0a7",
+    "protocol": "2025-06-18",
+    "server_guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "installed_server_sources_verified": 67,
+    "model_calls": 0
+  },
+  "tests": {
+    "inherited": {
+      "passed": 19,
+      "total": 19,
+      "seconds": 0.192
+    },
+    "config": {
+      "passed": 8,
+      "total": 8,
+      "seconds": 0.005
+    },
+    "total_passed": 27
+  },
+  "fixture": {
+    "events": 500016,
+    "segment_events": [
+      31111,
+      31355,
+      31363,
+      31364,
+      31223,
+      31162,
+      31372,
+      31162,
+      31325,
+      31044,
+      31223,
+      31595,
+      31317,
+      31355,
+      30989,
+      31056
+    ],
+    "storage_mib": 291.31640625,
+    "max_file_bytes": 19300352,
+    "creation_seconds": 12.966503274999923,
+    "seal_seconds": 6.261360537000655,
+    "pin": "aeb45f08b0f55e60c889d93489ab59914dc0a7bf0e4fb72727a88de1f9a529be"
+  },
+  "official": {
+    "requests": 9,
+    "exact_rows": 84,
+    "rejected_invalid_args": 2,
+    "initialization_seconds": 6.462530233999132,
+    "median_ms_by_keys": {
+      "4": 221.9397779990686,
+      "8": 221.135003001109,
+      "16": 241.35675600155082
+    },
+    "max_ms": 253.94424200021604,
+    "reaped_child_maxrss_kib": 67872,
+    "wall_seconds": 8.547482202999163,
+    "sqlite_unchanged": true
+  },
+  "provenance": {
+    "prior_r99_archive_sha256": "4236042a84d1d6a8d9fdceb06024db98652c2a7465862b0bd943df691dc94ecf",
+    "archive_sha256": "a720e255944000ff4b510ce0b1813852c9ee763802abd03920e5998a5f11a824",
+    "archive_bytes": 18494,
+    "manifest_files_verified": 24,
+    "source_commits": [
+      "38768eb0b6bc74143a5055dbf39936d7aeb41298",
+      "bcf49790f0b28cd372a912f64ccb935d32eb3a6d",
+      "393758bf74066783227026e854377b1d039b2fe9",
+      "596f8cf62b7796ec083f67bf8d21cecf912b31d5",
+      "0d177050682e01cd9b8e856c0e1d0783b1819399",
+      "c222269925a69b5367e58cc994ac213cf0cc4366",
+      "436d94105fe5b3dcea50cf4d9a5505837779351f",
+      "563fba715feba36108d6df8cd0cc1438de535e4c"
+    ]
+  },
+  "limitations": [
+    "First fixture creation rejected equal expiration and creation times; corrected synthetic fixture only. First official benchmark completed retrieval assertions but failed the /proc child sampling step; rerun with RUSAGE_CHILDREN, only final complete run counted. Child max RSS is OS high-water metric, excludes client and controller and is not continuous aggregate memory.",
+    "Frozen constraint-only snapshots without cross-evidence references; all-file checks retain existing limitations against ABA changes and concurrent writers, not a cross-file transaction. Host pins as_of and manifest. No segmented cancellation qualification, installable packaging, concurrent segmented sessions, one-million-event test or historical full regression rerun. Official client reused R92 installation and guard, server wheel sources verified anew.",
+    "No new Actions initiated, paid API, PyPI release or original engine changes. Synthetic repeated results, not 84 unique facts. No production performance guarantee."
+  ]
+}
