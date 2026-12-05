@@ -1,0 +1,87 @@
+{
+  "schema": "ctxvyr-r72-segmented-restitution-v1",
+  "scope": "One previously tested synthetic sixteen-key case from R71; four actual local model calls with four keys each; final verification using original full-scope prepared handle.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "context": 4096,
+    "max_generated_tokens_per_group": 256,
+    "threads": 2,
+    "batch_threads": 2,
+    "seed": 42,
+    "temperature": 0,
+    "cpu_limit_seconds_per_process": 30,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "grammar_sha256": "d3ad6577db488767a055374d2851484c92ad7d827cd288e795d49fb135c09c08"
+  },
+  "result": {
+    "accepted": true,
+    "correct": true,
+    "groups_accepted": 4,
+    "model_calls": 4,
+    "matching_rows": 16,
+    "total_rows": 16,
+    "input_eval_tokens": 958,
+    "model_wall_seconds": 11.153483,
+    "child_cpu_seconds": 21.61,
+    "peak_child_rss_kib": 499924,
+    "phase_wall_seconds": 11.491628,
+    "wall_seconds": 11.574102,
+    "final_router_verification": "accepted",
+    "negative_checks": {
+      "authorization": true,
+      "duplicate": true,
+      "missing": true,
+      "wrong_value": true
+    },
+    "sqlite_bytes_unchanged": true,
+    "verified_sources": 51
+  },
+  "groups": [
+    {
+      "index": 0,
+      "accepted": true,
+      "correct_rows": 4,
+      "input_eval_tokens": 239,
+      "wall_seconds": 2.841623
+    },
+    {
+      "index": 1,
+      "accepted": true,
+      "correct_rows": 4,
+      "input_eval_tokens": 239,
+      "wall_seconds": 2.901936
+    },
+    {
+      "index": 2,
+      "accepted": true,
+      "correct_rows": 4,
+      "input_eval_tokens": 239,
+      "wall_seconds": 2.695059
+    },
+    {
+      "index": 3,
+      "accepted": true,
+      "correct_rows": 4,
+      "input_eval_tokens": 241,
+      "wall_seconds": 2.714865
+    }
+  ],
+  "evidence": {
+    "runner_sha256": "b126a890156a4838c88086c2665f3c17e34d45d4d63d06a39ac8b0672b9331d5",
+    "receipts_sha256": "2ed33375083b12bc521b877d969a4a6f5f9574c748edb750c4283ecfabfa84a5",
+    "result_sha256": "4d04f5e5e96261a65046314453ee2be1cf7254a1de745086f5d0ada16b1121cd",
+    "stdout_sha256": "acd11532f8c8bbbcb4bef2c08e314507dad1fa81d71a9cf2291a51e82436d7f4",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_sha256": "1c562675975333aa220be01e2a5b366cc8772273d7450c3e19e10cd5fa5551c3",
+    "zip_bytes": 28637,
+    "manifest_verified": 28
+  },
+  "limitations": [
+    "Retest of one synthetic case, not independent validation or generic accuracy guarantee. Segmented restitution receives already resolved deterministic answers. No output repair: accepted groups only assembled, full-scope verification required.",
+    "Different number of inference calls and output reserve per call; no fair equal-total-generation-budget or speed advantage claim. Input eval tokens not complete generation accounting. Per-process guard unchanged; multiple processes do not imply a shared enforced CPU limit.",
+    "No new Actions, paid API, or original wheel changes."
+  ]
+}
