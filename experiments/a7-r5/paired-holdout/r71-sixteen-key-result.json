@@ -1,0 +1,82 @@
+{
+  "schema": "ctxvyr-r71-sixteen-key-bounded-v1",
+  "date": "2026-12-05",
+  "scope": "One additional R68 synthetic case, 16-0; three recorded model outcomes, initial resolved invocation interrupted by execution session timeout before receipt, then resolved only rerun. Not four completed results.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "context": 4096,
+    "max_generated_tokens": 640,
+    "threads": 2,
+    "batch_threads": 2,
+    "seed": 42,
+    "temperature": 0,
+    "cpu_limit_seconds": 30,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "grammar_sha256": "bc32e576323bae314aa2501be451ce7f7e408012cbcbb5810a05184e4d0a8d83"
+  },
+  "scope_tests": {
+    "passed": 8,
+    "total": 8,
+    "seconds": 0.001,
+    "historical_r70_selected_rejected": true,
+    "historical_r70_resolved_passed": true
+  },
+  "results": {
+    "plain": {
+      "decision": "unavailable",
+      "exit": 137,
+      "prompt_tokens": 3389,
+      "input_eval_tokens": null,
+      "child_cpu_seconds": 30.82,
+      "wall_seconds": 15.536323,
+      "stdout_empty": true
+    },
+    "selected": {
+      "decision": "accept",
+      "correct": false,
+      "matching_rows": 8,
+      "total_rows": 16,
+      "input_eval_tokens": 825,
+      "wall_seconds": 13.181686,
+      "child_cpu_seconds": 26.13,
+      "peak_child_rss_kib": 513564
+    },
+    "resolved": {
+      "decision": "reject",
+      "correct": false,
+      "matching_rows": 12,
+      "total_rows": 16,
+      "input_eval_tokens": 490,
+      "wall_seconds": 8.023222,
+      "child_cpu_seconds": 15.84,
+      "peak_child_rss_kib": 511996,
+      "incorrect_keys": [
+        "k08",
+        "k09",
+        "k12",
+        "k13"
+      ],
+      "verified_sources": 51
+    }
+  },
+  "evidence": {
+    "runner_sha256": "1ca8ee821493960aa53347aafad36d261bf51fdad506f2b16f1bb48632e72599",
+    "scope_check_sha256": "310e3de488b629394e58b7d53d672011fae161216efc1ccf1302ce43016eb2e1",
+    "test_sha256": "8d7526a16d292f44ba67ff5990eb3fbb9964b61088541dd20371db890dfc6125",
+    "receipts_sha256": "cdda378a2f8509293d47e892c873e8063083023a22d2b0970222d86d8ffcb0d0",
+    "resolved_runner_sha256": "beb13828b082cb46c93de4dfd19b896737c52390fe4980050bf32361ce4d4810",
+    "resolved_receipts_sha256": "00ef8d43a50990b95532fec87ef7545d42c3d9702ca77ef8d98672bd4d562b82",
+    "zip_sha256": "2918986504bffa4129d96aced4cf1691f5a48fa40b15c3f2d378e5a6c0babc3d",
+    "zip_bytes": 32047,
+    "manifest_verified": 34
+  },
+  "limitations": [
+    "One synthetic case. No independent statistical inference. Initial full runner session timed out during resolved arm and did not reach final journal snapshot check; resolved-only rerun completed with final snapshot check. Earlier completed outputs retained, not rerun.",
+    "Structural validation enforces exact key order and false authorization but does not validate semantics in selected arm. Selected accepted an incorrect response; resolved rejected incorrect output, which is not a successful task completion.",
+    "R70 guard unchanged, no CPU limit increase. Plain did not complete; no end-to-end speed or input-evaluation savings claim against plain. Model wall time excludes preparation and verification.",
+    "No new Actions, costs, or original engine modifications."
+  ]
+}
