@@ -1,0 +1,74 @@
+{
+  "schema": "ctxvyr-r104-installable-segmented-mcp-v1",
+  "scope": "Linux x86-64 CPython 3.13.5 experimental companion wheel, R103 algorithms with relative imports, new atomic no-replace manifest publication. Reinstalled original five server wheels and official SDK from verified prior archives, no original wheels modified.",
+  "build": {
+    "name": "ctxvyr-segmented-mcp",
+    "version": "0.1.0a1",
+    "wheel_sha256": "0ca33ea5eef42b43d7e8979c6dcc23cf928f5f4a14f3fc7d6a43cdbff87ab8d9",
+    "identical_builds": 2,
+    "backend": "setuptools 82.0.1 build_meta",
+    "source_date_epoch": 1767225600
+  },
+  "tests": {
+    "unique_cases": 39,
+    "prior": 32,
+    "new": 7,
+    "first_run_seconds": 0.453,
+    "final_fresh_install_seconds": 0.467,
+    "passed_both_runs": 39,
+    "reseal_exit": 2,
+    "pip_check": "No broken requirements found."
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "events": 100004,
+    "segments": 4,
+    "requests": 9,
+    "exact_rows": 84,
+    "invalid_argument_refusals": 2,
+    "initialization_seconds": 1.755940963,
+    "median_ms_by_keys": {
+      "4": 52.05923599999096,
+      "8": 62.97501899999247,
+      "16": 57.97975600000882
+    },
+    "max_ms": 78.10301000000663,
+    "reaped_child_maxrss_kib": 49748,
+    "wall_seconds": 2.325587559,
+    "sqlite_and_manifest_unchanged": true,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_wheels": 6,
+    "server_sources": 75,
+    "official_wheels": 29,
+    "official_sources": 691,
+    "original_guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "prior_r103_archive_sha256": "9692a030527d791ce93c303bea781c67571459b133537f26fea454df9ea70296",
+    "prior_r94_kit_sha256": "642b107952628ce334b7ad50cb93214df32c66f08171c594774435ee2e61fb38",
+    "prior_r92_client_sha256": "0c218d0e5a1cd26fea74d83fd9c6c0b34eb4f43a87534ab67eadd4def29ea851"
+  },
+  "artifacts": {
+    "kit": {
+      "filename": "CTXVYR-R104-installation-candidate.zip",
+      "bytes": 120645,
+      "sha256": "a00b7c81473c558860179b68f177bd3b33154399e3e83943d2e7f20e3579c80e",
+      "manifest_entries": 13
+    },
+    "evidence": {
+      "filename": "CTXVYR-R104-evidence.zip",
+      "bytes": 33266,
+      "sha256": "730d8ebc4d5b6e4df84c7b894dad48f1612c4e16ea816895ff09727bc645e382",
+      "manifest_entries": 48
+    },
+    "official_result_sha256": "8b1460612ec45a132c5a21a661b76174f179dfcb0f2582cc22db52fe8f023e3b",
+    "final_test_log_sha256": "ee002ce9ac90afb69df9abe95d8d4eaae026d671d83ba0d3074dd74dad88bf5e"
+  },
+  "limitations": [
+    "Prior working environment and million-event fixture absent; recovered verified archives and fresh venvs. Initial build front-end unavailable, used setuptools backend directly. No new million-event run; sub-100ms achieved only on synthetic 100004-event fixture. No new latency algorithm or fs-verity qualification.",
+    "Atomic no-replace manifest link and file/directory fsync are not cross-database transactions. Trusted quiescent inputs required; directory fsync failure can leave a complete manifest with durability unconfirmed. No crash-power-loss test, concurrent writers, ABA protection, arbitrary migration, Windows/macOS or remote transport qualification.",
+    "Full source and all adapted tests in evidence archive; package source, build metadata, MIT license and new seal tests on development branch. GitHub publication tool call limit interrupted initial series; verified existing four-worker file and continued. No new GitHub Actions initiated, paid API, PyPI or public distribution release. Full historical regression suite not rerun."
+  ]
+}
