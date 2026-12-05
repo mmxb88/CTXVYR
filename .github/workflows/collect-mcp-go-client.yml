@@ -1,0 +1,93 @@
+name: CTXVYR - Build public MCP Go reference client
+'on':
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ctxvyr-public-mcp-go-client
+  cancel-in-progress: false
+jobs:
+  build:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Build pinned official SDK reference client
+        shell: bash
+        env:
+          GOPROXY: https://proxy.golang.org
+          GOSUMDB: sum.golang.org
+          GOTOOLCHAIN: local
+          GONOSUMDB: ''
+          GOPRIVATE: ''
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: amd64
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ctxvyr-go-client"
+          cd "$RUNNER_TEMP/ctxvyr-go-client"
+          cat > go.mod <<'EOF'
+          module example.invalid/ctxvyr-mcp-reference
+
+          go 1.23.0
+
+          require github.com/modelcontextprotocol/go-sdk v1.0.0
+          EOF
+          cat > main.go <<'EOF'
+          package main
+
+          import (
+            "context"
+            "encoding/json"
+            "fmt"
+            "log"
+            "os"
+            "os/exec"
+            "reflect"
+            "time"
+
+            "github.com/modelcontextprotocol/go-sdk/mcp"
+          )
+
+          func main() {
+            if len(os.Args) < 2 { log.Fatal("host server command required") }
+            ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+            defer cancel()
+            client := mcp.NewClient(&mcp.Implementation{Name:"ctxvyr-go-reference", Version:"1.0.0"}, nil)
+            session, err := client.Connect(ctx, &mcp.CommandTransport{Command:exec.CommandContext(ctx, os.Args[1], os.Args[2:]...)}, nil)
+            if err != nil { log.Fatal(err) }
+            defer session.Close()
+            if session.InitializeResult().ProtocolVersion != "2025-06-18" { log.Fatal("unexpected protocol") }
+            tools, err := session.ListTools(ctx, nil)
+            if err != nil { log.Fatal(err) }
+            if len(tools.Tools)!=1 || tools.Tools[0].Name!="ctxvyr_lookup" { log.Fatal("unexpected tools") }
+            response, err := session.CallTool(ctx,&mcp.CallToolParams{Name:"ctxvyr_lookup",Arguments:map[string]any{"keys":[]string{"region","lease","missing"}}})
+            if err != nil { log.Fatal(err) }
+            if response.IsError || len(response.Content)!=1 { log.Fatal("invalid response") }
+            c, ok := response.Content[0].(*mcp.TextContent)
+            if !ok { log.Fatal("unexpected content type") }
+            var got, want any
+            if err := json.Unmarshal([]byte(c.Text), &got); err != nil { log.Fatal(err) }
+            if err := json.Unmarshal([]byte("{\"results\":[{\"key\":\"region\",\"status\":\"available\",\"value\":\"Quebec\"},{\"key\":\"lease\",\"status\":\"expired\",\"value\":null},{\"key\":\"missing\",\"status\":\"missing\",\"value\":null}],\"action_authorized\":false}"), &want); err != nil { log.Fatal(err) }
+            if !reflect.DeepEqual(got,want) { log.Fatal("unexpected lookup result") }
+            if _,err := session.CallTool(ctx,&mcp.CallToolParams{Name:"ctxvyr_lookup",Arguments:map[string]any{"keys":[]string{"secret"}}}); err == nil { log.Fatal("unapproved key was not refused") }
+            if err := session.Close(); err != nil { log.Fatal(err) }
+            fmt.Println("{\"protocol\":\"2025-06-18\",\"checks\":5,\"passed\":5,\"model_calls\":0}")
+          }
+          EOF
+          go version > toolchain.txt
+          go mod tidy
+          go mod verify
+          go list -m all > modules.txt
+          grep -Fx 'github.com/modelcontextprotocol/go-sdk v1.0.0' modules.txt
+          go build -mod=readonly -trimpath -buildvcs=false -o ctxvyr-go-reference .
+          go version -m ctxvyr-go-reference > build-info.txt
+          sha256sum go.mod go.sum main.go toolchain.txt modules.txt build-info.txt ctxvyr-go-reference > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Transfer reference client without executing it
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-public-mcp-go-reference-${{ github.run_id }}
+          path: ${{ runner.temp }}/ctxvyr-go-client/
+          if-no-files-found: error
+          retention-days: 1
