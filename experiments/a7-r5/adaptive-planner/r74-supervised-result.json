@@ -1,0 +1,85 @@
+{
+  "schema": "ctxvyr-r74-sequential-resource-supervision-v1",
+  "scope": "One new seven-key synthetic case with 32 distractors, two actual local model calls, four actual prompt tokenizations, nine supervisor tests under original network guard.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "context": 4096,
+    "threads": 2,
+    "batch_threads": 2,
+    "seed": 42,
+    "temperature": 0,
+    "cpu_cap_seconds": 24,
+    "wall_cap_seconds": 25,
+    "max_supervised_children": 6,
+    "max_model_calls": 2,
+    "max_group": 4,
+    "reserved_token_cap": 1100
+  },
+  "supervisor_tests": {
+    "passed": 9,
+    "total": 9,
+    "seconds": 1.323,
+    "real_cpu_kill": true,
+    "real_wall_kill": true,
+    "prelaunch_refusal": true
+  },
+  "result": {
+    "accepted": true,
+    "correct": true,
+    "matching_rows": 7,
+    "total_rows": 7,
+    "groups_accepted": 2,
+    "group_sizes": [
+      3,
+      4
+    ],
+    "measured_intervals": 4,
+    "planned_calls": 2,
+    "model_calls": 2,
+    "supervised_child_calls": 6,
+    "budget_refusals": 2,
+    "reserved_tokens": 925,
+    "input_eval_tokens": 459,
+    "model_wall_seconds": 5.230359,
+    "supervised_cpu_seconds": 10.207446,
+    "supervised_wall_seconds": 5.559655925,
+    "wall_seconds": 5.637756,
+    "final_router_verification": "accepted",
+    "negative_checks": {
+      "authorization": true,
+      "duplicate": true,
+      "missing": true,
+      "wrong_value": true
+    },
+    "sqlite_bytes_unchanged": true,
+    "verified_sources": 51
+  },
+  "group_child_cpu_limits": [
+    23,
+    18
+  ],
+  "provenance": {
+    "supervisor_commit": "54ea82043fc772f9e458105199719fcdc519fdec",
+    "tests_commit": "823ae773edc41f811c5f18fb820426e5c4e848b9",
+    "supervisor_sha256": "dbbd71d461d4123d7089896faf89db652a887aa51c489a650ea55b8916c16b86",
+    "tests_sha256": "82a101e3f091795e565c8c32db9a1d762079ad0c8411ec84ccad8df5fafc195a",
+    "runner_sha256": "bb1e42cf98f82294d7d09a88dcf7ff615181d6340cf0763d361acc2612b66175",
+    "receipts_sha256": "b0dcf20e7d203909b07e468841543af9c6437d519571004125ced3270ef6ba30",
+    "result_sha256": "38af695faa3a249ad3db92ddbc42be288a724d5f2ddeeff9c52af8b974378ef3",
+    "plan_sha256": "47b7ae0b2429788d636a701c46652e555555d554f55547bbe49315dcd35d0004",
+    "tests_log_sha256": "05f692c6fb81a799c0cf384e24d8eff6fb3dc7a4fe641b78d93b1a2b04cd1757",
+    "zip_sha256": "490386f4a579e19388ae4e4ec8f2ceeb7a30c305d5f4a06568589ce22d7ec6fd",
+    "zip_bytes": 21859,
+    "manifest_verified": 23
+  },
+  "limitations": [
+    "cgroup v2 mount read-only. Supervisor debits process CPU and reaped child CPU, assigns remaining rounded-down RLIMIT_CPU to each sequential child, checks wall deadline and kills process group on communicate timeout. This is not a hard kernel-enforced aggregate CPU/memory limit or sandbox for adversarial descendants; trusted single-threaded supervisor and known executables only. No guarantee against escaped process groups or delayed cleanup.",
+    "Budget starts after initial fixture setup/admission, and stops before final result writing; not a whole-request hard deadline. No end-to-end hard aggregate resource assertion.",
+    "One synthetic case. Four measured intervals compare 3+4 versus 4+3; same minimum reservation, deterministic tie-break. No proof of globally optimal segmentation over unmeasured intervals.",
+    "Actual model gets resolved context; no repair; entire response verified. Token reservation is not exact generation accounting. No comparative speed or general security claim. No new Actions, paid API or original wheel changes."
+  ]
+}
