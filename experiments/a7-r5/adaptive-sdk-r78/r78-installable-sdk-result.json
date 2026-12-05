@@ -1,0 +1,71 @@
+{
+  "schema": "ctxvyr-r78-installable-sdk-v1",
+  "scope": "Separate experimental Linux companion package, no publication to PyPI or public release. Five R77 modules adjusted only for relative imports plus public export module; same R77 synthetic six-key integration case retested from clean installed wheel.",
+  "package": {
+    "name": "ctxvyr-adaptive-sdk",
+    "version": "0.1.0a1",
+    "python": "3.13.5",
+    "platform": "Linux x86-64",
+    "build_backend": "setuptools 82.0.1",
+    "dependencies": [
+      "ctxvyr==0.1.0a7",
+      "ctxvyr-router==0.1.0a1"
+    ],
+    "license": "MIT",
+    "wheel_sha256": "bdac2c9451a9121085f3bf2899332f0976ccb1519d07fe5ca0ba3a50e88010b1",
+    "wheel_bytes": 8534,
+    "identical_builds": 2,
+    "wheel_files": 11,
+    "installed_hashed_files": 10,
+    "package_modules": 6,
+    "pip_check": "No broken requirements found."
+  },
+  "regressions": {
+    "scope": 8,
+    "planner": 12,
+    "supervisor": 9,
+    "atomic": 12,
+    "unified": 12,
+    "contract": 9,
+    "total": 62,
+    "passed": 62,
+    "seconds": 1.317
+  },
+  "integration": {
+    "matching_rows": 6,
+    "total_rows": 6,
+    "model_outputs": 2,
+    "group_sizes": [
+      2,
+      4
+    ],
+    "child_calls": 8,
+    "measured_intervals": 6,
+    "reserved_tokens": 841,
+    "supervised_cpu_seconds": 10.125358,
+    "supervised_wall_seconds": 5.525462089999564,
+    "wall_seconds": 5.6374854639998375,
+    "final_router_verification": "accepted",
+    "sqlite_bytes_unchanged": true,
+    "verified_original_sources": 51
+  },
+  "evidence": {
+    "prior_r77_zip_sha256": "32908f76423def85a8ce2cbe564b4a24f58f65101b8ac7389825df62c87035ee",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "verification_sha256": "02eaed613148731d2f798f2377d7d90f45cf49333a59b90572752a904ae103e9",
+    "tests_log_sha256": "109609db3769ffce7ca12269b1eb5e4a44e4b4d99eb5ddc990204c4d03acfa13",
+    "integration_result_sha256": "fbd5bef472ed3b9345cba1fc711c98414c2733c6ed3d92b1c727a0c55be87a69",
+    "archive_sha256": "29194426af67537c4b22617592b68c77f32b2dc1e63103e8e02a9b169893fb1d",
+    "archive_bytes": 42800,
+    "manifest_entries": 43,
+    "source_and_build_files_published": 10,
+    "regression_test_files_published": 5,
+    "scope_test_and_fixture_and_integration_runner": "included in local evidence archive, not published in R78 repository directory"
+  },
+  "limitations": [
+    "Two identical wheel builds on same host and toolchain, not independent cross-platform reproducibility.",
+    "Only Linux CPython 3.13.5 qualified; metadata Python >=3.10 is not qualification of earlier versions. Pure Python wheel tag does not imply native Windows/macOS support.",
+    "Integration reuses R77 synthetic fixture and deterministic resolved context; no new independent accuracy claim. SDK requires trusted host callbacks and sequential supervisor; no kernel aggregate guarantee or MCP/API integration.",
+    "No new GitHub Actions initiated, paid API, original wheel changes or PyPI release."
+  ]
+}
