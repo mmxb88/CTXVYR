@@ -1,0 +1,84 @@
+{
+  "schema": "ctxvyr-r80-concurrent-stdio-disconnect-v1",
+  "scope": "R79 adapter plus narrow BrokenPipeError transport correction. Actual R78 installed SDK, original a7 and R19, local SmolLM2. Two distinct simultaneous host-pinned stdio processes and one real disconnected client.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "protocol": "2025-06-18 subset",
+    "python": "3.13.5",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "context": 4096,
+    "threads": 2,
+    "batch_threads": 2,
+    "temperature": 0,
+    "seed": 42,
+    "cpu_cap_per_request": 24,
+    "wall_cap_per_request": 25
+  },
+  "tests": {
+    "passed": 18,
+    "total": 18,
+    "new": 4,
+    "seconds": 0.01
+  },
+  "result": {
+    "concurrent": {
+      "alpha": {
+        "rows": 2,
+        "exit": 0,
+        "model_outputs": 1,
+        "child_calls": 4
+      },
+      "beta": {
+        "rows": 2,
+        "exit": 0,
+        "model_outputs": 1,
+        "child_calls": 4
+      }
+    },
+    "observed_simultaneous_model_pids": [
+      [
+        8611
+      ],
+      [
+        8612
+      ]
+    ],
+    "disconnect": {
+      "active_model_pids": [
+        8623
+      ],
+      "host_exit": 0,
+      "seconds_until_exit": 2.069723120001072,
+      "model_outputs": 1,
+      "internal_result": "accepted",
+      "model_processes_gone": true,
+      "client_read_end_closed": true
+    },
+    "sqlite_bytes_unchanged": true,
+    "wall_seconds": 5.326204195998798,
+    "successful_run_model_outputs": 3
+  },
+  "provenance": {
+    "prior_archive_sha256": "d49e4b3ffa8a323a9a6ffb050122dda22c0edbfd4a7759b54bebdb2ca94b9117",
+    "prior_manifest_verified": 49,
+    "transport_commit": "1da86637a1a61e2c654dd33ad8dbf6e7b35335bd",
+    "test_commit": "6ce2f3a1b6da4068c782a6063e70db42c2123c9d",
+    "transport_sha256": "5725e7b53a3e9811f50e9c21508d2d2d07476be49921b2fac35cc71bd10777b7",
+    "test_sha256": "41bd6444b1ec6345f671905b3eb276bd8a9cab5f5c9e049c4ce52ff93fee53d6",
+    "client_sha256": "4d2e175b78a334d3eff48085908805fee5018f9aac6018eb9adff47f6d145717",
+    "host_sha256": "f40314e95c362b7ebb5fca45861ebfb8223546608fad8a7cb434ad37f09a4c33",
+    "result_sha256": "e7730916c1b7fd7fa2169ad4d7837f054f30d35c3be22ce1f45eee11046e4631",
+    "tests_log_sha256": "13e034ad8b73f0340df073a662d4233d9185d083fe949af4cf8e2f592b5a1566",
+    "archive_sha256": "2eab89a5618aff4aa6f7d4dc0c2db7f783ec8d37d8c617c670b50dd338ca22b1",
+    "archive_bytes": 43108,
+    "manifest_verified": 63
+  },
+  "limitations": [
+    "First concurrent attempt failed instrumentation because /proc/PID/task/PID/children absent. Alpha completed; beta has no completed receipt, runner aborted. Evidence preserved in first-attempt. Retest changed observation method to /proc stat parent PID and cmdline; all three sessions then completed. No aggregate count claimed for aborted trial.",
+    "Observed two simultaneous model children, not a shared multiplexer or multi-tenant security certification. Separate processes, host-pinned projects, synthetic fixtures. No writer concurrency tested.",
+    "Actual disconnect closes both pipes during active model child. The synchronous inference completes internally before broken pipe is handled; no immediate cancellation, no result delivered to disconnected reader. Unbuffered host launch; no general guarantee for buffered shutdown or remote transport.",
+    "Official MCP package absent in both inspected Python environments; no official client or Inspector test, no new packaged MCP release. Original engine unchanged, no new Actions initiated or paid API. Transport and tests published; host/client evidence in archive."
+  ]
+}
