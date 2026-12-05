@@ -1,0 +1,7 @@
+{
+  "root": "/absolute/path/to/journals",
+  "project": "alpha",
+  "as_of": "2026-02-10T00:00:00.000000Z",
+  "runtime": "/absolute/path/to/llama-runtime",
+  "model": "/absolute/path/to/SmolLM2-360M-Instruct-Q4_K_M.gguf"
+}
