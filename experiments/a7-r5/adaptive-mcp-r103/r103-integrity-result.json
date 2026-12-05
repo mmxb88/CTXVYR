@@ -1,0 +1,89 @@
+{
+  "schema": "ctxvyr-r103-four-worker-integrity-v1",
+  "scope": "R102 streaming admission integrated with four-worker full SHA-256 verification and local MCP launcher, on unchanged R101 frozen million-event fixture and R94 server wheels.",
+  "configuration": {
+    "events": 1000032,
+    "segments": 32,
+    "workers_baseline": 2,
+    "workers_candidate": 4,
+    "original_guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "resource_caps_unchanged": true
+  },
+  "tests": {
+    "passed": 32,
+    "total": 32,
+    "seconds": 0.242,
+    "snapshot": 24,
+    "config": 8
+  },
+  "benchmark": {
+    "baseline": {
+      "admission_seconds": 12.275055006000912,
+      "admission_maxrss_kib": 25080,
+      "final_maxrss_kib": 25592,
+      "requests": 6,
+      "exact_rows": 56,
+      "median_ms": 420.92245549974905
+    },
+    "candidate": {
+      "admission_seconds": 12.327508125999884,
+      "admission_maxrss_kib": 25084,
+      "final_maxrss_kib": 26108,
+      "requests": 6,
+      "exact_rows": 56,
+      "median_ms": 240.50749949856254
+    },
+    "reduction_percent": 42.86180355642586
+  },
+  "hash_probe": {
+    "median_ms_2_workers": 215.76005300084944,
+    "median_ms_4_workers": 111.8684770008258,
+    "passes_per_mode": 3,
+    "first_pass_ms": 703.2871740011615
+  },
+  "verity_probe": {
+    "enabled": false,
+    "errno": 25,
+    "error": "ENOTTY"
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "requests": 9,
+    "exact_rows": 84,
+    "invalid_argument_refusals": 2,
+    "initialization_seconds": 12.811571867998282,
+    "median_ms_by_keys": [
+      223.78052800195292,
+      249.43554700075765,
+      244.04876900007366
+    ],
+    "max_ms": 264.40802800061647,
+    "reaped_child_maxrss_kib": 49036,
+    "wall_seconds": 14.969078016998537
+  },
+  "verification": {
+    "installed_server_sources": 67,
+    "sqlite_files_unchanged": 32,
+    "model_calls": 0
+  },
+  "provenance": {
+    "prior_r102_archive_sha256": "b0bd987d30205d2d3ffe1db97b5d9498e27e135cdc996a837bc3c9f092828071",
+    "archive_sha256": "9692a030527d791ce93c303bea781c67571459b133537f26fea454df9ea70296",
+    "archive_bytes": 18740,
+    "manifest_files_verified": 27,
+    "source_commits": [
+      "d6258d9956e004814385844c284ae94d9ea75a45",
+      "ef504c6f5fdb337e4cbb4f20fd439e4e16e57041",
+      "7518d70333da7e23259369d4ab44bd4f03b36468",
+      "79e18e47b7dc3b6d933982f952ea348b8e18e2ae"
+    ],
+    "baseline_result_sha256": "306debdc975e2bec138ab24cca6c6230fc8f8816e4fd5f4bbac65b32dbb21e9a",
+    "candidate_result_sha256": "bfbbe534bec8d235dc5fcd0aa5f84ddbff5c32ca8b7d7e94831a77fa41fa07bd",
+    "official_result_sha256": "2dfeffebc76b89f8d875de843ea5fe2659e34822f95bc20b7b73b04a26e7510e"
+  },
+  "limitations": [
+    "Sub-100ms not achieved. fs-verity unavailable on tested filesystem. Four hashing workers use more concurrency within unchanged process caps; no guarantee of gain on two-core systems. Six synthetic queries per mode in separate processes, baseline first, no production guarantee. All-file hashing remains; no concurrent-writer, cross-file transaction or ABA protection.",
+    "Initial final digest check invoked from wrong working directory, corrected from R101 root; all 32 digests matched. No full historical regression rerun, new package, new Actions initiated, paid API, PyPI or public release. Inherited imports in earlier commits and evidence archive."
+  ]
+}
