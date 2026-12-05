@@ -1,0 +1,99 @@
+{
+  "schema": "ctxvyr-r88-queued-cancellation-v1",
+  "scope": "Experimental Linux stdio single-active-request transport with bounded queued cancellation, 157 cumulative local regression tests, one real model cancellation/recovery session, refreshed installation kit with unchanged pinned wheels.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "adaptive_mcp": "0.1.0a1",
+    "protocol": "2025-06-18 subset",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "request_bytes": 8192,
+    "response_bytes": 8192,
+    "session_messages": 32,
+    "cpu_cap_seconds": 24,
+    "wall_cap_seconds": 25
+  },
+  "regressions": {
+    "r83": {
+      "passed": 100,
+      "seconds": 9.125
+    },
+    "r84": {
+      "passed": 4,
+      "seconds": 0.012
+    },
+    "r85": {
+      "passed": 12,
+      "seconds": 0.428
+    },
+    "r86": {
+      "passed": 16,
+      "seconds": 0.017
+    },
+    "r87_r88": {
+      "passed": 25,
+      "seconds": 1.283,
+      "new": 10
+    },
+    "total": 157,
+    "passed": 157
+  },
+  "integration": {
+    "verified_installed_sources": 61,
+    "active_model_pids": [
+      10869
+    ],
+    "wrong_type_ignored": true,
+    "cancelled_request_id": 2,
+    "cancelled_reply_absent": true,
+    "queued_cancelled_request_id": 3,
+    "queued_reply_absent": true,
+    "model_processes_gone": true,
+    "seconds_to_ping_reply": 0.03617715600012161,
+    "post_cancel_request_id": 4,
+    "post_cancel_correct_rows": 2,
+    "session_exit": 0,
+    "sqlite_bytes_unchanged": true,
+    "wall_seconds": 2.958554569999251
+  },
+  "kit": {
+    "fresh_venv_offline_install": true,
+    "pip_check": "No broken requirements found.",
+    "four_launcher_imports_ok": true,
+    "sha256": "5304dabac9732310816c83aa80338fb8ea7010a9ac33af9c8490da3fd7f99a35",
+    "bytes": 102896,
+    "entries": 13
+  },
+  "evidence": {
+    "sha256": "288fb8bbeb99d057ffd100ad6afc68b0e58e4c3babd03674e4ef5972b6cde0a9",
+    "bytes": 48580,
+    "entries": 47,
+    "protocol_cancel_sha256": "9f534897d81958cf25f998d833b606ec6a46ec49b19e47b406de83e4fa8ad8e0",
+    "tests_sha256": "7ce25e3681331e66d9a22d4925c3a0bf75f724e796c3769486c921e0f3cac222",
+    "integration_sha256": "3c0d2bd9d9bda7b1be460818d3ecfa21d1ba79498a69a0f5efd339e50b713f68",
+    "result_sha256": "955efe7eef713333ebf74eba6f5b3f5ebeaec05f3bf494b232b3611c306d7c44",
+    "tests_log_sha256": "1ee7833967c445251d3927f0f8348cb64a29d4ef999f76194b2b64c3ad0b973f",
+    "install_log_sha256": "c6958c2fd52c251d693fc4d0796f1028bc01f6f0ccbabd5da2a3126fbe107c26",
+    "regression_logs_sha256": [
+      "294c81f5b17626138c0a68a9a660d9e1e9e87efaf85cb090212053a8d30b6e19",
+      "084c84ed0983925579868bb2af6460e33b013e0b65d94974d2c3552acaea8c3e",
+      "b84309c2405c6a1ceb0750bb1113ee358f78df27f5199f7962147db497f3c637",
+      "da57cb3e2794de6e140ebad7a3018c0bc8b7aa99792dea9f28a52a9424e36633"
+    ],
+    "source_commits": [
+      "7b78c971308e82d09deb472e61247c9ebeabedbf",
+      "7a7aa11cb93bccb55c3389a13edd6eb91c3c4cfe",
+      "75db387821c5a73d8abb6c36095a72b927f32fa5",
+      "41d51e8e6c37d290d5e9f3adb8102293b2908ce0",
+      "b8d89220a242c5ee3deceab09f3d1b3c4704fac0",
+      "137b8095eee7627efe0aa2085468459459b51540"
+    ]
+  },
+  "limitations": [
+    "One active request at a time. Only already observed queued requests are cancellable; notifications after message cap not read. IDs reserved on frame admission; duplicate requests rejected. Cooperative cancellation and race immediately before reply remain. No simultaneous execution within one session.",
+    "Real raw client observes no replies for two cancelled IDs and active PID gone by ping; no full subprocess trace proving absence of every possible child launch. Latency one observation. Official MCP SDK/Inspector not qualified.",
+    "157 tests include historical suites against their original candidate files and 25 against R88, not 157 tests all on R88 transport. New kit clean installation and imports verified; integration ran against previously qualified installed wheels. Kit not a new wheel release; model/runtime and journals supplied separately.",
+    "No new GitHub Actions initiated, paid API, PyPI publication or original wheel modifications."
+  ]
+}
