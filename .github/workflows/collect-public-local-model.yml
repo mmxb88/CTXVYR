@@ -1,0 +1,50 @@
+# Public model acquisition only. No prompts, candidate, secrets or inference.
+name: CTXVYR - Collect public local model
+'on':
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ctxvyr-public-model-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Download pinned public model and CPU runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ctxvyr-public-model"
+          cd "$RUNNER_TEMP/ctxvyr-public-model"
+          model=SmolLM2-135M-Instruct-Q4_K_M.gguf
+          runtime=llama-b6500-bin-ubuntu-x64.zip
+          curl --fail --silent --show-error --location --proto '=https' --max-time 180 --max-filesize 150000000 --output "$model" "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/d255afaffd3441b95abca9b5cc4c819b93f66936/$model"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 120 --max-filesize 30000000 --output "$runtime" "https://github.com/ggml-org/llama.cpp/releases/download/b6500/$runtime"
+          printf '%s  %s\n' '2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d' "$model" '716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2' "$runtime" > SHA256SUMS.txt
+          sha256sum --strict -c SHA256SUMS.txt
+          python3 - <<'PY'
+          import json, pathlib, zipfile
+          m=pathlib.Path('SmolLM2-135M-Instruct-Q4_K_M.gguf')
+          with m.open('rb') as f:
+              assert f.read(4)==b'GGUF'
+          r=pathlib.Path('llama-b6500-bin-ubuntu-x64.zip')
+          with zipfile.ZipFile(r) as z:
+              assert z.testzip() is None
+          assert r.stat().st_size==12754315
+          receipt=dict(status='PUBLIC_BYTES_ONLY_NOT_ADMITTED',model_repository='bartowski/SmolLM2-135M-Instruct-GGUF',
+                       model_revision='d255afaffd3441b95abca9b5cc4c819b93f66936',runtime_release='b6500',
+                       model_bytes=m.stat().st_size,runtime_bytes=r.stat().st_size,
+                       sha256_verified=True,inference_executed=False,ctxvyr_executed=False,prompts_transferred=False)
+          pathlib.Path('receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt))
+          PY
+      - name: Transfer public bytes only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-public-local-model-${{ github.run_id }}
+          path: ${{ runner.temp }}/ctxvyr-public-model/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
