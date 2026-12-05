@@ -1,0 +1,5 @@
+ctxvyr==0.1.0a7 --hash=sha256:0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419
+ctxvyr-adaptive-mcp==0.1.0a1 --hash=sha256:e1bec0a2a7727878d7c10ce06dd528c6095575fa3c401f944f147e9198522d48
+ctxvyr-adaptive-sdk==0.1.0a1 --hash=sha256:bdac2c9451a9121085f3bf2899332f0976ccb1519d07fe5ca0ba3a50e88010b1
+ctxvyr-local-mcp==0.1.0a1 --hash=sha256:5d373937154a1cd20c7219717ee336df973d4d6870e49dad981708b57d93041e
+ctxvyr-router==0.1.0a1 --hash=sha256:3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149
