@@ -1,0 +1,82 @@
+{
+  "schema": "ctxvyr-r97-cross-project-scaling-v1",
+  "scope": "Unchanged installed five-wheel R94 candidate under original R54 guard. Two synthetic local raw stdio runs, eight and sixteen independent sessions on four distinct project journals. No new storage architecture.",
+  "configuration": {
+    "projects": 4,
+    "events_per_project": 25001,
+    "total_events_per_case": 100004,
+    "requested_keys": [
+      1,
+      4,
+      16
+    ],
+    "repetitions": 5,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "file_size_limit_bytes": 33554432,
+    "installed_python_sources_matched": 67,
+    "model_calls": 0,
+    "tokenizer_calls": 0
+  },
+  "results": {
+    "requests_passed": 360,
+    "requests_total": 360,
+    "exact_rows": 2520,
+    "foreign_only_keys_missing": 240,
+    "project_override_refusals": 24,
+    "sqlite_unchanged": true,
+    "sqlite_bytes_per_case": 66805760,
+    "max_single_file_bytes": 16703488,
+    "cases": [
+      {
+        "sessions": 8,
+        "requests": 120,
+        "rows": 840,
+        "foreign_missing": 80,
+        "override_refusals": 8,
+        "median_ms_by_keys": [
+          3.2206065,
+          3.733017,
+          6.325643
+        ],
+        "max_ms": 20.559333,
+        "max_sampled_rss_kib": 181948,
+        "max_sampled_pss_kib": 124047
+      },
+      {
+        "sessions": 16,
+        "requests": 240,
+        "rows": 1680,
+        "foreign_missing": 160,
+        "override_refusals": 16,
+        "median_ms_by_keys": [
+          5.6800865,
+          7.5770425,
+          11.8897845
+        ],
+        "max_ms": 44.231968,
+        "max_sampled_rss_kib": 324140,
+        "max_sampled_pss_kib": 210392
+      }
+    ]
+  },
+  "provenance": {
+    "prior_r96_archive_sha256": "0d61c3f0f69cf485b4195014e4be998c9025ad04180b0b3498d006350757034d",
+    "benchmark_sha256": "d0c76aacfff09a0753b2783d571fd75c098460a1f0b961a43ee2723b82aba60e",
+    "baseline_sha256": "372fa36cb9bf7f34f522a885472783e1cf4104dd327f54d45018c8f43b7cf2ff",
+    "result_8_sha256": "f0d0f78cc853e5c0a92e474012fb36566af1489624d4d8beb7c5e40a2d4bdf23",
+    "result_16_sha256": "88bbfcd16e284860829861a446d61c2007bc6caa1c19ce1e30ede24422710015",
+    "verification_sha256": "daf75dcf8cca774f341bb0587d72d6437cd4123589e0541ce3a7ac30d0f6d6b8",
+    "archive_sha256": "c1cfbc6f7ef7bb82ade6fd4d27a0dc4f1b324f25e4ef93bb9647e981c0193b71",
+    "archive_bytes": 13508,
+    "manifest_files_verified": 10,
+    "source_commits": [
+      "d3e46cc17a993cb853e4d375ee95768d311a6a50",
+      "1f46e1d53fd3e58e43ddd67f93026cdf438fa3e7"
+    ]
+  },
+  "limitations": [
+    "Four separate project files, not one 100k-event journal. Repeated synthetic keys, including missing-key results, not 2520 unique facts. No cross-shard single-project retrieval or concurrent writes.",
+    "Local sessions open simultaneously; requests sent in batches before replies collected. Measurements include scheduling and reply collection and do not demonstrate all servers executing on CPU at the same instant. Six sequential memory snapshots per case include controller, not continuous or atomic peak; PSS apportions shared pages.",
+    "No official SDK replay, live agent qualification, cumulative regression rerun, inference or new storage implementation. No new Actions initiated, paid APIs, PyPI or distribution release."
+  ]
+}
