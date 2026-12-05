@@ -1,0 +1,97 @@
+{
+  "schema": "ctxvyr-r81-disconnect-cancellation-v1",
+  "scope": "Linux stdio experimental cancellation supervisor; R80 concurrent fixtures replayed with actual installed SDK, a7, R19, local model; two complete model outputs and one interrupted attempt.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "protocol": "2025-06-18 subset",
+    "python": "3.13.5",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "context": 4096,
+    "threads": 2,
+    "batch_threads": 2,
+    "temperature": 0,
+    "seed": 42,
+    "cpu_cap_per_request": 24,
+    "wall_cap_per_request": 25,
+    "poll_interval_seconds": 0.05
+  },
+  "tests": {
+    "passed": 24,
+    "total": 24,
+    "new": 6,
+    "seconds": 1.494
+  },
+  "result": {
+    "concurrent": {
+      "alpha": {
+        "rows": 2,
+        "exit": 0,
+        "model_outputs": 1,
+        "child_calls": 4
+      },
+      "beta": {
+        "rows": 2,
+        "exit": 0,
+        "model_outputs": 1,
+        "child_calls": 4
+      }
+    },
+    "observed_simultaneous_model_pids": [
+      [
+        8833
+      ],
+      [
+        8832
+      ]
+    ],
+    "disconnect": {
+      "active_model_pids": [
+        8844
+      ],
+      "host_exit": 0,
+      "seconds_until_exit": 0.06360796700028004,
+      "model_outputs": 0,
+      "internal_result": "unavailable",
+      "model_processes_gone": true,
+      "client_read_end_closed": true,
+      "interruptions": [
+        {
+          "elapsed": 0.05336482899838302,
+          "exit": -9,
+          "pid": 8844,
+          "reason": "peer"
+        }
+      ],
+      "output": {
+        "action_authorized": false,
+        "reason": "budget",
+        "response": null,
+        "status": "unavailable"
+      }
+    },
+    "sqlite_bytes_unchanged": true,
+    "wall_seconds": 3.729274135999731
+  },
+  "provenance": {
+    "prior_archive_sha256": "2eab89a5618aff4aa6f7d4dc0c2db7f783ec8d37d8c617c670b50dd338ca22b1",
+    "cancellation_commit": "33fdca1fc8a60e8b44497e18d500db7a1a53300b",
+    "tests_commit": "60f209fcc3f46c63464dc545af9015c85c21e81a",
+    "cancellation_sha256": "bbff5a89c0b8526c2b31dee4f5d62902a1af0501b4b594bba9ed302cd4b81f03",
+    "tests_sha256": "56748033a5bdf08828d75161ad1bcbf43461f0408d5002b5194fc301468f1a76",
+    "host_sha256": "35e18c8f450f86b7ed9f87be9519f0e78463a61dc79f033fcc8634521f51fa1b",
+    "client_sha256": "bfdbce03583b3d6bfbdfedcad0b3b4ce3d260c05af258ce78a02933739b50ba3",
+    "result_sha256": "b0fe6a27fa3fc56cefd069845a4dba551117c88bb28d726791e031e2456b1a60",
+    "tests_log_sha256": "8bb104ad65c45887687deb05894acc5bd3e4be9e998394ff50acde215be52167",
+    "archive_sha256": "7a8a4fbd05e6668321b2b7a09c7ca7c9101b0aa71d2f95caafd6f84d6cff501e",
+    "archive_bytes": 29641,
+    "manifest_verified": 43
+  },
+  "limitations": [
+    "One real disconnect observation compared to one R80 observation, not a latency guarantee. Polling detects closure of last stdout pipe reader; stdin EOF alone is deliberately not cancellation. No MCP notifications/cancelled handling or remote transport qualification.",
+    "Trusted sequential children only; process group SIGKILL and reap verified for observed llama-cli; no guarantee for escaped descendants or inherited pipe readers. No kernel aggregate resource certification. PeerClosed maps to existing internal budget refusal; disconnected client receives no envelope.",
+    "Same synthetic fixtures and custom raw client; official MCP client not qualified. Cancellation and unit tests published; adapted host and raw client remain in evidence archive. No packaged MCP release yet.",
+    "No original wheel changes, paid API or new GitHub Actions initiated."
+  ]
+}
