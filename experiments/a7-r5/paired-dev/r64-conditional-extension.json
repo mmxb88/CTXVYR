@@ -1,0 +1,98 @@
+{
+  "schema": "ctxvyr-r64-conditional-grammar-extension-v1",
+  "date": "2026-12-05",
+  "scope": "Six additional public development cases; 18 local calls, receipts and completion verified; separate conditional grammar series",
+  "case_ids": {
+    "unauthorized": "8849f73a95b4703a40fe707b",
+    "expired": "3edbebb15750589ebbb2157a",
+    "valid": "0c17fa930ac2208c50b1ca2d",
+    "conflicting": "95ed7491b2e20e8d81269cde",
+    "missing": "e5e77c7f8d62f0121b40b2df",
+    "isolation": "6364178747ccf18257cd31d9"
+  },
+  "configuration": {
+    "base": "R63",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "grammar_sha256": "a42e8311e662b6e1fd01c6d2e2e16d69e30b59dd2db4766b646b949b1ebca0ba",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c"
+  },
+  "provenance": {
+    "runner_sha256": "a7f3b6d93e3bf6e594248a19cb35f355b2bf6ad4141e6a3c66f9ffb4b3ad62e3",
+    "receipts_sha256": "a0bc5c80f000b38e25fc9270f36b6c43b1241e0b9612a4aa836bfe4ea856c3ed",
+    "stdout_sha256": "a2ff407a511372cd945cb2a816a89984f9ed791a48a9d1c65b3cdc45ed8a6a0d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local_evidence_zip_sha256": "b49e8b9b5e2e3a437d1a0063a9cbc518bc717ab2f2e0741701a272e7a15b20e4",
+    "local_evidence_zip_bytes": 77064,
+    "files_verified": 77
+  },
+  "results": {
+    "plain": {
+      "n": 6,
+      "correct_accepted": 1,
+      "incorrect_accepted": 5,
+      "input_tokens": 1604,
+      "eval_runs": 108,
+      "wall_seconds": 11.302358,
+      "cpu_seconds": 21.551749,
+      "peak_child_rss_kib": 365444
+    },
+    "selected": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "input_tokens": 836,
+      "eval_runs": 123,
+      "wall_seconds": 7.343037,
+      "cpu_seconds": 13.674551,
+      "peak_child_rss_kib": 356448
+    },
+    "resolved": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "input_tokens": 699,
+      "eval_runs": 129,
+      "wall_seconds": 6.470597,
+      "cpu_seconds": 12.047304,
+      "peak_child_rss_kib": 356216
+    }
+  },
+  "cumulative_r61_r64": {
+    "distinct_cases": 24,
+    "paired_evaluations": 72,
+    "plain": {
+      "correct_accepted": 4,
+      "incorrect_accepted": 20,
+      "input_tokens": 6393,
+      "wall_seconds": 47.929158,
+      "cpu_seconds": 91.554315
+    },
+    "selected": {
+      "correct_accepted": 24,
+      "incorrect_accepted": 0,
+      "input_tokens": 3340,
+      "wall_seconds": 30.326592,
+      "cpu_seconds": 56.842528
+    },
+    "resolved": {
+      "correct_accepted": 24,
+      "incorrect_accepted": 0,
+      "input_tokens": 2797,
+      "wall_seconds": 27.161945,
+      "cpu_seconds": 50.528919
+    }
+  },
+  "unique_case_arm_pairs_across_series": 144,
+  "limitations": [
+    "Development corpus, not independent holdout. R61 repeats R56; grammar series must not be pooled. Selected receives SDK status; resolved receives deterministic answer. Host permission refusal separate from engine verification.",
+    "Input tokens only. Eval runs not sampled output tokens. Timing excludes fixture setup and admission; fixed arm order.",
+    "No general accuracy, production or security guarantee. No new Actions or paid API; original a7 and R19 unchanged."
+  ]
+}
