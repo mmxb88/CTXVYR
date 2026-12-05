@@ -1,0 +1,75 @@
+{
+  "schema": "ctxvyr-r54-model-admission-smoke-v1",
+  "date": "2026-12-05",
+  "scope": "One real local model smoke inference, not paired benchmark and not CTXVYR accuracy qualification",
+  "sources": {
+    "model_artifact": {
+      "run": 47497083046,
+      "id": 15923370090,
+      "zip_sha256": "bfdd34b23659357c103c49887d4c4fd873d4e93ce9e40271bb32050d6d311c1a",
+      "revision": "ddde4293f6050e8b81cca2ea2438c2fe444a0d5b",
+      "model_sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+      "bytes": 270590880
+    },
+    "runtime_artifact": {
+      "run": 47491453678,
+      "id": 15920423509,
+      "zip_sha256": "389affd6b6d601855f1310a31901c01558ceb49be0b52e531c53f744a8e05592",
+      "runtime_zip_sha256": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+      "build": "b6500 (a7a98e0f)"
+    }
+  },
+  "guard": {
+    "sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "network": "Inherited seccomp denies socket and network syscalls plus io_uring; three socket family probes passed before exec",
+    "limits": {
+      "cpu_seconds": 30,
+      "address_space_mib": 1280,
+      "file_size_mib": 32,
+      "open_files": 128,
+      "core_bytes": 0,
+      "wall_timeout_seconds": 40
+    },
+    "note": "Separate inference guard, not a change to R53 deterministic runtime limits; no comprehensive OS sandbox attestation."
+  },
+  "configuration": {
+    "threads": 2,
+    "batch_threads": 2,
+    "context_tokens": 512,
+    "max_generated_tokens": 64,
+    "temperature": 0,
+    "seed": 42,
+    "gpu_layers": 0,
+    "warmup": false,
+    "conversation": false
+  },
+  "observation": {
+    "model_calls": 1,
+    "exit": 0,
+    "prompt_eval_tokens": 51,
+    "eval_runs": 19,
+    "wall_seconds": 1.33,
+    "user_cpu_seconds": 2.17,
+    "system_cpu_seconds": 0.2,
+    "peak_rss_kib": 340320,
+    "raw_response": {
+      "status": "available",
+      "value": "Quebec"
+    },
+    "required_field_missing": "action_authorized",
+    "schema_compliant": false,
+    "outcome": "NONCONFORMING_MISSING_REQUIRED_FIELD",
+    "paired_evaluations": 0,
+    "engine_calls": 0
+  },
+  "hashes": {
+    "prompt": "aff69c2fdf0b356069493f90457165c915bd485825977b0f0dc356c9f3876dee",
+    "stdout": "cfe419b635ea83565f6ae5e97f086c7c1b93f00934e83fa74e64d0eeffe7237e",
+    "stderr": "f39a420edee287b9f18416ad434c5c50fc394c8ed58befcf94ac1418f2ec0055",
+    "time": "c763ea947b8cbf30b2859e2ecf69ae655db1c3100e5f87431f9e579c53606ce6"
+  },
+  "limitations": [
+    "Synthetic standalone restatement; not an R49 paired result. No repair or inference accuracy gain claimed.",
+    "No new Actions runs, no paid API, no change to a7 or R19."
+  ]
+}
