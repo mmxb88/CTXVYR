@@ -1,0 +1,55 @@
+{
+  "schema": "ctxvyr-r67-multikey-deterministic-stress-v1",
+  "date": "2026-12-05",
+  "scope": "Actual guarded local deterministic execution, no model calls. 18 synthetic scenarios, Cartesian product of 4/8/16 requested keys, 0/16/64 distractors, 2/5 initial revisions for available constraints.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1 (R19)",
+    "python": "3.13.5",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "engine_wheel_sha256": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+    "router_wheel_sha256": "3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149",
+    "verified_sources": 51
+  },
+  "result": {
+    "checks_passed": 234,
+    "checks_total": 234,
+    "scenarios": 18,
+    "requested_rows": 168,
+    "max_primary_events_before_update": 108,
+    "wall_seconds": 1.237763,
+    "cpu_seconds": 1.6670030000000002,
+    "peak_rss_kib": 95624,
+    "model_calls": 0,
+    "exit": 0
+  },
+  "checks_per_scenario": [
+    "direct_exact",
+    "prepare_exact",
+    "verify_exact",
+    "foreign_value_refused",
+    "omitted_key_refused",
+    "authorization_refused",
+    "duplicate_key_refused",
+    "seventeen_keys_refused",
+    "cross_project_handle_refused",
+    "read_phase_bytes_unchanged",
+    "old_handle_refused_after_update",
+    "fresh_direct_exact",
+    "post_update_reads_unchanged"
+  ],
+  "evidence": {
+    "runner_sha256": "b0d36b9a54ee827c87487e762fd89dd84a0211391ac245dbfd87c308dd2e6e29",
+    "receipts_sha256": "aed8d4ed4a9ec70ab19e6640d89bcd1f8c27e71e4c1275101a7aef0b8ce42226",
+    "result_sha256": "1eb820a2fcb573b0179f31f1e0a760f80ac6fef699a2910a8c9318c0f7f57774",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_sha256": "eae9d3884ad9fc6a6ba72aa134a77ee8e04ef420309af43fd999d6a00a68d7ad",
+    "zip_bytes": 4346,
+    "manifest_matches": 5
+  },
+  "limitations": [
+    "Sequential checkpoint change, not concurrent writer test. The checks are repeated across related synthetic scenarios; no independent statistical trials or general security guarantee.",
+    "13 assertions per scenario, not 234 independent tasks. One observation of elapsed time; no comparative performance or token savings measured.",
+    "Original wheels untouched; no new GitHub Actions or paid API. Existing 252 model calls and 216 distinct comparative pairs unchanged."
+  ]
+}
