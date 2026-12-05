@@ -1,0 +1,117 @@
+{
+  "schema": "ctxvyr-r70-multikey-bounded-extension-v1",
+  "date": "2026-12-05",
+  "scope": "Two additional synthetic R68 cases, 4 keys with 16 distractors and 8 keys without distractors; six local model process attempts, four completed outputs, two interrupted. Separate multikey series.",
+  "configuration": {
+    "base": "R69",
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "context_tokens": 4096,
+    "max_generated_tokens_by_case": {
+      "4-16": 256,
+      "8-0": 512
+    },
+    "threads": 2,
+    "batch_threads": 2,
+    "seed": 42,
+    "temperature": 0,
+    "cpu_limit_seconds": 30,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "grammar_sha256_by_case": {
+      "4-16": "d3ad6577db488767a055374d2851484c92ad7d827cd288e795d49fb135c09c08",
+      "8-0": "f81ed99fed480a8a7dd52c0736cd35d2a9b7d59b8bab3f0abbc9d617cfcca4bb"
+    },
+    "verified_sources": 51
+  },
+  "results": {
+    "4-16": {
+      "plain": {
+        "decision": "unavailable",
+        "termination_signal": 9,
+        "child_cpu_seconds": 30.74,
+        "peak_child_rss_kib": 504688,
+        "prompt_tokens": 1806,
+        "input_eval_tokens": null,
+        "wall_seconds": null,
+        "stdout_empty": true
+      },
+      "selected": {
+        "decision": "accept",
+        "correct": true,
+        "matching_rows": 4,
+        "prompt_tokens": 323,
+        "input_eval_tokens": 322,
+        "wall_seconds": 3.288071,
+        "child_cpu_seconds": 6.39,
+        "peak_child_rss_kib": 505324
+      },
+      "resolved": {
+        "decision": "accept",
+        "correct": true,
+        "matching_rows": 4,
+        "prompt_tokens": 240,
+        "input_eval_tokens": 239,
+        "wall_seconds": 2.543461,
+        "child_cpu_seconds": 4.92,
+        "peak_child_rss_kib": 499684
+      }
+    },
+    "8-0": {
+      "plain": {
+        "decision": "unavailable",
+        "exit": 137,
+        "child_cpu_seconds": 30.77,
+        "peak_child_rss_kib": 513688,
+        "prompt_tokens": 1765,
+        "input_eval_tokens": null,
+        "wall_seconds": 15.515214,
+        "partial_output": true
+      },
+      "selected": {
+        "decision": "accept",
+        "correct": false,
+        "matching_rows_positional": 2,
+        "prompt_tokens": 490,
+        "input_eval_tokens": 489,
+        "wall_seconds": 6.564806,
+        "child_cpu_seconds": 12.77,
+        "peak_child_rss_kib": 513188,
+        "defects": [
+          "k02 and k03 omitted",
+          "k00 and k01 repeated",
+          "k04 and k05 wrong status",
+          "k06 and k07 correct but displaced"
+        ]
+      },
+      "resolved": {
+        "decision": "accept",
+        "correct": true,
+        "matching_rows": 8,
+        "prompt_tokens": 323,
+        "input_eval_tokens": 322,
+        "wall_seconds": 4.381899,
+        "child_cpu_seconds": 8.57,
+        "peak_child_rss_kib": 504648
+      }
+    }
+  },
+  "provenance": {
+    "r70_first_runner_sha256": "fb80893eaa576d3c31f7fe7b768ea196dd132e26c537cc54d4d57ead25352091",
+    "r70_optimized_runner_sha256": "3823624d82ca3f923f71fc9e01ecc46cb0a30af4d71981d2877f97b4d4124643",
+    "r70_optimized_receipts_sha256": "022d0a7eb2b915f07d15d831cad3738b0180074a213226f197c71b5284ca5603",
+    "r70_eight_key_runner_sha256": "ad6c7a7527af60fde92f3ab1485218fc75d2c33ace6681c3a6b34f8ea014e33e",
+    "r70_eight_key_receipts_sha256": "26662d7a2216833f14e226b3b6bbc4626ff6844a12b5a53ad6a489f6237dc2a1",
+    "evidence_zip_sha256": "c63add2c6462d8d8267776b2597f48322202ed47730fee660b0ab40fc39b48cc",
+    "evidence_zip_bytes": 48678,
+    "manifest_files_verified": 47
+  },
+  "limitations": [
+    "First plain run terminated with signal 9 after approximately 30 CPU seconds; runner then failed parsing GNU time's signal notice. Original evidence preserved. Only remaining optimized arms executed in a separate guarded process; no repeat of failed plain attempt. Parser adjusted to last line for subsequent case.",
+    "Both plain attempts produced no complete response; not successful abstentions. Prompt-only counts are not evaluated-token counts for terminated processes. No paired speedup or complete-token reduction claimed against plain.",
+    "Selected eight-key outcome was structurally accepted by the experimental parser despite duplicate/omitted keys; positional score 2/8, not a key-set score. Resolved uses actual router verification; no repair.",
+    "Two related synthetic scenarios, not independent statistical trials. Context 4096 differs from R69; per-case grammar and output reserve identical across arms. Timings subprocess only, exclude preparation and verification. No general security or performance guarantee.",
+    "No new GitHub Actions, paid API or original engine change. 255 prior comparative process attempts plus six new attempts; four new completed outputs."
+  ]
+}
