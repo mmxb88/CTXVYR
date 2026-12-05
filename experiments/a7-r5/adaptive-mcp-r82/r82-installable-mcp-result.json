@@ -1,0 +1,96 @@
+{
+  "schema": "ctxvyr-r82-installable-adaptive-mcp-v1",
+  "scope": "Separate experimental Linux MCP companion package. R79-R81 transport modules packaged with relative imports and public exports; R78 and original wheels unchanged. Actual offline build, isolated install, cumulative regression and R81 integration replay.",
+  "package": {
+    "name": "ctxvyr-adaptive-mcp",
+    "version": "0.1.0a1",
+    "python": "3.13.5",
+    "target": "Linux x86-64",
+    "build_backend": "setuptools 82.0.1",
+    "dependencies": [
+      "ctxvyr==0.1.0a7",
+      "ctxvyr-router==0.1.0a1",
+      "ctxvyr-adaptive-sdk==0.1.0a1"
+    ],
+    "license": "MIT",
+    "wheel_sha256": "e1bec0a2a7727878d7c10ce06dd528c6095575fa3c401f944f147e9198522d48",
+    "wheel_bytes": 6660,
+    "identical_builds": 2,
+    "wheel_entries": 9,
+    "installed_source_matches": 4,
+    "pip_check": "No broken requirements found."
+  },
+  "regressions": {
+    "sdk": 62,
+    "transport_and_cancellation": 24,
+    "package_contract": 3,
+    "passed": 89,
+    "total": 89,
+    "seconds": 2.854
+  },
+  "integration": {
+    "concurrent": {
+      "alpha": {
+        "rows": 2,
+        "exit": 0,
+        "model_outputs": 1,
+        "child_calls": 4
+      },
+      "beta": {
+        "rows": 2,
+        "exit": 0,
+        "model_outputs": 1,
+        "child_calls": 4
+      }
+    },
+    "observed_simultaneous_model_pids": [
+      [
+        9215
+      ],
+      [
+        9216
+      ]
+    ],
+    "disconnect": {
+      "active_model_pids": [
+        9227
+      ],
+      "host_exit": 0,
+      "seconds_until_exit": 0.11385999999947671,
+      "model_outputs": 0,
+      "internal_result": "unavailable",
+      "model_processes_gone": true,
+      "client_read_end_closed": true,
+      "interruptions": [
+        {
+          "elapsed": 0.053340574999310775,
+          "exit": -9,
+          "pid": 9227,
+          "reason": "peer"
+        }
+      ]
+    },
+    "sqlite_bytes_unchanged": true,
+    "wall_seconds": 3.785982878998766
+  },
+  "provenance": {
+    "prior_r78_archive_sha256": "29194426af67537c4b22617592b68c77f32b2dc1e63103e8e02a9b169893fb1d",
+    "prior_r81_archive_sha256": "7a8a4fbd05e6668321b2b7a09c7ca7c9101b0aa71d2f95caafd6f84d6cff501e",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "tests_log_sha256": "3f7764e5462f8471e711c3e2d5c78b09215ad680446fdcfe126be0c86ec782c1",
+    "integration_result_sha256": "63009ba1981fa663270a0a29434665a180bfc06334b6361fd31db75f0550d5b1",
+    "verification_sha256": "b9b44f227f6b97b97f6f526fe620e73d965329691f5e292c5ce765bae6da3dfc",
+    "archive_sha256": "43b440cfb1db29d53baf1df150de93b8e3651834be471acc9d2bfe5173aed8d4",
+    "archive_bytes": 56329,
+    "manifest_entries": 65,
+    "package_source_and_build_files_published": 8,
+    "transport_and_package_test_files_published": 4,
+    "last_source_commit": "c2e365a533130f9d7561ce025f1248a3be489a44"
+  },
+  "limitations": [
+    "Initial build using /usr/bin/python failed because setuptools.build_meta was absent. Log retained; both successful builds used /opt/pyvenv/bin/python and same pinned build backend. Reproducible on same host only.",
+    "Integration replays R81 synthetic fixtures with raw custom client; 2 concurrent processes and 1 actual interrupted model attempt. No official MCP SDK/Inspector, explicit protocol cancellation, standalone CLI, remote transport, production certification or hard aggregate resource cap. Host must configure trusted callbacks and pinned project.",
+    "No qualification of native Windows/macOS or earlier Python versions. SDK regressions and host/client integration sources in evidence archive; package source and four transport/package test files published separately, not all integration files on GitHub.",
+    "No new GitHub Actions initiated, no paid API, no PyPI or public release; original wheels unchanged."
+  ]
+}
