@@ -1,0 +1,80 @@
+{
+  "schema": "ctxvyr-r75-atomic-restitution-v1",
+  "scope": "One new six-key synthetic scenario, 48 distractors, two actual local executions: normal and deliberately insufficient supervised child-call budget. Three real model outputs total.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "context": 4096,
+    "threads": 2,
+    "batch_threads": 2,
+    "seed": 42,
+    "temperature": 0,
+    "cpu_cap_seconds": 24,
+    "wall_cap_seconds": 25,
+    "max_group": 4,
+    "token_reservation_cap": 1100,
+    "measured_intervals": 4,
+    "group_sizes": [
+      2,
+      4
+    ]
+  },
+  "unit_tests": {
+    "passed": 12,
+    "total": 12
+  },
+  "complete": {
+    "child_calls": 6,
+    "model_outputs": 2,
+    "groups_verified": 2,
+    "full_verification_calls": 1,
+    "accepted": true,
+    "correct_rows": 6,
+    "reserved_tokens": 841,
+    "supervised_cpu_seconds": 9.510901,
+    "supervised_wall_seconds": 5.105854053999792,
+    "wall_seconds": 5.20169693599928,
+    "sqlite_bytes_unchanged": true
+  },
+  "limited": {
+    "child_calls": 5,
+    "model_outputs": 1,
+    "groups_verified": 1,
+    "full_verification_calls": 0,
+    "output": {
+      "action_authorized": false,
+      "reason": "budget",
+      "response": null,
+      "status": "unavailable"
+    },
+    "reserved_tokens": 841,
+    "supervised_cpu_seconds": 4.387025999999999,
+    "supervised_wall_seconds": 2.435826138000266,
+    "wall_seconds": 2.529676053000003,
+    "sqlite_bytes_unchanged": true
+  },
+  "provenance": {
+    "atomic_commit": "8aec728fcf62ac3559abc0196602bbf42c85d0de",
+    "tests_commit": "83c393e2b2892bb21ba7a723560ed682070156e3",
+    "atomic_sha256": "d3407cad335ac25f5bf31009c9e62a9ab49b44d918bfaf8937349040ea5e2ec8",
+    "tests_sha256": "efadb41cf3af517baa4c1439494e1a9964a47170d981be7e09c21637243b945e",
+    "runner_sha256": "1d8e07ed9fe2bafa5e8fa9cead0a49a3760930df749a355783471be6b26dd2c8",
+    "complete_result_sha256": "9d1b708dad0ba224007cc2908f3a75e0659b8fbd6fce0988340a12cee77d8411",
+    "limited_result_sha256": "0e2211f6db07c92001a529dc1425d108f0a9329ee5a42dc70432298729436c22",
+    "complete_receipts_sha256": "2508dfd13a1d10350df25876e0bf028cf3883291d76b90a7a0a32b340d9a2eae",
+    "limited_receipts_sha256": "4a181217be864fa07bbffb1bcfc67f61fdec9521884ae26f5409152c2ddd506d",
+    "tests_log_sha256": "72f09eca554e87a45b7156c6109520cf15e8b6ec157dc5c033610649b49b8698",
+    "zip_sha256": "f82cb64643f498b65ac33fd472130465e0f942d47a5dd87b67cc69c7e641e928",
+    "zip_bytes": 28331,
+    "manifest_verified": 35
+  },
+  "limitations": [
+    "The limited real execution stops before launching its second model child because of the supervised child-count cap, not a live CPU or wall timeout. Those actual kill mechanisms were tested separately in R74; callback failure cases here are unit tests.",
+    "Atomicity is at the returned response envelope of a trusted sequential coordinator only. Internal host diagnostics and raw model outputs remain in evidence; no streaming/API integration or adversarial callback isolation qualified.",
+    "One synthetic scenario with two runs, not independent generalization. Final verification receives exact assembled model rows; no output repair.",
+    "The R74 sequential supervisor limitations remain: no kernel-wide aggregate hard resource guarantee; initial setup and admission excluded. No original wheel changes, paid API or new Actions."
+  ]
+}
