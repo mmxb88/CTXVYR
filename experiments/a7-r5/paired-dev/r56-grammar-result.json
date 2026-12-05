@@ -1,0 +1,79 @@
+{
+  "schema": "ctxvyr-r56-paired-development-grammar-v1",
+  "date": "2026-12-05",
+  "scope": "Repetition of exact same six public development cases and prompts as R55, 18 real local inferences, not an independent holdout",
+  "configuration": {
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "model_sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+    "runtime": "llama.cpp b6500",
+    "runtime_zip_sha256": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "grammar_sha256": "b92784391e04fc293d0f96d2ec369c74effdcc48048a8c4f8178a90d1601ce8d",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "prompt_byte_matches": 18,
+    "installed_python_sources_verified": 51,
+    "sqlite_bytes_unchanged": true
+  },
+  "provenance": {
+    "runner_sha256": "e47597ffcece563bf0e2d4666827b3c3eedf2d4c5aacfaadd92483cbf608d0d8",
+    "receipts_sha256": "4072150743b0eeb09be41c8a7f6b81e68ac6e83f36f1b2a89cb737d5baa5c5b1",
+    "stdout_sha256": "fee1fd3736e66936843357baa6e42cd3462aff80b7fe55b0136f89779d3d78b2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "results": {
+    "plain": {
+      "n": 6,
+      "correct_accepted": 0,
+      "incorrect_accepted": 3,
+      "malformed": 3,
+      "input_tokens": 1595,
+      "eval_runs": 139,
+      "wall_seconds": 13.31841,
+      "cpu_seconds": 25.644897,
+      "peak_child_rss_kib": 365012
+    },
+    "selected": {
+      "n": 6,
+      "correct_accepted": 4,
+      "incorrect_accepted": 0,
+      "malformed": 2,
+      "input_tokens": 836,
+      "eval_runs": 124,
+      "wall_seconds": 7.700856,
+      "cpu_seconds": 14.30184,
+      "peak_child_rss_kib": 356748
+    },
+    "resolved": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 700,
+      "eval_runs": 130,
+      "wall_seconds": 7.018504,
+      "cpu_seconds": 13.058633,
+      "peak_child_rss_kib": 356496
+    }
+  },
+  "stage_counts": {
+    "model_calls": 18,
+    "successful_process_exits": 18,
+    "all_required_fields_present": 18,
+    "strict_schema_compliant": 13,
+    "nonavailable_with_nonnul_value": 5,
+    "resolved_engine_verifications_accepted": 5,
+    "resolved_host_refusal_accepted": 1
+  },
+  "limitations": [
+    "Same six cases as R55; 36 cumulative paired development calls, only 18 unique case-arm pairs; no holdout inference.",
+    "Grammar restricts string alphabet to synthetic identifiers and fixes key order; permits either Boolean and every status with either value type. Strict validator separately rejects non-null value for nonavailable status. No response repair.",
+    "Resolved arm receives exact deterministic result and verifies against host-held request; not evidence of independent model reasoning.",
+    "Input-token counts are prompt eval tokens; eval runs are not exact output-token counts. No total-token savings claim. Timing excludes fixture creation and admission and RSS is child only. No production or universal accuracy claim.",
+    "No new GitHub Actions or API expenditure, no modifications to a7 or R19."
+  ]
+}
