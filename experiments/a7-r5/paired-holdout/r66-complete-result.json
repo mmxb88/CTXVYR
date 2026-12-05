@@ -1,0 +1,181 @@
+{
+  "schema": "ctxvyr-r66-separate-validation-completion-v1",
+  "date": "2026-12-05",
+  "freeze_commit": "0c6f9929afe10a0f2b248da5530cae4a2c297220",
+  "previous_result": "79621a8e2a1617a4759c7fda40aed754c6e94696",
+  "scope": "54 new local model calls in support, finance and ops; combined with 18 R65 shipping calls, complete 72 distinct frozen case-arm pairs",
+  "configuration": {
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "grammar_sha256": "a42e8311e662b6e1fd01c6d2e2e16d69e30b59dd2db4766b646b949b1ebca0ba",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "manifest_sha256": "f55ce114d43a2384a36be8d72389ddf59a0ff122424373a1df1c798194596765",
+    "schedule_matches": true,
+    "sqlite_bytes_unchanged": true
+  },
+  "new_model_calls": 54,
+  "completed_pairs": 72,
+  "results_by_domain": {
+    "shipping": {
+      "correct": [
+        1,
+        6,
+        6
+      ],
+      "input_tokens": [
+        1325,
+        756,
+        668
+      ]
+    },
+    "support": {
+      "correct": [
+        1,
+        6,
+        6
+      ],
+      "input_tokens": [
+        1301,
+        749,
+        668
+      ]
+    },
+    "finance": {
+      "correct": [
+        1,
+        6,
+        6
+      ],
+      "input_tokens": [
+        1302,
+        749,
+        668
+      ]
+    },
+    "ops": {
+      "correct": [
+        1,
+        6,
+        6
+      ],
+      "input_tokens": [
+        1313,
+        751,
+        670
+      ]
+    }
+  },
+  "domain_columns": [
+    "plain",
+    "selected",
+    "resolved"
+  ],
+  "new_results": {
+    "plain": {
+      "n": 18,
+      "correct_accepted": 3,
+      "incorrect_accepted": 15,
+      "malformed": 0,
+      "input_tokens": 3916,
+      "eval_runs": 355,
+      "wall_seconds": 28.350729,
+      "cpu_seconds": 53.835186,
+      "peak_child_rss_kib": 361824
+    },
+    "selected": {
+      "n": 18,
+      "correct_accepted": 18,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 2249,
+      "eval_runs": 294,
+      "wall_seconds": 19.225423,
+      "cpu_seconds": 35.621285,
+      "peak_child_rss_kib": 356792
+    },
+    "resolved": {
+      "n": 18,
+      "correct_accepted": 18,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 2006,
+      "eval_runs": 296,
+      "wall_seconds": 17.721803,
+      "cpu_seconds": 32.618384,
+      "peak_child_rss_kib": 355052
+    }
+  },
+  "cumulative": {
+    "plain": {
+      "n": 24,
+      "correct_accepted": 4,
+      "incorrect_accepted": 20,
+      "rejected": 0,
+      "malformed": 0,
+      "input_tokens": 5241,
+      "eval_runs": 469,
+      "wall_seconds": 37.699409,
+      "cpu_seconds": 71.617159,
+      "peak_child_rss_kib": 362044
+    },
+    "selected": {
+      "n": 24,
+      "correct_accepted": 24,
+      "incorrect_accepted": 0,
+      "rejected": 0,
+      "malformed": 0,
+      "input_tokens": 3005,
+      "eval_runs": 394,
+      "wall_seconds": 25.4265,
+      "cpu_seconds": 47.148606,
+      "peak_child_rss_kib": 356792
+    },
+    "resolved": {
+      "n": 24,
+      "correct_accepted": 24,
+      "incorrect_accepted": 0,
+      "rejected": 0,
+      "malformed": 0,
+      "input_tokens": 2674,
+      "eval_runs": 394,
+      "wall_seconds": 23.441953,
+      "cpu_seconds": 43.079152,
+      "peak_child_rss_kib": 355120
+    }
+  },
+  "provenance": {
+    "support": {
+      "runner": "09ca7fe2c1dff994a12b958691a4885236ea180cd38962f8ca80da7c3792541f",
+      "receipts": "a2b2c96d2264d7966a9f9635017c63ff126d62de02dad98821e2fe095061cfc4",
+      "stdout": "286c6e380b5c2b05f70161bc38c1c8227f322762a449a4ce7d4dc9dbbdd6765b"
+    },
+    "finance": {
+      "runner": "8a8ff3a128888c9115a9d6fb36b78b5660c512979f315bff50b2b9f0d0f9eaf9",
+      "receipts": "1f1bfc0c3b8ef9dbe9b23c7ec0d0958478f30253553b048e98d0954b8a835be5",
+      "stdout": "a13515855275c80244a2817b642a1d0ca5fc637c8c052eaba4669df7ae7d0760"
+    },
+    "ops": {
+      "runner": "08fd395c39b16488c5fe26f74d23e27edea7d317ed58b59e62b80efced7ee585",
+      "receipts": "c683df9d163612b4b36e00b9d6744f3aecc6df1803d918bbb57ee578e28c0a21",
+      "stdout": "ac8bfdbf11fadb72d62b734d2d8d9312603fed6b88aad81d07e97e76013a7d11"
+    },
+    "all_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local_evidence_zip": {
+      "sha256": "e825ca60f2a80fe0db1f65ab297b51ed2ebbb70ae6044f377942d4ee6cc48bd0",
+      "bytes": 249643,
+      "files_verified": 244
+    }
+  },
+  "limitations": [
+    "Same-project synthetic validation corpus, not independent third-party or actual enterprise workload. Plain model correct only on unauthorized cases.",
+    "Selected receives SDK-derived status; resolved receives deterministic answer; host handles permission refusals separately. No general accuracy or security guarantee.",
+    "Input tokens only; eval runs not exact generated token count. Timing excludes fixture setup and admission; RSS is child only.",
+    "Three sequential guarded lots of 18 calls, rather than one 54-call process; unchanged parameters and frozen order. No new GitHub Actions or paid API; original engine unchanged."
+  ]
+}
