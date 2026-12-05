@@ -1,0 +1,86 @@
+{
+  "schema": "ctxvyr-r95-journal-scaling-v1",
+  "scope": "R94 unchanged installed Linux candidate, synthetic sequential local raw MCP stdio benchmark and dependency-free demo verification.",
+  "benchmark": {
+    "journal_events": [
+      16,
+      128,
+      512,
+      2048
+    ],
+    "requested_keys": [
+      1,
+      4,
+      16
+    ],
+    "repeats": 5,
+    "sessions": 4,
+    "requests_passed": 60,
+    "requests_total": 60,
+    "returned_rows": 420,
+    "model_calls": 0,
+    "tokenizer_calls": 0,
+    "sqlite_unchanged": true,
+    "median_ms": [
+      [
+        1.339693,
+        1.570162,
+        2.308349
+      ],
+      [
+        1.353444,
+        1.550984,
+        2.335028
+      ],
+      [
+        1.404468,
+        1.549632,
+        2.415917
+      ],
+      [
+        1.35164,
+        1.649089,
+        2.445892
+      ]
+    ],
+    "max_ms": 6.269993,
+    "initialize_ms": [
+      52.477749,
+      48.35641,
+      52.637985,
+      47.811378
+    ],
+    "sqlite_bytes": [
+      36864,
+      106496,
+      364544,
+      1384448
+    ]
+  },
+  "demo": {
+    "positive_rows": 5,
+    "altered_expectation_rejected": true,
+    "negative_exit": 2,
+    "restored_expectation_rows": 5,
+    "sqlite_unchanged": true,
+    "client": "raw stdio, not official SDK"
+  },
+  "provenance": {
+    "r94_kit_sha256": "642b107952628ce334b7ad50cb93214df32c66f08171c594774435ee2e61fb38",
+    "r94_evidence_sha256": "7a422d9a0621116a399bfd67f1c89f4300e6f6991883f576ade76c6fe51fab4a",
+    "benchmark_sha256": "372fa36cb9bf7f34f522a885472783e1cf4104dd327f54d45018c8f43b7cf2ff",
+    "benchmark_result_sha256": "1b35a8d171a95a409dff6399d559018f4340715a163247d01547d5bc59fb500f",
+    "demo_check_sha256": "36489b4b91c8ccb23da8964f53793a2c796b84d0b6a8b47cba3b5fca6bd1c1be",
+    "archive_sha256": "2785d95098f61f5c63533202c811408e583c97974f21a619d718fc8a1a7ffd23",
+    "archive_bytes": 7520,
+    "manifest_files_verified": 11,
+    "source_commits": [
+      "73f130a05a4877f48e4d85afed2bf802ffa9439d",
+      "58bc48bc2840dab30268af060fa6786aeaf8a325"
+    ]
+  },
+  "limitations": [
+    "Synthetic short Unicode constraints, one batch checkpoint per journal, repeated same keys, fixed sequential order, no concurrent traffic. Timing includes local IPC and verification but excludes startup and fixture creation. No real-world or token-reduction benchmark, general performance guarantee, or new official-client qualification.",
+    "420 rows include repeated keys, not distinct constraints. Demo repeats one five-key fixture. Installed R94 candidate unchanged; cumulative regressions not rerun, no refreshed installer or public distribution release. No new GitHub Actions initiated, paid API or PyPI publication."
+  ]
+}
