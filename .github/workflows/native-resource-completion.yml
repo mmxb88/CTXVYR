@@ -1,0 +1,132 @@
+# Synthetic resource checks only. No candidate, SDK, or admission.
+name: CTXVYR - Native resource completion
+'on':
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ctxvyr-native-guard-probe
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: ${{ github.event.repository.private == false }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - target: windows-x64
+            runner: windows-2025
+            arch: x64
+          - target: macos-arm64
+            runner: macos-15
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+          architecture: ${{ matrix.arch }}
+      - name: Probe only missing resource mechanism
+        shell: python {0}
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          import json, os, pathlib, platform, subprocess, sys
+          target = os.environ['TARGET']
+          info = dict(status='SYNTHETIC_RESOURCE_PROBE_NOT_ADMITTED', target=target,
+                      python=platform.python_version(), architecture=platform.machine(),
+                      candidate_executed=False, sdk_installed=False, qualification_pass=False,
+                      full_guard_admission=False, network_isolation_verified=False,
+                      immutable_input_guard_verified=False, exclusive_slot_verified=False)
+          ok = False
+          try:
+              if sys.version_info[:3] != (3,12,10):
+                  raise RuntimeError('Python version mismatch')
+              if target == 'windows-x64':
+                  if sys.platform != 'win32' or platform.machine().lower() not in ('amd64','x86_64'):
+                      raise RuntimeError('Native architecture mismatch')
+                  import ctypes as c
+                  from ctypes import wintypes as w
+                  S=c.c_size_t
+                  class Basic(c.Structure):
+                      _fields_=[('process_time',c.c_longlong),('job_time',c.c_longlong),('flags',w.DWORD),('min_ws',S),('max_ws',S),('active',w.DWORD),('affinity',S),('priority',w.DWORD),('sched',w.DWORD)]
+                  class Accounting(c.Structure):
+                      _fields_=[('total_user',c.c_longlong),('total_kernel',c.c_longlong),('period_user',c.c_longlong),('period_kernel',c.c_longlong),('page_faults',w.DWORD),('processes',w.DWORD),('active',w.DWORD),('terminated',w.DWORD)]
+                  k=c.WinDLL('kernel32',use_last_error=True)
+                  k.CreateJobObjectW.argtypes=[c.c_void_p,w.LPCWSTR]; k.CreateJobObjectW.restype=w.HANDLE
+                  k.SetInformationJobObject.argtypes=[w.HANDLE,c.c_int,c.c_void_p,w.DWORD]; k.SetInformationJobObject.restype=w.BOOL
+                  k.AssignProcessToJobObject.argtypes=[w.HANDLE,w.HANDLE]; k.AssignProcessToJobObject.restype=w.BOOL
+                  k.QueryInformationJobObject.argtypes=[w.HANDLE,c.c_int,c.c_void_p,w.DWORD,c.c_void_p]; k.QueryInformationJobObject.restype=w.BOOL
+                  k.CloseHandle.argtypes=[w.HANDLE]; k.CloseHandle.restype=w.BOOL
+                  # Child does not start CPU workload before assignment; baseline has the same code.
+                  code='import sys,time; assert sys.stdin.read(1)=="X"; start=time.process_time(); exec("while time.process_time()-start<2.5: pass"); print("CPU_WORK_COMPLETED",flush=True)'
+                  args=[sys.executable,'-I','-B','-c',code]
+                  baseline=subprocess.run(args,input='X',text=True,capture_output=True,timeout=12)
+                  info.update(baseline_exit=baseline.returncode,baseline_completed='CPU_WORK_COMPLETED' in baseline.stdout)
+                  h=k.CreateJobObjectW(None,None)
+                  if not h: raise c.WinError(c.get_last_error())
+                  try:
+                      limits=Basic(); limits.flags=0x2; limits.process_time=10000000
+                      if not k.SetInformationJobObject(h,2,c.byref(limits),c.sizeof(limits)): raise c.WinError(c.get_last_error())
+                      with subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as p:
+                          try:
+                              if not k.AssignProcessToJobObject(h,int(p._handle)): raise c.WinError(c.get_last_error())
+                              out,err=p.communicate('X',timeout=12)
+                          finally:
+                              if p.poll() is None: p.kill(); p.wait()
+                          acct=Accounting()
+                          if not k.QueryInformationJobObject(h,1,c.byref(acct),c.sizeof(acct),None): raise c.WinError(c.get_last_error())
+                          cpu=acct.total_user/10000000
+                          ok=(baseline.returncode==0 and info['baseline_completed'] and p.returncode!=0
+                              and 'CPU_WORK_COMPLETED' not in out and 0.8<=cpu<2.5)
+                          info.update(cpu_exit=p.returncode,job_user_cpu_seconds=cpu,
+                                      synthetic_cpu_limit_seconds=1,completed_marker_seen='CPU_WORK_COMPLETED' in out,
+                                      process_cpu_termination_observed=ok)
+                  finally:
+                      k.CloseHandle(h)
+              elif target == 'macos-arm64':
+                  if sys.platform != 'darwin' or platform.machine()!='arm64':
+                      raise RuntimeError('Native architecture mismatch')
+                  # Bounded allocation; distinguish MemoryError from startup or API errors.
+                  code='''import resource,sys,json
+          if sys.argv[1]=='limited':
+              resource.setrlimit(resource.RLIMIT_AS,(256*1024*1024,256*1024*1024))
+              print(json.dumps(list(resource.getrlimit(resource.RLIMIT_AS))),flush=True)
+          try:
+              buf=bytearray(384*1024*1024)
+          except MemoryError:
+              print("MEMORY_ERROR",flush=True)
+              sys.exit(17)
+          print("ALLOCATION_COMPLETED",flush=True)
+          '''
+                  args=[sys.executable,'-I','-B','-c',code]
+                  baseline=subprocess.run([*args,'baseline'],capture_output=True,text=True,timeout=15)
+                  limited=subprocess.run([*args,'limited'],capture_output=True,text=True,timeout=15)
+                  lines=limited.stdout.splitlines()
+                  limit_seen=bool(lines and lines[0]=='[268435456, 268435456]')
+                  ok=(baseline.returncode==0 and 'ALLOCATION_COMPLETED' in baseline.stdout
+                      and limited.returncode==17 and limit_seen and 'MEMORY_ERROR' in lines)
+                  info.update(baseline_exit=baseline.returncode,limited_exit=limited.returncode,
+                              synthetic_address_space_limit_mib=256,synthetic_allocation_mib=384,
+                              limit_readback_confirmed=limit_seen,address_space_allocation_denial_observed=ok,
+                              aggregate_rss_limit_verified=False,descendant_memory_limit_verified=False)
+                  if limited.stderr: info['limited_error']=limited.stderr[-500:]
+              else:
+                  raise RuntimeError('Unknown target')
+          except Exception as e:
+              info['probe_error']=type(e).__name__+': '+str(e)[:300]
+              ok=False
+          info['selected_synthetic_checks_passed']=ok
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'native-resource-completion.json'
+          p.write_text(json.dumps(info,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+          print(json.dumps(info,sort_keys=True))
+          if not ok: raise SystemExit('Selected mechanism not demonstrated; no admission')
+      - name: Export synthetic receipt only
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-resource-completion-${{ matrix.target }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/native-resource-completion.json
+          if-no-files-found: error
+          retention-days: 1
