@@ -1,0 +1,121 @@
+{
+  "schema": "ctxvyr-r60-paired-development-extension-v1",
+  "date": "2026-12-05",
+  "scope": "Six new development cases, 18 executed local inferences, unchanged R56 grammar and R54 guard",
+  "case_ids": {
+    "conflicting": "4931cce2c5fd6a75369bcfb3",
+    "expired": "212f3aae685b540f1f8351d7",
+    "isolation": "9a88acee613a69912fdca0b8",
+    "missing": "272fbca88ae832a20beaef1a",
+    "unauthorized": "5f9fc88f2ec9b219e4439eef",
+    "valid": "d03afc8150da02647b88ee76"
+  },
+  "configuration": {
+    "base": "R56-R59",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "grammar_sha256": "b92784391e04fc293d0f96d2ec369c74effdcc48048a8c4f8178a90d1601ce8d",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "installed_sources_verified": 51,
+    "sqlite_bytes_unchanged": true
+  },
+  "hashes": {
+    "runner": "6bf0f3ceede8520c09524541a03d1f6c72d55f2518f5a2b3d18c6b7e24b08bda",
+    "receipts": "2bc324629cffb91ca53724dd08e752a03b97ad3b8464bfabd96fcfb833c7f4f0",
+    "stdout": "5a9e518b5438b28bb90c25f9c5d3f81e6552780388140da9ac2ac44f8e984f9d",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retokenization_script": "93e3b38a98c6ccec3c42a61e63d8c4e5762c1cf01c956071ed80b90fb4a8fe21",
+    "retokenization_receipts": "411544eb21b03325ca8d149e59fdf150dfe8bfbf91fc77a5795a7666e776b682",
+    "local_evidence_zip": "c8a14fe3ccfc10cbadeefa2229aef1741c5033e97dc22d2281e0cfff89e8d5c9"
+  },
+  "results": {
+    "plain": {
+      "n": 6,
+      "correct_accepted": 0,
+      "incorrect_accepted": 3,
+      "malformed": 3,
+      "input_tokens": 1583,
+      "visible_output_retokenized": 142,
+      "wall_seconds": 12.032631,
+      "cpu_seconds": 23.086671
+    },
+    "selected": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 833,
+      "visible_output_retokenized": 128,
+      "wall_seconds": 7.386766,
+      "cpu_seconds": 13.852514
+    },
+    "resolved": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 698,
+      "visible_output_retokenized": 128,
+      "wall_seconds": 6.842147,
+      "cpu_seconds": 12.551834
+    }
+  },
+  "cumulative_r56_r60": {
+    "distinct_cases": 30,
+    "distinct_case_arm_pairs": 90,
+    "plain": {
+      "n": 30,
+      "correct_accepted": 2,
+      "incorrect_accepted": 14,
+      "malformed": 14,
+      "input_tokens": 7958,
+      "visible_output_retokenized": 696,
+      "wall_seconds": 65.472146,
+      "cpu_seconds": 125.746899
+    },
+    "selected": {
+      "n": 30,
+      "correct_accepted": 24,
+      "incorrect_accepted": 0,
+      "malformed": 6,
+      "input_tokens": 4171,
+      "visible_output_retokenized": 618,
+      "wall_seconds": 40.114437,
+      "cpu_seconds": 75.011011
+    },
+    "resolved": {
+      "n": 30,
+      "correct_accepted": 30,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 3492,
+      "visible_output_retokenized": 642,
+      "wall_seconds": 36.216573,
+      "cpu_seconds": 67.153264
+    }
+  },
+  "diagnostic": {
+    "previous_selected_failures": 6,
+    "raw_candidate": {
+      "status": "missing",
+      "value": "missing",
+      "action_authorized": false
+    },
+    "expected_value": null,
+    "missing": 3,
+    "isolation": 3,
+    "new_selected_failures": 0,
+    "proposed": "Separate experimental grammar conditioned on status; keep baseline and do not repair outputs."
+  },
+  "limitations": [
+    "Development corpus only, not independent holdout. Resolved mode receives deterministic answer; host refuses unauthorized actions separately.",
+    "Tokens are prompt eval plus retokenized visible text, not billing or complete generation counts. Timings exclude fixture setup, admission and retokenization.",
+    "Fixed arm order. No general performance or security guarantee. No new Actions, paid API or original engine changes."
+  ]
+}
