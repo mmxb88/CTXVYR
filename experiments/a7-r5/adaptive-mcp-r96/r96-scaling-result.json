@@ -1,0 +1,99 @@
+{
+  "schema": "ctxvyr-r96-scaling-parallel-sessions-v1",
+  "scope": "Unchanged five-wheel R94 candidate; guarded Linux synthetic direct retrieval at 10k and 40k events and four concurrent sessions on one 10k-event journal. No retrieval at 100k because fixture creation failed.",
+  "configuration": {
+    "batch_events": 2048,
+    "keys": [
+      1,
+      4,
+      16
+    ],
+    "repeats_per_session": 5,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "file_size_limit_bytes": 33554432,
+    "installed_python_sources_matched": 67,
+    "model_calls": 0,
+    "tokenizer_calls": 0
+  },
+  "results": {
+    "requests_passed": 90,
+    "requests_total": 90,
+    "exact_rows": 630,
+    "sqlite_unchanged": true,
+    "max_latency_ms": 11.093483,
+    "max_server_rss_hwm_kib": 17784,
+    "cases": [
+      {
+        "events": 10000,
+        "sessions": 1,
+        "passed": 15,
+        "median_ms_by_keys": [
+          1.37823,
+          1.648459,
+          2.488806
+        ],
+        "sqlite_bytes": 6635520,
+        "server_hwm_kib": 17752
+      },
+      {
+        "events": 40000,
+        "sessions": 1,
+        "passed": 15,
+        "median_ms_by_keys": [
+          1.370246,
+          1.66771,
+          2.541769
+        ],
+        "sqlite_bytes": 26484736,
+        "server_hwm_kib": 17784
+      },
+      {
+        "events": 10000,
+        "sessions": 4,
+        "passed": 60,
+        "median_ms_by_keys": [
+          1.490665,
+          1.7691025,
+          2.628481
+        ],
+        "sqlite_bytes": 6635520,
+        "server_hwm_kib": [
+          17740,
+          17744,
+          17748,
+          17744
+        ],
+        "all_four_request_intervals_overlap_rounds": 15
+      },
+      {
+        "events": 100000,
+        "status": "fixture_failed",
+        "error": "SQLite OperationalError: disk I/O error",
+        "last_file_bytes": 32563200,
+        "exit": 2,
+        "retrieval_executed": false
+      }
+    ]
+  },
+  "provenance": {
+    "prior_r95_archive_sha256": "2785d95098f61f5c63533202c811408e583c97974f21a619d718fc8a1a7ffd23",
+    "benchmark_sha256": "69e9d6a4ae5132eb5b242db94fb0661251176ca08e09a4f70fc1fd9c7c615436",
+    "result_10k_sha256": "270dd29a4f77eaae14ce1582c300623d28788c82af8eee99f8d40cddc7dc7641",
+    "result_40k_sha256": "9d19b6e95b6060220c8d2f222016098a3eecefe4427f75ac06704299b65834f2",
+    "result_4agents_sha256": "13f9b3f315ba5358c4da7c3a33117707a8eee8686e27a3a93a39da74e6023ab9",
+    "result_100k_sha256": "bb7e40199bfd845bf3945de13932f176d39765a7a15dbfc85a4e2d8edeeab8ac",
+    "verification_sha256": "d23067e3586bb6c6033a15917b3121ad04030846d210eed8e32568f64d79bf1c",
+    "archive_sha256": "0d61c3f0f69cf485b4195014e4be998c9025ad04180b0b3498d006350757034d",
+    "archive_bytes": 11687,
+    "manifest_files_verified": 16,
+    "source_commits": [
+      "4b7654a61b8f21094d9f11feb97572980bc37459",
+      "f22525acd99673e639a9b2b5a495ac1c4a3ea884"
+    ]
+  },
+  "limitations": [
+    "100k fixture failure is consistent with original RLIMIT_FSIZE but cause not isolated by changing the limit. No guard modification; 40k added as fallback CLI choice after original runs.",
+    "Repeated synthetic keys; four independent local MCP processes on same read-only project, not four official SDK clients or four independent commercial agents. Overlap of request intervals does not prove four-way CPU execution. No concurrent writers or cross-project stress test.",
+    "Per-process Linux VmHWM reported after last request; excludes controller and aggregate/shared memory. Latency excludes startup and fixture creation; no production latency guarantee. Raw stdio only, no official SDK replay or cumulative regressions. No new Actions initiated, paid APIs, PyPI or public distribution release."
+  ]
+}
