@@ -1,0 +1,24 @@
+{
+  "schema": "ctxvyr-r52-readonly-acquisition-v1",
+  "source": "https://github.com/mmxb88/CTXVYR-public/blob/main/dist/0.1.0a7-linux/CTXVYR-0.1.0a7-Linux-alpha.zip",
+  "git_blob_sha": "0547dbafe5b0c0e737d01269044a7bcdd147c3bc",
+  "archive_bytes": 79119,
+  "archive_sha256": "98fc3ed55fe201655910f456f542bbaa7af5c21f52a8ecff0f60bc6251698a6e",
+  "archive_manifest_entries": 5,
+  "archive_manifest_matches": 5,
+  "wheel": "ctxvyr-0.1.0a7-py3-none-any.whl",
+  "wheel_bytes": 297259,
+  "wheel_sha256": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+  "wheel_entries": 53,
+  "aco_python_sources": 47,
+  "method": "Connector binary base64 retrieval; independent in-memory SHA-256 and ZIP/DEFLATE inspection; compared with published ZIP digest and R51 pinned wheel digest.",
+  "status": "BYTES_VERIFIED_IN_CONNECTOR_CONTEXT_NOT_MATERIALIZED_IN_PYTHON",
+  "python_runtime_admitted": false,
+  "engine_calls": 0,
+  "model_calls": 0,
+  "limitations": [
+    "No executable package transferred into Python container.",
+    "No installation, execution or comparison of installed sources.",
+    "Integrity against project-published digests, not independent publisher signature."
+  ]
+}
