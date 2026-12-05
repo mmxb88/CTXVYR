@@ -1,0 +1,41 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R17 independent official Go MCP SDK reference client interoperability",
+  "sdk": "github.com/modelcontextprotocol/go-sdk v1.0.0",
+  "protocol": "2025-06-18",
+  "github_build": {
+    "run_id": 47503562845,
+    "artifact_id": 15925218023,
+    "commit": "c0f5796ac6bb1006474b37891fe52f44000b68f5",
+    "archive_sha256": "28ba80a60dae7bd23c57b3c976f8f7ee4aaace82bc71f4c5a7f90a3dae0f95f4",
+    "binary_sha256": "513ec150383a6f13341a9c4ffc386cba87269e48a61662afe0458dde26edcf3e",
+    "toolchain": "go1.26.11",
+    "target": "linux/amd64"
+  },
+  "kit_sha256": "215a847c6fea68e45fb4d3360d7171782a3bb50cc42b7004aa924a9d93b29d96",
+  "guard_sha256": "65e0778a0c8e6d7084759ed21059a484c993f2bb5b3ead8985c1b6b943d784f2",
+  "checks": 5,
+  "passed": 5,
+  "check_scope": [
+    "protocol handshake",
+    "tool discovery",
+    "exact lookup of three statuses",
+    "unapproved key refused",
+    "session close"
+  ],
+  "exit": 0,
+  "wall_seconds": 0.8469041540010949,
+  "databases_unchanged": true,
+  "archives_and_guard_unchanged": true,
+  "prior_install_reused": true,
+  "attempts": 1,
+  "model_calls": 0,
+  "third_party_agent_qualified": false,
+  "limitations": [
+    "Independent reference client built using official Go SDK, not an actual commercial AI agent or full MCP conformance suite.",
+    "Synthetic journal data and explicitly selected keys only.",
+    "R12 archive remains unchanged and unpublished; R15 clean installation reused and runtime sources checked.",
+    "No production readiness, Python official SDK, Windows or macOS qualification.",
+    "No private evidence or binary published by this commit."
+  ]
+}
