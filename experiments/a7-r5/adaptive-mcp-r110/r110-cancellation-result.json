@@ -1,0 +1,73 @@
+{
+  "schema": "ctxvyr-r110-official-segmented-cancellation-v1",
+  "scope": "Unchanged installed R108 a3 companion, verified R109 frozen synthetic million-event fixture, official MCP SDK notification cancellation while actual shared lock held, then recovery in same session.",
+  "fixture": {
+    "events": 1000032,
+    "segments": 32,
+    "manifest_pin": "07663f956f81118f979ccaefb736d06ea0cd8b7cb433ea0c5ba63b09e1d79fab",
+    "unchanged_sqlite_and_manifest": 33
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "cancelled_calls": 3,
+    "cancelled_replies": 0,
+    "recovery_rows": 48,
+    "trace_messages": 23,
+    "rows": [
+      {
+        "trial": 1,
+        "cancelled_id": 2,
+        "active_lock_observed": true,
+        "lock_released": true,
+        "ping_ms": 110.3128149998156,
+        "recovery_rows": 16,
+        "exact": true
+      },
+      {
+        "trial": 2,
+        "cancelled_id": 5,
+        "active_lock_observed": true,
+        "lock_released": true,
+        "ping_ms": 116.37781400008862,
+        "recovery_rows": 16,
+        "exact": true
+      },
+      {
+        "trial": 3,
+        "cancelled_id": 8,
+        "active_lock_observed": true,
+        "lock_released": true,
+        "ping_ms": 127.0378140000048,
+        "recovery_rows": 16,
+        "exact": true
+      }
+    ],
+    "exit": 0,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_sources": 78,
+    "client_sources": 691,
+    "server_wheels": 6,
+    "client_wheels": 29,
+    "prior_r109_archive_sha256": "4602efbc610d7b2f18837b34ef8575b82b115d3d418cbbed2371099a6cbf1c20",
+    "r108_kit_sha256": "ba894e3901650b321bed1e01da91add3fc1c1a3e1adcedd7741e59184a5d0c99",
+    "client_archive_sha256": "0c218d0e5a1cd26fea74d83fd9c6c0b34eb4f43a87534ab67eadd4def29ea851",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27"
+  },
+  "provenance": {
+    "source_commit": "308c8015db73adafa3a22f8f896e1c9b117c654b",
+    "source_sha256": "b237b8ba69ef9bb1ad66c20145aa84f3f015bcc8861eb0a3fa7b1211283cc6fb",
+    "result_sha256": "756002c6128dc3bbc181ed9238a22f88fc645ed2689e86a0d9a2fa28f3c51701",
+    "trace_sha256": "a737ca1f19f9b7dba80c2c0cf44bd031934516ada0fc303dcf59c55deb15bea9",
+    "archive_sha256": "fe976dd7640f604f76d5d7a082c60ec9ef034e35c4d816c32fd2dc8c83f65915",
+    "archive_bytes": 13406,
+    "manifest_entries": 17
+  },
+  "limitations": [
+    "Three trials in one synthetic read-only session, same 16 keys repeated. Exclusive flock probe observes actual lock contention; no other cooperating process against fixture during test. SDK-level trace, not raw bytes. Ping latency includes cancellation observation, release and protocol exchange; not an exact timestamp of lock release. Whole-file hashing may delay cancellation until next checkpoint. No queued cancellation or cancellation after first byte qualification.",
+    "No new algorithm, wheel, fresh install, paired latency benchmark or historical regression rerun. No paid API, new GitHub Actions initiated, PyPI or public distribution release. No production claim."
+  ]
+}
