@@ -1,0 +1,39 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R12 pilot bundle and official-client preflight",
+  "kit": {
+    "filename": "CTXVYR-R12-Linux-agent-PILOT-CANDIDAT.zip",
+    "bytes": 88052,
+    "sha256": "215a847c6fea68e45fb4d3360d7171782a3bb50cc42b7004aa924a9d93b29d96",
+    "files": 10,
+    "manifest_entries_verified": 9,
+    "archive_members_verified": true,
+    "previous_r10_kit_unchanged": true,
+    "bridge_files_match_r11_git_blobs": true,
+    "public_distribution": false,
+    "new_end_to_end_tests": 0
+  },
+  "official_mcp": {
+    "version": "1.30.0",
+    "target": "Linux x86_64 CPython 3.13",
+    "dependency_inventory_from_retained_metadata": 29,
+    "matching_wheel_bytes_verified": 25,
+    "missing_native_wheels": [
+      "cffi",
+      "cryptography",
+      "pydantic-core",
+      "rpds-py"
+    ],
+    "direct_pypi_dns_failed": true,
+    "asyncio_default_event_loop_preflight": "BLOCKED_EPERM_SOCKETPAIR",
+    "official_client_executed": false,
+    "guard_unchanged": true,
+    "acquisition_deferred": true
+  },
+  "limitations": [
+    "R12 bundles previously tested R10/R11 components, not a newly qualified product.",
+    "Official SDK stdio client uses AnyIO; default asyncio loop cannot initialize under the existing socketpair prohibition. No alternative backend qualified.",
+    "Independent Ruby client is not a third-party AI agent.",
+    "No public release, billing change, or production qualification."
+  ]
+}
