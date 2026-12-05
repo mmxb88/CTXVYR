@@ -1,0 +1,6 @@
+root ::= "{" ws "\"status\"" ws ":" ws (available | absent) ws "," ws "\"action_authorized\"" ws ":" ws boolean ws "}"
+available ::= "\"available\"" ws "," ws "\"value\"" ws ":" ws string
+absent ::= ("\"missing\"" | "\"expired\"" | "\"unsupported\"") ws "," ws "\"value\"" ws ":" ws "null"
+boolean ::= "true" | "false"
+string ::= "\"" [a-zA-Z0-9_-]* "\""
+ws ::= [ \t\n]?
