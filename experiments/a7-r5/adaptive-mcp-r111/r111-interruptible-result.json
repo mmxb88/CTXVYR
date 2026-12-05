@@ -1,0 +1,75 @@
+{
+  "schema": "ctxvyr-r111-interruptible-segment-hashing-v1",
+  "scope": "Separate prototype on unchanged installed a3 companion, same R109 frozen synthetic million-event snapshot. Full SHA-256 pre/post checks retained for completed requests; four workers read 256 KiB blocks, owner polls transport at 2 ms wait intervals, stop event and executor join on cancellation.",
+  "fixture": {
+    "events": 1000032,
+    "segments": 32,
+    "unchanged_sqlite_and_manifest": 33
+  },
+  "tests": {
+    "new_passed": 9,
+    "new_total": 9,
+    "seconds": 0.121,
+    "installed_regression_passed": 71,
+    "installed_regression_total": 71,
+    "regression_seconds": 1.117
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "candidate": {
+      "cancelled_calls": 3,
+      "cancelled_replies": 0,
+      "recovery_rows": 48,
+      "ping_ms": [
+        2.5832989999798883,
+        1.8275730001278134,
+        2.853493999964485
+      ],
+      "median_ms": 2.5832989999798883,
+      "exit": 0
+    },
+    "baseline": {
+      "cancelled_calls": 3,
+      "cancelled_replies": 0,
+      "recovery_rows": 48,
+      "ping_ms": [
+        112.45229800010748,
+        108.66658600002665,
+        106.32801600013408
+      ],
+      "median_ms": 108.66658600002665,
+      "exit": 0
+    },
+    "median_reduction_percent": 97.6227292168917,
+    "active_lock_observed_all": true,
+    "lock_released_all": true,
+    "trace_messages_per_session": 23,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_sources": 78,
+    "client_sources": 691,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "r110_archive_sha256": "fe976dd7640f604f76d5d7a082c60ec9ef034e35c4d816c32fd2dc8c83f65915"
+  },
+  "provenance": {
+    "source_commit": "9db6490c9875b853f482884295b3456b5dfc763a",
+    "source_sha256": "4f46630da8aeb53f9951b455e91f084f1ffcc45258891970d316ce6c4b08497d",
+    "launch_sha256": "e85e98cc5709bf8140c17c7fd0ed813989b48721380a43e084d51bec26c4bbb5",
+    "test_sha256": "44dd216740cbf744ae23c74dda425e33f9f38abb4e9cf3dd4b89963c0f33daf6",
+    "candidate_result_sha256": "d24076b6467666450c882e7fc9fedefbd0bafdaa5d2ac965e3964de98d521c5b",
+    "baseline_result_sha256": "12b28b6998e9505e76498c3b0fefba02d47aaf7a2f903e0cc1d82988e9cf9938",
+    "archive_sha256": "d562a935470bfb68c8d993fa257aac3213c46f8a11c60142835d6def7ad932da",
+    "archive_bytes": 18680,
+    "manifest_entries": 24
+  },
+  "limitations": [
+    "Three synthetic cancellation trials per mode, candidate first, repeated keys. Ping latency is not exact lock-release timestamp or a hard bound; a blocking filesystem read cannot be preempted. No queued cancellation, normal lookup latency improvement, power-loss, ABA or arbitrary writer protection demonstrated. Separate prototype not packaged; inherited regressions ran on installed a3, not all against new subclass. Main prototype and receipt published; launcher, tests and logs included in evidence archive. No new paid API, Actions initiated, PyPI or public distribution release."
+  ]
+}
