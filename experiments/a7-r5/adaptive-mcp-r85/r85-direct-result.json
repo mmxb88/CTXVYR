@@ -1,0 +1,68 @@
+{
+  "schema": "ctxvyr-r85-direct-deterministic-mcp-v1",
+  "scope": "Separate experimental deterministic retrieval launcher for exact constraint retrieval; no model or tokenizer in direct path. 12 previously executed R85 tests, 104 historical tests freshly rerun in copied directories; original engine and packages unchanged.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "adaptive_mcp": "0.1.0a1",
+    "protocol": "2025-06-18 subset",
+    "max_keys": 16,
+    "request_bytes": 8192,
+    "response_bytes": 8192,
+    "session_messages": 32,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c"
+  },
+  "regressions": {
+    "r83": {
+      "passed": 100,
+      "total": 100,
+      "seconds": 9.058
+    },
+    "r84": {
+      "passed": 4,
+      "total": 4,
+      "seconds": 0.013
+    },
+    "r85": {
+      "passed": 12,
+      "total": 12,
+      "seconds": 0.494,
+      "previously_recorded": true
+    },
+    "distinct_total": 116,
+    "passed": 116
+  },
+  "direct_stdio": {
+    "rows": 16,
+    "available": 14,
+    "expired": 1,
+    "missing": 1,
+    "foreign_project_rejected": true,
+    "sqlite_bytes_unchanged": true,
+    "model_calls": 0,
+    "tokenizer_calls": 0,
+    "wall_seconds": 0.09343949100002646,
+    "exit": 0,
+    "protocol": "2025-06-18"
+  },
+  "provenance": {
+    "r84_archive_sha256": "dfedda79f27ad896f21e7d324b8c84cbf0f5b42afe88fcd4db2f255a2fec6e0c",
+    "launcher_commit": "7c9b66c605de443c70e05c96d5f6ddbe32eca261",
+    "launcher_sha256": "8d60c36705ece047b726beca1f4ac8e6113cfd777d4969cdea8b315632dd04c4",
+    "test_sha256": "c87965f0432ee26a8f498d9b1af1dcb3110cf0cf3e843f275d792b75b3354780",
+    "direct_result_sha256": "fc0c1ef5ad5f31b9832a947eb72811ceedd51abd313adf7e5fdd0bd2988a7955",
+    "direct_tests_log_sha256": "4672e9819e160519d28e4051ac5f79a5cee4e192a4127ffdaf82a17ee64218b9",
+    "r83_rerun_log_sha256": "97f78221809ebc7a952e07eaaf521d1ab4a8f832e9e65260492d45110c5eac7e",
+    "r84_rerun_log_sha256": "586d61252aa4cdd6b2fbcc07e1d6394326c62a29edbe4388be03b3c773ed2c0a",
+    "archive_sha256": "fb3d3377dc102003053b09871a97dbbd698243d3864bf3420e1a0c1503373638",
+    "archive_bytes": 29268,
+    "manifest_verified": 28
+  },
+  "limitations": [
+    "R85 direct retrieval is not model inference or a reasoning benchmark. One synthetic stdio latency observation including subprocess startup, not a production guarantee. No comparison of speed with R84 because fixtures and modes differ.",
+    "Stale mutation is sequential and intentionally injected during verification, not concurrent write certification. No guarantee of freshness after final verification; host pins as_of. Supervisor checks at boundaries, no hard aggregate resource or interruption guarantee for synchronous direct calls.",
+    "The historical R83 suite includes its original inference smoke test, so zero model calls applies only to R85 direct mode, not the cumulative regressions. R85 12 test receipts existed before this continuation; 104 freshly executed under guard. Direct test source is in evidence archive, launcher published.",
+    "Official MCP client and explicit protocol cancellation remain unqualified. Separate experimental launcher, not integrated public release. No paid API, new Actions initiated or PyPI publication."
+  ]
+}
