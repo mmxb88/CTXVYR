@@ -1,0 +1,30 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R10 offline Linux companion-wheel integration",
+  "engine": "0.1.0a7",
+  "companion": "ctxvyr-router==0.1.0a1",
+  "python": "3.13.5",
+  "engine_sha256": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+  "companion_sha256": "3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149",
+  "kit_sha256": "2ab8c178860478cc1ddc03e032813ce961e2338c4d006947c8b30fba7f2b2ea1",
+  "kit_bytes": 82023,
+  "builds_byte_identical": 2,
+  "clean_venv_install": true,
+  "pip_check": "pass",
+  "installed_sources_verified": {
+    "aco": 47,
+    "ctxvyr_router": 4
+  },
+  "smoke_checks": 8,
+  "passed": 8,
+  "model_calls": 0,
+  "guard_sha256": "65e0778a0c8e6d7084759ed21059a484c993f2bb5b3ead8985c1b6b943d784f2",
+  "build_script_sha256": "c35a12d29416f0e13d41e57ee482918c355b433954741d12c8bd106f3526a959",
+  "smoke_script_sha256": "5bda63a4c544607ec3fa7548187989028635c5f0fa0e5da3c927752773badcb4",
+  "limitations": [
+    "New companion wheel preserves a7 byte-for-byte; relative package imports adapted from R9 source.",
+    "One Linux Python 3.13.5 clean installation; external agent client integration still pending.",
+    "No production concurrency or native Windows/macOS qualification.",
+    "Candidate kit not published on GitHub or PyPI; no private evidence uploaded."
+  ]
+}
