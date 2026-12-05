@@ -1,0 +1,62 @@
+{
+  "schema": "ctxvyr-r109-installed-a3-dual-mcp-v1",
+  "scope": "Unchanged installed R108 a3 companion, synthetic same-project million-event frozen snapshot, two official MCP SDK sessions with separate server processes in one controller; original guards unchanged.",
+  "fixture": {
+    "events": 1000032,
+    "segments": 32,
+    "creation_seconds": 26.017247356000098,
+    "seal_seconds": 12.805913519,
+    "pin": "07663f956f81118f979ccaefb736d06ea0cd8b7cb433ea0c5ba63b09e1d79fab",
+    "same_pin_as_r105": true
+  },
+  "tests": {
+    "passed": 71,
+    "total": 71,
+    "seconds": 1.147
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "sessions": 2,
+    "requests": 18,
+    "exact_rows": 168,
+    "invalid_refusals": 4,
+    "exclusive_lock_refusals": 2,
+    "overlapping_request_rounds": 9,
+    "initialization_seconds": 13.902500056000008,
+    "median_ms_by_keys": {
+      "4": 406.75885,
+      "8": 402.499951,
+      "16": 439.298515
+    },
+    "max_ms": 451.755671,
+    "reaped_child_maxrss_kib": 49528,
+    "wall_seconds": 17.84004582500006,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_wheels": 6,
+    "server_sources": 78,
+    "client_wheels": 29,
+    "client_sources": 691,
+    "unchanged_sqlite_and_manifest": 33,
+    "prior_kit_sha256": "ba894e3901650b321bed1e01da91add3fc1c1a3e1adcedd7741e59184a5d0c99",
+    "prior_evidence_sha256": "ef74a176bbbfd30ea69edb173080acf0c09f921efa1bdd5af8fd201435a2f94b",
+    "r105_evidence_sha256": "d709f2d17ed57d952a1a68edb82f30d1f264bb0675c3dae73762690b4091afba",
+    "client_archive_sha256": "0c218d0e5a1cd26fea74d83fd9c6c0b34eb4f43a87534ab67eadd4def29ea851"
+  },
+  "provenance": {
+    "source_commit": "580ff1a83d57e2d91e9f7dd8791335a94bfe3b80",
+    "official_parallel_sha256": "64c54084ad82dd0f083914100e83b744dd81711d503c5aa1f467ce058125819f",
+    "official_result_sha256": "69fa33350c3f9cdfc2acaccdf4544404997bf6085a71a40fb23d9d4bf7df61b0",
+    "tests_log_sha256": "ce8eddb2633dbca889bbae68fbfb82bf1a556f00f92d3aa7b718f089a3a0157e",
+    "after_log_sha256": "eda7fe00315ff75c5252acfd792466a5ac4643062915e0c7ed42826af5b8304c",
+    "archive_sha256": "4602efbc610d7b2f18837b34ef8575b82b115d3d418cbbed2371099a6cbf1c20",
+    "archive_bytes": 17855,
+    "manifest_entries": 26
+  },
+  "limitations": [
+    "No new algorithm, wheel, fresh install, or paired latency improvement. Two SDK sessions share a client controller; request intervals overlap, not proof of simultaneous CPU execution. Repeated synthetic keys, not unique facts; frozen read-only constraint scope. Reaped child RSS excludes aggregate/client memory. Cooperative locks do not stop arbitrary external writers; no power-loss, ABA or transaction qualification. No official cancellation replay or full historical regression run.",
+    "Archive manifest initially included itself; corrected exclusion and verified final archive contents. No paid API, new Actions initiated, PyPI or public distribution release."
+  ]
+}
