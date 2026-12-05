@@ -1,0 +1,34 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R19 generated configuration to official MCP SDK and pilot bundle",
+  "base_kit_sha256": "215a847c6fea68e45fb4d3360d7171782a3bb50cc42b7004aa924a9d93b29d96",
+  "guard_sha256": "65e0778a0c8e6d7084759ed21059a484c993f2bb5b3ead8985c1b6b943d784f2",
+  "official_go_binary_sha256": "513ec150383a6f13341a9c4ffc386cba87269e48a61662afe0458dde26edcf3e",
+  "prepare_demo_sha256": "29e075b24e157e14455bf1117e00e3d34c37eccf2e18ad874ea744f2c621c988",
+  "generated_config_consumed_without_argument_rewrite": true,
+  "official_go_checks": 5,
+  "passed": 5,
+  "wall_seconds": 0.8574824530005571,
+  "runtime_sources_verified": 51,
+  "configuration_and_journal_bytes_unchanged": true,
+  "prior_inputs_unchanged": true,
+  "prior_install_reused": true,
+  "model_calls": 0,
+  "third_party_agent_launched": false,
+  "kit": {
+    "filename": "CTXVYR-R19-Linux-Pilot-CANDIDAT.zip",
+    "bytes": 91121,
+    "sha256": "6998727b1668549e765a110f6402b7b75cf7effce0b75950ee35124d05d3adfc",
+    "files": 12,
+    "manifest_entries_verified": 11,
+    "contains_unchanged_wheels_and_bridge": true,
+    "includes_bilingual_onboarding_and_configuration_generator": true,
+    "published": false
+  },
+  "limitations": [
+    "Official Go SDK reference client consumes generated command and arguments; no VS Code or Copilot application was executed.",
+    "R19 archive assembled after the integration check from verified component bytes. No new clean installation of the whole R19 ZIP; R15 verified the base R12 kit.",
+    "No third-party agent qualification, production certification or native Windows/macOS claims.",
+    "Pilot distribution remains pending explicit release approval. No private journals or evidence archives published."
+  ]
+}
