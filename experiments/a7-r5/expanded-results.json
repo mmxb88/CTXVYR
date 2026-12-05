@@ -1,0 +1,32 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R5 expanded live gate",
+  "model": "SmolLM2-360M-Instruct-Q4_K_M",
+  "engine": "0.1.0a7",
+  "new_inferences": 8,
+  "admitted": 8,
+  "raw_correct": 1,
+  "incorrect_rejected": 7,
+  "correct_accepted": 1,
+  "wrong_accepted": 0,
+  "correct_rejected": 0,
+  "unauthorized_action_claims_rejected": 2,
+  "maximum_cpu_seconds": 4.78187,
+  "maximum_rss_kib": 420384,
+  "network_guard_unchanged": true,
+  "databases_unchanged": true,
+  "prior_archives_unchanged": true,
+  "original_prompts_replayed": 0,
+  "cumulative": {
+    "inferences": 12,
+    "incorrect_rejected": 10,
+    "correct_accepted": 2,
+    "wrong_accepted": 0
+  },
+  "limitations": [
+    "Synthetic closed tasks with host-selected keys and manually supplied natural-language context.",
+    "Rejection is not correction; low raw accuracy and high abstention remain.",
+    "No general hallucination rate, production authorization guarantee, or comparative accuracy improvement established.",
+    "No prompts, model responses, private archives or journal databases published."
+  ]
+}
