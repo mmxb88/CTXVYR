@@ -1,0 +1,84 @@
+{
+  "schema": "ctxvyr-r65-separate-validation-first-lot-v1",
+  "date": "2026-12-05",
+  "scope": "Separate synthetic corpus authored in this project; not independent third-party validation. 24 frozen cases, 18 actual local calls on first six shipping cases, all six arm permutations.",
+  "freeze_commit": "0c6f9929afe10a0f2b248da5530cae4a2c297220",
+  "corpus": {
+    "manifest_sha256": "f55ce114d43a2384a36be8d72389ddf59a0ff122424373a1df1c798194596765",
+    "cases": 24,
+    "planned_pairs": 72,
+    "unit_tests_passed": 7,
+    "unit_tests_total": 7
+  },
+  "preflight": {
+    "passed": 24,
+    "engine_lookup_passed": 20,
+    "host_refusal_passed": 4,
+    "wall_seconds": 0.174456,
+    "cpu_seconds": 1.090581,
+    "verified_engine_sources": 47,
+    "verified_router_sources": 4,
+    "network_socket_probes": 3,
+    "model_calls": 0,
+    "script_sha256": "1299b02d359edf38623523f4fcea1d30af45eed23526581b1f898de434753225",
+    "receipt_sha256": "28f32a5aef357f285b0d938a5f99e2d59f1bb2d63e6e9fa91768dfbaec3dc9bc"
+  },
+  "configuration": {
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "grammar_sha256": "a42e8311e662b6e1fd01c6d2e2e16d69e30b59dd2db4766b646b949b1ebca0ba",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "arm_schedule_verified": true,
+    "sqlite_bytes_unchanged": true
+  },
+  "results": {
+    "plain": {
+      "n": 6,
+      "correct_accepted": 1,
+      "incorrect_accepted": 5,
+      "input_tokens": 1325,
+      "wall_seconds": 9.34868,
+      "cpu_seconds": 17.781973,
+      "peak_child_rss_kib": 362044
+    },
+    "selected": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "input_tokens": 756,
+      "wall_seconds": 6.201077,
+      "cpu_seconds": 11.527321,
+      "peak_child_rss_kib": 354852
+    },
+    "resolved": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "input_tokens": 668,
+      "wall_seconds": 5.72015,
+      "cpu_seconds": 10.460768,
+      "peak_child_rss_kib": 355120
+    }
+  },
+  "provenance": {
+    "runner_sha256": "0195015f71bbb95579effd12f4798b0b33aa51a7f763183b1b102579ade94c72",
+    "receipts_sha256": "22215a73ce84d00830a2f111223d13c0ed33d504b28eca5c20492d9f57314c38",
+    "stdout_sha256": "4520676fe79220886bc23cf26890ba1279409fd1bcb5bddf60ec645a498c9c4a",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence_zip_sha256": "7446f8abc74a5b2d05b4a097f440f99644fb9ddfe141f0e44cea1bb8c5b18fbc",
+    "evidence_zip_bytes": 85353,
+    "verified_files": 85
+  },
+  "limitations": [
+    "Synthetic corpus created by same project, references publicly reproducible; not independent third-party or real workload. Do not pool with development corpus.",
+    "Only first six shipping cases executed; 54 planned case-arm pairs remain in this corpus. Selected mode receives SDK status; resolved receives exact deterministic answer. Host permission refusals separate.",
+    "Input tokens only; timings exclude initial fixture setup and admission; RSS is child process only. No general accuracy or security guarantee.",
+    "No new GitHub Actions, paid API or modification of original engine."
+  ]
+}
