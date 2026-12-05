@@ -1,0 +1,91 @@
+{
+  "schema": "ctxvyr-r79-adaptive-mcp-stdio-v1",
+  "scope": "Experimental adapter for installed R78 SDK using a7 wire primitives, pinned MCP 2025-06-18 stdio subset; raw JSON-RPC client in separate process, three sequential host-pinned synthetic sessions.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "python": "3.13.5",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "context": 4096,
+    "threads": 2,
+    "batch_threads": 2,
+    "temperature": 0,
+    "seed": 42,
+    "request_bytes": 8192,
+    "response_bytes": 8192,
+    "session_messages": 32,
+    "supervised_cpu_seconds_cap": 24,
+    "supervised_wall_seconds_cap": 25,
+    "normal_child_cap": 8,
+    "limited_child_cap": 7,
+    "max_model_calls": 2,
+    "token_reservation_cap": 1100
+  },
+  "unit_tests": {
+    "passed": 14,
+    "total": 14,
+    "seconds": 0.006
+  },
+  "sessions": {
+    "alpha": {
+      "correct_rows": 6,
+      "model_outputs": 2,
+      "child_calls": 8,
+      "responses": 8,
+      "accepted": true
+    },
+    "beta": {
+      "correct_rows": 2,
+      "model_outputs": 1,
+      "child_calls": 4,
+      "responses": 8,
+      "accepted": true
+    },
+    "limited": {
+      "correct_rows_returned": 0,
+      "model_outputs": 1,
+      "child_calls": 7,
+      "responses": 8,
+      "accepted": false,
+      "isError": true,
+      "output": {
+        "action_authorized": false,
+        "reason": "budget",
+        "response": null,
+        "status": "unavailable"
+      }
+    }
+  },
+  "result": {
+    "sessions_passed": 3,
+    "total_sessions": 3,
+    "correct_rows": 8,
+    "model_outputs": 4,
+    "jsonrpc_responses": 24,
+    "sqlite_bytes_unchanged": true,
+    "wall_seconds": 9.888159897998776
+  },
+  "provenance": {
+    "r78_archive_sha256": "29194426af67537c4b22617592b68c77f32b2dc1e63103e8e02a9b169893fb1d",
+    "adapter_commit": "3756f2734b33317bf0fc877d661caef6a5bcdf4a",
+    "tests_commit": "629221ad8991480be23c2223c059cff229b9e610",
+    "adapter_sha256": "cfd47621ede9a089b647db26c9e760140d989ce169302b583cfde46ce1273398",
+    "host_sha256": "51938f0c839a26b9a1bb4ea284e2f02aa00ef218193bc73cf0a5a46fb6b86f9b",
+    "client_sha256": "0fa672fc3d2bef5bdca3a9d21143409404b5832546e8f3c2c1ebef0fe7449316",
+    "tests_sha256": "6bdc03d3b6b94f682d3df390fe7f38e44fb91687b9a3ffca5cdfbd26e38e17ef",
+    "result_sha256": "be1ce6868fb33800bdbe4d72372cfdbbf15b2d6e1e8acaef0b5a860076d6f800",
+    "zip_sha256": "d49e4b3ffa8a323a9a6ffb050122dda22c0edbfd4a7759b54bebdb2ca94b9117",
+    "zip_bytes": 37266,
+    "manifest_verified": 49
+  },
+  "limitations": [
+    "Raw custom client communicates over real subprocess pipes; scripted frames include deliberately out-of-order lifecycle negatives, not a certification with the official SDK or Inspector. Official MCP SDK absent locally.",
+    "Host config pins project and as_of; two distinct sequential processes with same keys and different values test scope separation, not authentication, concurrent tenant isolation or malicious host callbacks.",
+    "Budget refusal prevents second model launch; not a new mid-inference cancellation or broken-pipe test. Oversize/truncated request and response caps tested in memory using actual serve method. Response envelope atomicity does not guarantee physical transport delivery.",
+    "Uses private a7 wire primitives; exact a7 pin required. Adapter and unit tests published; host runner, raw client and full traces in evidence archive only. No packaged release or change to public MCP server.",
+    "R74 resource limitations remain; no hard aggregate kernel cap, no generic security guarantee. No new GitHub Actions initiated, no paid API, no original wheel changes."
+  ]
+}
