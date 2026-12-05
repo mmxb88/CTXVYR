@@ -1,0 +1,69 @@
+# R92: public dependency acquisition only; no CTXVYR candidate or user data.
+name: CTXVYR R92 - Collect official Linux MCP wheels
+'on':
+  push:
+    branches: [experimental/r92-linux-official-collection]
+    paths: [.github/workflows/r92-collect-linux-mcp.yml]
+permissions: {}
+concurrency:
+  group: ctxvyr-r92-linux-public-wheels
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+          architecture: x64
+      - name: Acquire public binary distributions without installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r92-public-wheels/wheels"
+          cd "$RUNNER_TEMP/r92-public-wheels"
+          python -I -m pip --isolated download --only-binary=:all: --no-cache-dir --disable-pip-version-check --retries 1 --timeout 15 --index-url https://pypi.org/simple --dest wheels 'mcp==1.30.0'
+          python -I -B - <<'PY'
+          import hashlib, json, pathlib, platform, re, sys, urllib.request
+          root = pathlib.Path('wheels')
+          files = sorted(root.iterdir())
+          assert 1 <= len(files) <= 64
+          assert sum(f.stat().st_size for f in files) <= 100_000_000
+          manifest = []
+          for f in files:
+              assert f.is_file() and f.suffix == '.whl'
+              dist, version, *_ = f.name.split('-')
+              assert re.fullmatch(r'[A-Za-z0-9_.]+', dist)
+              assert re.fullmatch(r'[A-Za-z0-9_.+!]+', version)
+              with urllib.request.urlopen('https://pypi.org/pypi/'+dist+'/'+version+'/json', timeout=15) as response:
+                  metadata = json.loads(response.read(5_000_001))
+              matches = [a for a in metadata['urls'] if a['filename'] == f.name]
+              assert len(matches) == 1
+              digest = hashlib.sha256(f.read_bytes()).hexdigest()
+              assert matches[0]['digests']['sha256'] == digest
+              assert not matches[0]['yanked']
+              assert matches[0]['size'] == f.stat().st_size
+              manifest.append(dict(name=dist.replace('_','-'),version=version,filename=f.name,sha256=digest,bytes=f.stat().st_size))
+          mcp = [m for m in manifest if m['name']=='mcp']
+          assert len(mcp)==1 and mcp[0]['version']=='1.30.0'
+          assert mcp[0]['sha256']=='666edb5009503e1047c9d60346a756f94b261f05cc2625f23d41c728ffc484d0'
+          assert len({m['name'].lower() for m in manifest}) == len(manifest)
+          assert sys.version_info[:3]==(3,13,5)
+          assert platform.machine()=='x86_64' and sys.platform=='linux'
+          pathlib.Path('requirements.lock').write_text(''.join(m['name']+'=='+m['version']+' --hash=sha256:'+m['sha256']+'\n' for m in manifest))
+          pathlib.Path('SHA256SUMS.txt').write_text(''.join(m['sha256']+'  wheels/'+m['filename']+'\n' for m in manifest))
+          receipt=dict(status='PUBLIC_BYTES_ONLY_NOT_QUALIFIED',python=platform.python_version(),machine=platform.machine(),platform=sys.platform,wheels=manifest,install_executed=False,mcp_executed=False,candidate_executed=False)
+          pathlib.Path('receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt))
+          PY
+          sha256sum --strict -c SHA256SUMS.txt
+      - name: Transfer public wheel archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-r92-public-linux-mcp-${{ github.run_id }}
+          path: ${{ runner.temp }}/r92-public-wheels/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
