@@ -1,0 +1,57 @@
+{
+  "schema": "ctxvyr-r93-official-ai-cancellation-v1",
+  "scope": "One guarded Linux official MCP Python SDK session: real model cancellation followed by verified AI restitution on two synthetic ASCII keys. Unchanged installed R90 candidate and R92 client.",
+  "configuration": {
+    "sdk": "1.30.0",
+    "protocol_requested": "2025-11-25",
+    "protocol_negotiated": "2025-06-18",
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "local_mcp": "0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "server_guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard": "unchanged R92 local anonymous IPC guard"
+  },
+  "result": {
+    "cancelled_request_id": 2,
+    "active_model_pids": [
+      13234
+    ],
+    "cancelled_reply_absent": true,
+    "model_processes_gone": true,
+    "ping_seconds": 0.05141944299975876,
+    "recovery_rows": 2,
+    "exact": true,
+    "sqlite_unchanged": true,
+    "wall_seconds": 3.8992659440009447,
+    "trace_frames": 11
+  },
+  "verification": {
+    "client": {
+      "wheels": 29,
+      "matched_python_and_so_files": 691
+    },
+    "server": {
+      "wheels": 5,
+      "matched_python_and_so_files": 67
+    },
+    "model_runtime_guard_hashes_match": true
+  },
+  "evidence": {
+    "previous_r92_archive_sha256": "5a41ee8bf4068b85ef84a2f08edce00b56c0c64dd90d016725579d0f62e28f8f",
+    "official_cancel_script_sha256": "6707c3d02d3c868e2d6aeda9bad6a56955404936e050b98184d4f53bf2009cad",
+    "fixture_sha256": "70f25b7e1baf92202dc5a4437bc423d0bf51d68a21397012b1e9ae7d826d65f2",
+    "trace_sha256": "eb2cf359983c4745651ddbdb5638e272f42165e3234ca214757373bab9d0a240",
+    "result_sha256": "d76c1469630ffec9e7dbb64471c220fd55fb662026154a092f1d2adf4716ff1c",
+    "verification_sha256": "5aa8165bb861acc9a960dac11afe16edd808cefd3ae5f02cbeb4ef31d7dce3c2",
+    "archive_sha256": "e80eb14abe3cfbe4ba65ca011451565f51746b7e7e2437317f14c608cf43e5f6",
+    "archive_bytes": 9394,
+    "manifest_entries": 15
+  },
+  "limitations": [
+    "Single synthetic two-key ASCII scenario; no general reasoning, accuracy or timing guarantee. Official client used public call_tool and send_notification methods, with observational stream wrappers. Explicitly sent cancellation notification, then cancelled local waiting task after ping; not a claim that all SDK cancellation mechanisms automatically send notifications.",
+    "Observed model PID gone by ping; no universal guarantee against escaped descendants or protocol publication races. Trace contains SDK-level messages rather than raw wire bytes. No official Inspector, commercial host, Windows/macOS, remote transport or queued cancellation official-client qualification.",
+    "Verification of installed source and wheel bytes performed after test; server also admitted model/runtime before serving. No cumulative regression rerun. Evidence scripts retained in local archive; only result receipt published in this lot. No new GitHub Actions initiated, paid API, original engine modification, PyPI or public distribution release."
+  ]
+}
