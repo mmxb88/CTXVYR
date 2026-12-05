@@ -1,0 +1,67 @@
+{
+  "schema": "ctxvyr-r98-key-affinity-snapshot-v1",
+  "scope": "Separate in-process frozen constraint-only segmented prototype on unchanged R94 installed wheels. One logical project alpha, four distinct SQLite databases, original R19-backed per-segment direct retrieval, all-file hashes before and after each request.",
+  "configuration": {
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "file_size_limit_bytes": 33554432,
+    "installed_sources_matched": 67,
+    "segments": 4,
+    "keys_per_request": [
+      4,
+      8,
+      16
+    ],
+    "reference_times": 2,
+    "repeats": 3
+  },
+  "tests": {
+    "passed": 15,
+    "total": 15,
+    "seconds": 0.139
+  },
+  "benchmark": {
+    "events": 100004,
+    "segment_events": [
+      24928,
+      24959,
+      24911,
+      25206
+    ],
+    "segment_bytes": [
+      15228928,
+      15245312,
+      15216640,
+      15392768
+    ],
+    "fixture_seconds": 2.572369638000964,
+    "seal_and_admit_seconds": 2.5297879059999104,
+    "requests": 18,
+    "exact_rows": 168,
+    "median_ms": 86.0435194999809,
+    "max_ms": 88.13636999911978,
+    "sqlite_unchanged": true,
+    "model_calls": 0
+  },
+  "provenance": {
+    "prior_r97_sha256": "c1cfbc6f7ef7bb82ade6fd4d27a0dc4f1b324f25e4ef93bb9647e981c0193b71",
+    "segmented_sha256": "a77063a78e55ddcc28958397f2244c3ca2605f583372411bc7a58472788ae623",
+    "tests_sha256": "fb567099f5e84b8bc0d41dcb90e1d19d1701dfb94e2316013364921184999561",
+    "benchmark_sha256": "a6c5be561e17501c971ea5c6236b3bd71ac6ef6e650f00524f8ce5ba8fe78170",
+    "test_log_sha256": "b6bf834a7f51a51013be6074848451e6e7a1dbdb785523aba01d25a895d3edf4",
+    "benchmark_result_sha256": "f953cfa3cc1eb09761f2cb50db712409f3f82ea7c6c289f43b588d7907088b21",
+    "verification_sha256": "037940ff57ac5fb2c17894ee248fb63aa34550a495e056597edc67ff0a372464",
+    "archive_sha256": "cf72774de4642d1cb88cf218c14fc3768d454422bf573fea70a0b1290cdc443b",
+    "archive_bytes": 8207,
+    "manifest_files_verified": 9,
+    "source_commits": [
+      "4b56533cf6911c2774cec3d174b728b977777dba",
+      "5a240b5be18cd8dbdd84ce724c80f2d99e2f4c47",
+      "15aa559ed86589fa9798696fb5b265a67490a107"
+    ]
+  },
+  "limitations": [
+    "Frozen trusted snapshots only; no atomic cross-file transaction, concurrent writer guarantee, crash-safe publication or protection against ABA modifications between digest checks. Constraint-only events without evidence references; all versions of each key stay in one segment. Checkpoint extent checked but not complete checkpoint history. No arbitrary existing-journal migration.",
+    "Separate in-process prototype, not MCP-integrated or installable release. Synthetic repeated rows include missing and expired results. Timing includes hashing all files, excludes fixture creation/admission; no production latency guarantee. One million events not tested.",
+    "No historical regression rerun, official SDK replay, new GitHub Actions initiated, paid APIs, PyPI or original wheel modifications."
+  ]
+}
