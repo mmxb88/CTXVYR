@@ -1,0 +1,90 @@
+{
+  "schema": "ctxvyr-r112-installed-a4-active-queued-cancellation-v1",
+  "scope": "Linux x86-64 CPython 3.13.5 experimental companion a4 integrates R111 interruptible full SHA256; unchanged five original CTXVYR wheels. Fresh offline install from final ZIP, same R109 synthetic frozen million-event fixture and official MCP SDK 1.30.0.",
+  "build": {
+    "name": "ctxvyr-segmented-mcp",
+    "version": "0.1.0a4",
+    "wheel_sha256": "a6c4f41abbed7b1b5f240354215f70b9941143456f2a3dfcc454b20cc851124e",
+    "identical_builds": 2,
+    "backend": "setuptools 82.0.1",
+    "source_date_epoch": 1767225600
+  },
+  "tests": {
+    "passed": 80,
+    "total": 80,
+    "inherited": 71,
+    "adapted_r111": 9,
+    "seconds": 1.302,
+    "pip_check": "No broken requirements found."
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "events": 1000032,
+    "segments": 32,
+    "active": {
+      "cancelled_calls": 3,
+      "cancelled_replies": 0,
+      "ping_ms": [
+        2.646884000114369,
+        1.6590000000178406,
+        1.4625150001847942
+      ],
+      "recovery_exact_rows": 48,
+      "trace_messages": 23
+    },
+    "queued": {
+      "cancelled_calls": 3,
+      "cancelled_replies": 0,
+      "preceding_exact_rows": 48,
+      "recovery_exact_rows": 48,
+      "active_lock_observed_at_notification_all": true,
+      "trace_messages": 29
+    },
+    "total_exact_rows": 144,
+    "sqlite_and_manifest_unchanged": 33,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_wheels": 6,
+    "server_sources": 79,
+    "client_wheels": 29,
+    "client_sources": 691,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "prior_r108_kit_sha256": "ba894e3901650b321bed1e01da91add3fc1c1a3e1adcedd7741e59184a5d0c99",
+    "prior_r111_evidence_sha256": "d562a935470bfb68c8d993fa257aac3213c46f8a11c60142835d6def7ad932da"
+  },
+  "artifacts": {
+    "kit": {
+      "filename": "CTXVYR-R112-installation-candidate.zip",
+      "bytes": 124008,
+      "sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e",
+      "manifest_entries": 13
+    },
+    "evidence": {
+      "filename": "CTXVYR-R112-evidence.zip",
+      "bytes": 57201,
+      "sha256": "fd8e9a03e3c05302af502680bf9e3d1e14fc20c78c2e1af1f2247aa5c832e773",
+      "manifest_entries": 52
+    },
+    "active_result_sha256": "0ea8727da589b4028ba14e224f842c448c9fa9910c3b60e0e817c9b69f968b2f",
+    "queued_result_sha256": "2c0e5a448d330a0dcbbc1ccdccb7fb408576eccaa48c2fbc703f85a6f59b4d8e",
+    "tests_sha256": "aa77ecc19f72221620784e787979e1c2c0e658b947e45e44033bdf5b723b84e4",
+    "active_trace_sha256": "915566f6d9faa85b520bbc78935d95ff79a15a1d2476477dc8f942f39102a631",
+    "queued_trace_sha256": "9590d18b834466c01cec98edc186d269cc0f8bc10e2451a514dce99b6cef06f0"
+  },
+  "source_commits": [
+    "fab2844d0a474bd63de1e77f8cfa83f2a0a777cd",
+    "36f717b59c08068bcc5521938bb12275b5682dee",
+    "7e52e40452beabd993d3de6d73dfac5bd3b29529",
+    "ad1a5ce21a2e5ca304b83ab208c48ab7607762da",
+    "5f47bb46d1486bd96b519ad0486cb112e54e83c8",
+    "70d177d1aac0bb699545f31ab4fdb66f0f926b24",
+    "c8253028a2a43ba3c919ec411ffd48d9587b53e1"
+  ],
+  "limitations": [
+    "Repeated synthetic keys, three trials per cancellation mode. SDK trace plus lock and ordering observation, not direct inspection of queue internals. Ping is not exact lock release timestamp or hard upper bound. Blocking disk read remains non-preemptible. Active trace filename initially historical baseline-trace.jsonl; moved to correct evidence location without rerun.",
+    "No normal lookup latency benchmark, power-loss or new process-kill replay, arbitrary writer or cross-database transaction qualification. Targeted inherited tests include prior classes, not all rerun against interruptible subclass. Full historical regressions not rerun. Changed files and new tests published; full source in evidence archive. No paid API, PyPI, public distribution release or new Actions initiated."
+  ]
+}
