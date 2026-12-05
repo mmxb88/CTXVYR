@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctxvyr-adaptive-mcp"
+version = "0.1.0a1"
+description = "Experimental Linux stdio transport companion for CTXVYR adaptive SDK"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Maher Daoud Brikci"}]
+dependencies = ["ctxvyr==0.1.0a7", "ctxvyr-router==0.1.0a1", "ctxvyr-adaptive-sdk==0.1.0a1"]
+classifiers = ["Development Status :: 3 - Alpha", "Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
