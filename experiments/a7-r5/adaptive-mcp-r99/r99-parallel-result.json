@@ -1,0 +1,87 @@
+{
+  "schema": "ctxvyr-r99-parallel-digest-snapshot-v1",
+  "scope": "Separate in-process R98 frozen constraint-only prototype, unchanged five-wheel R94 installation. Two-worker full digest checks, same synthetic 250008-event fixture for both modes.",
+  "configuration": {
+    "segments": 8,
+    "workers": 2,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "installed_sources_matched": 67,
+    "reference_times": 2,
+    "keys_per_request": [
+      1,
+      8,
+      16
+    ]
+  },
+  "tests": {
+    "passed": 19,
+    "total": 19,
+    "inherited": 15,
+    "new": 4,
+    "seconds": 0.211
+  },
+  "benchmark": {
+    "events": 250008,
+    "segment_events": [
+      31139,
+      31072,
+      31292,
+      31521,
+      31244,
+      31352,
+      31236,
+      31152
+    ],
+    "segment_bytes": [
+      19017728,
+      18976768,
+      19107840,
+      19251200,
+      19083264,
+      19148800,
+      19079168,
+      19030016
+    ],
+    "storage_mib": 145.62109375,
+    "fixture_seconds": 6.468612204998863,
+    "seal_and_two_admissions_seconds": 9.442730115000813,
+    "requests": 12,
+    "returned_rows": 100,
+    "serial": {
+      "requests": 6,
+      "rows": 50,
+      "median_ms": 210.99336199949903
+    },
+    "parallel": {
+      "requests": 6,
+      "rows": 50,
+      "median_ms": 118.86195500028407
+    },
+    "latency_reduction_percent": 43.665547639092885,
+    "sqlite_unchanged": true,
+    "model_calls": 0
+  },
+  "provenance": {
+    "prior_r98_archive_sha256": "cf72774de4642d1cb88cf218c14fc3768d454422bf573fea70a0b1290cdc443b",
+    "implementation_sha256": "a1f2bf967e34ced883e1cd22d6f1570b0c1bb831054a86aae5306c79e1265f8c",
+    "tests_sha256": "b95770d883342ce17f9939663d74a30557762e18d80d36e6ce1bb900a75f0498",
+    "benchmark_sha256": "b59901f3b7522125f9e5bfe37dc1c3eef70d3f84f92382d2ce15bd208b0cd26b",
+    "tests_log_sha256": "0a65fbc5249542fd381209e1c6d0708c2af4dfaa12d536d7b95b05304e1e85e0",
+    "result_sha256": "5720e40aa0dd04ba659c631319c71beea760429e2d3ff2c1788e19741abffc80",
+    "verification_sha256": "45618bee25404d0f326533feb39bba93a85f572fc4313079f07092cde7ba4655",
+    "archive_sha256": "4236042a84d1d6a8d9fdceb06024db98652c2a7465862b0bd943df691dc94ecf",
+    "archive_bytes": 8956,
+    "manifest_files_verified": 10,
+    "source_commits": [
+      "7e2d9930bc1b2f794131f7563553382964bf5b17",
+      "e647f1f3adad0fb9f7b79a780a629be16739be39",
+      "6976835743419adf49f9cf950a98001356759716",
+      "db0d5730970a09ce9794057009fd90468b7a63c2",
+      "0f4a667addf1a90636e9e1bd0964bf80486ccb19"
+    ]
+  },
+  "limitations": [
+    "One paired synthetic fixture, six queries per mode, repeated keys, no randomized repetitions or production performance guarantee. Both modes hash all segment files before and after retrieval; candidate adds manifest/inventory check after hashing. No guarantee against ABA mutations, concurrent writers, or cross-file atomicity. Constraint-only scope unchanged.",
+    "No MCP integration, 500k or one-million-event run, historical full regression rerun or new official SDK replay. Installed wheel bytes verified after the tests. No new GitHub Actions initiated, paid API, PyPI, public release or original wheel/guard modification."
+  ]
+}
