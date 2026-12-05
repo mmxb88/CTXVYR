@@ -1,0 +1,84 @@
+{
+  "schema": "ctxvyr-r107-cooperative-maintenance-v1",
+  "scope": "Linux x86-64 CPython 3.13.5 experimental companion a2 with cooperative exclusive directory-inode flock for sealing and explicit offline orphan recovery, unchanged five original wheels.",
+  "build": {
+    "name": "ctxvyr-segmented-mcp",
+    "version": "0.1.0a2",
+    "wheel_sha256": "7fe4e478a1483e04aa8cbfac11379f8684c610e411fee8b56f3553a238ecfbcd",
+    "identical_builds": 2,
+    "backend": "setuptools 82.0.1",
+    "source_date_epoch": 1767225600
+  },
+  "tests": {
+    "passed": 61,
+    "total": 61,
+    "inherited": 52,
+    "new": 9,
+    "first_seconds": 1.232,
+    "fresh_install_seconds": 1.188,
+    "interruptions": {
+      "passed": 5,
+      "total": 5,
+      "removed": 3,
+      "exact_rows": 10,
+      "power_loss_tested": false
+    },
+    "pip_check": "No broken requirements found."
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "events": 132,
+    "segments": 4,
+    "requests": 9,
+    "exact_rows": 84,
+    "invalid_argument_refusals": 2,
+    "initialization_seconds": 0.11939532699989286,
+    "median_ms_by_keys": {
+      "4": 11.810898000021552,
+      "8": 12.002768000002106,
+      "16": 16.98580900028901
+    },
+    "max_ms": 29.403035000086675,
+    "reaped_child_maxrss_kib": 49304,
+    "sqlite_and_manifest_unchanged": 5,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_wheels": 6,
+    "server_sources": 77,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "prior_r104_kit_sha256": "a00b7c81473c558860179b68f177bd3b33154399e3e83943d2e7f20e3579c80e",
+    "prior_r106_archive_sha256": "56faea25ed8d0f2a8fc50c3b33044ceb5000ad291bc7c1c579a43cabad861d52"
+  },
+  "artifacts": {
+    "kit": {
+      "filename": "CTXVYR-R107-installation-candidate.zip",
+      "bytes": 122225,
+      "sha256": "737e98f1a49a56a6b9e96f1ed11ac09f446aae840491c5ee81caaa15cb1b8a1a",
+      "manifest_entries": 13
+    },
+    "evidence": {
+      "filename": "CTXVYR-R107-evidence.zip",
+      "bytes": 48077,
+      "sha256": "8ce38b42bd83ce6677a9cd79f78956e3ccfaec082fc24f25a03331fbd393aec6",
+      "manifest_entries": 51
+    },
+    "official_result_sha256": "f92b4ee9e533846f423a3f28c381bd538b588970e3dc943ade1a10e0a3bd840e",
+    "final_tests_sha256": "50b827a3ebff1db21cdcf33adc83e3fb02244f15c349d6d8a34559c42aa15b93",
+    "interruption_result_sha256": "90b31314e9d90bb165da7c83b63cec8755b5a435c1749e0893f10b23e04cc3ba",
+    "integrity_sha256": "28864680c188dbe41389114cf7606e05bb3aa2742945045153f3691fc00d49aa"
+  },
+  "source_commits": [
+    "dacd70eb584df5325365eca25b84c91dba60fe6a",
+    "78c8970c11f29f2375c2105cc192ebafb855c93d",
+    "2e8be37ef574d9f26db9189a364baaa0a6fb09a0",
+    "f388bcc83b4aa41f9b024a77eede5d522cfd",
+    "e04f5f99ccfe0285d948b544d2d604ac3f408131",
+    "ca92561b066337845a70ece98f15c8738d5f7a5a"
+  ],
+  "limitations": [
+    "Cooperative lock covers maintenance only; all cooperating maintenance operations must use a2 on a stable trusted local directory. Does not lock arbitrary writers, older versions, readers, hostile path replacement, or concurrent rename. Explicit offline confirmation retained. No automatic cleanup, cross-database transaction, power-loss or ABA guarantee.",
+    "Official SDK reused prior R104 client environment; no fresh SDK installation or million-event replay. Synthetic 132-event fixture, no comparable speedup claim. Full historical regressions not rerun. Changed sources and new contention test published to development branch; full package source and adapted tests included in evidence archive. No new Actions initiated, paid API, PyPI or public distribution release."
+  ]
+}
