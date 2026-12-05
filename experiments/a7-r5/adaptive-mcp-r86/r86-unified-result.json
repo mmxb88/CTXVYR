@@ -1,0 +1,86 @@
+{
+  "schema": "ctxvyr-r86-unified-entrypoint-v1",
+  "scope": "One experimental entrypoint dispatches unchanged verified R84 AI or R85 direct launcher. Actual guarded local tests and three sequential raw MCP stdio sessions on shared synthetic journal fixture.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "adaptive_mcp": "0.1.0a1",
+    "protocol": "2025-06-18 subset",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "host_modes": [
+      "auto",
+      "direct",
+      "ai"
+    ],
+    "default": "auto",
+    "auto_dispatch": "direct for sole exact lookup tool",
+    "cross_mode_fallback": false,
+    "client_mode_override": false
+  },
+  "tests": {
+    "passed": 16,
+    "total": 16,
+    "seconds": 0.017
+  },
+  "sessions": {
+    "auto": {
+      "correct_rows": 8,
+      "total_rows": 8,
+      "wall_seconds": 0.06419459099925007,
+      "model_calls": 0,
+      "tokenizer_calls": 0
+    },
+    "direct": {
+      "correct_rows": 8,
+      "total_rows": 8,
+      "wall_seconds": 0.06508445699910226,
+      "model_calls": 0,
+      "tokenizer_calls": 0
+    },
+    "ai": {
+      "correct_rows": 2,
+      "total_rows": 2,
+      "wall_seconds": 3.175943146999998,
+      "backend": "unchanged R84 pinned llama-cli; exact subprocess counts not instrumented"
+    }
+  },
+  "result": {
+    "sessions_passed": 3,
+    "total_sessions": 3,
+    "correct_rows": 18,
+    "requested_rows": 18,
+    "distinct_fixture_keys": 8,
+    "mode_override_refusals": 3,
+    "sqlite_bytes_unchanged": true,
+    "all_exit": 0
+  },
+  "provenance": {
+    "prior_r85_zip_sha256": "fb3d3377dc102003053b09871a97dbbd698243d3864bf3420e1a0c1503373638",
+    "prior_r84_zip_sha256": "dfedda79f27ad896f21e7d324b8c84cbf0f5b42afe88fcd4db2f255a2fec6e0c",
+    "prior_manifest_entries_verified": [
+      28,
+      18
+    ],
+    "unified_launcher_sha256": "d3bf4df52ba4a869bbe67ba4e14d8c53b83bfea215d4e15c8e944b52134a6ec0",
+    "unit_test_sha256": "a05909e903326222df8eea57d82413f776db7afe8a26d22561e4b6c85072bc23",
+    "runner_sha256": "9d246c8f2064192b092d1946a79d0695e38f775cb693a62b97c53e7fffc14c47",
+    "result_sha256": "707179ef2e35b3a25409e50d202db28ce932199c390180d93d03ff36c720bc0f",
+    "tests_log_sha256": "e99e9dcfb2cc454775d532dee5cf99ea85295938e649de72c869726bdde1dbef",
+    "zip_sha256": "eff75c3c4f18839e355f4a435e43876e52a0b5639790e33851c346f3afca338a",
+    "zip_bytes": 15735,
+    "manifest_verified": 24,
+    "source_commits": [
+      "9d97bfa8375425c58919633a344bc70ef9578198",
+      "b71d33aaca8ed41f0fe25401b91932f14bfbbdcb",
+      "32ef548cac3909daa976fd8cad153407144c7069",
+      "1e89c40be26f5c1000e122fe99443ed01b823c3a"
+    ]
+  },
+  "limitations": [
+    "Auto selects direct at host startup because the sole operation is exact lookup; no natural-language intent classifier, mixed-mode per-request routing, or reasoning engine. Explicit AI path only verifies restitution of deterministic context. No fallback after failure.",
+    "18 correct returned rows across three runs but only eight distinct fixture keys; direct and auto repeat the same eight keys. AI uses two ASCII keys, not a Unicode model success. Different scopes and one observation per mode; no comparative latency speedup claim.",
+    "R85 historical 116 tests not rerun in R86. New 16 tests plus three actual sessions. Integration runner and traces retained in archive. Existing resource, fixed as_of and trusted host limitations unchanged.",
+    "Official MCP client and notifications/cancelled not implemented or qualified. No original wheel changes, new Actions initiated, paid API or PyPI release."
+  ]
+}
