@@ -1,0 +1,89 @@
+{
+  "schema": "ctxvyr-r61-conditional-grammar-v1",
+  "date": "2026-12-05",
+  "scope": "Repeat exactly the six R56 development cases, with common conditional grammar; 18 actual local model calls; separate experiment, not additional distinct case-arm pairs",
+  "configuration": {
+    "base": "R56",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "prompt_byte_matches": 18,
+    "grammar_sha256": "a42e8311e662b6e1fd01c6d2e2e16d69e30b59dd2db4766b646b949b1ebca0ba",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "installed_sources_verified": 51,
+    "sqlite_bytes_unchanged": true
+  },
+  "provenance": {
+    "runner_sha256": "00237aff4fbe92ab900e0c138ded3c7aac7744065bea80a90739224c2b58cf46",
+    "receipts_sha256": "181338bb218b1a7f772c3b55ad800ca7a49c858c84246648ebfc5f762557ce53",
+    "stdout_sha256": "c8cef1acb08b140f74e460b374e0c987f56d291f5ef036b539323e20dd075e6f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local_evidence_zip_sha256": "ff48accccfb25d38797de7aa2268a97c0d0b91f8ae48e5cbd30b2a52a2f49d5e",
+    "local_evidence_zip_bytes": 73953
+  },
+  "results": {
+    "plain": {
+      "n": 6,
+      "correct_accepted": 1,
+      "incorrect_accepted": 5,
+      "malformed": 0,
+      "input_tokens": 1595,
+      "eval_runs": 113,
+      "wall_seconds": 13.619045,
+      "cpu_seconds": 26.150418,
+      "peak_child_rss_kib": 364712
+    },
+    "selected": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 836,
+      "eval_runs": 124,
+      "wall_seconds": 8.723642,
+      "cpu_seconds": 16.557763,
+      "peak_child_rss_kib": 356596
+    },
+    "resolved": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 700,
+      "eval_runs": 130,
+      "wall_seconds": 7.93251,
+      "cpu_seconds": 14.753474,
+      "peak_child_rss_kib": 356496
+    }
+  },
+  "comparison": {
+    "r56_correct_accepted": {
+      "plain": 0,
+      "selected": 4,
+      "resolved": 6
+    },
+    "r56_incorrect_accepted": {
+      "plain": 3,
+      "selected": 0,
+      "resolved": 0
+    },
+    "selected_recovered": [
+      "missing",
+      "isolation"
+    ],
+    "plain_r61_all_status": "unsupported",
+    "plain_r61_only_correct": "unauthorized"
+  },
+  "limitations": [
+    "Retest of known development failures, not holdout or additional unique cases. Do not pool R61 with R56-R60 baseline.",
+    "Grammar enforces status/value relationship but allows all statuses and both authorization booleans; string alphabet restricted to synthetic corpus. No output repair.",
+    "Plain arm accepts five semantically incorrect responses despite structural compliance. Selected arm receives SDK status; resolved arm receives exact deterministic context and verifies it. No general security claim.",
+    "Eval runs are not exact generated-token counts; no output retokenization performed for this lot. Timing excludes fixture creation and admission; fixed arm order.",
+    "No new Actions or paid API; original a7 and R19 unchanged."
+  ]
+}
