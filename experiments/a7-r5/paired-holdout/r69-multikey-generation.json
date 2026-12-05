@@ -1,0 +1,90 @@
+{
+  "schema": "ctxvyr-r69-multikey-generation-smoke-v1",
+  "date": "2026-12-05",
+  "scope": "One synthetic four-key case from R68 (4-0), three actual guarded local inference calls; separate multikey experiment",
+  "source": "30c64e32b43267c4203dec42573da6fc0ba419fa",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "model_sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+    "runtime": "llama.cpp b6500",
+    "runtime_zip_sha256": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+    "context_tokens": 2048,
+    "max_generated_tokens": 256,
+    "threads": 2,
+    "batch_threads": 2,
+    "seed": 42,
+    "temperature": 0,
+    "grammar_sha256": "d3ad6577db488767a055374d2851484c92ad7d827cd288e795d49fb135c09c08",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "verified_sources": 51,
+    "unchanged_sqlite_bytes": true,
+    "prompts_byte_identical_to_r68": 3
+  },
+  "results": {
+    "plain": {
+      "exit": 0,
+      "decision": "accept",
+      "correct": false,
+      "matching_rows": 1,
+      "total_rows": 4,
+      "input_eval_tokens": 957,
+      "eval_runs": 77,
+      "wall_seconds": 8.243817,
+      "child_cpu_seconds": 16.28,
+      "peak_child_rss_kib": 430280
+    },
+    "selected": {
+      "exit": 0,
+      "decision": "accept",
+      "correct": true,
+      "matching_rows": 4,
+      "total_rows": 4,
+      "input_eval_tokens": 322,
+      "eval_runs": 80,
+      "wall_seconds": 3.243277,
+      "child_cpu_seconds": 6.3,
+      "peak_child_rss_kib": 422608
+    },
+    "resolved": {
+      "exit": 0,
+      "decision": "accept",
+      "correct": true,
+      "matching_rows": 4,
+      "total_rows": 4,
+      "input_eval_tokens": 239,
+      "eval_runs": 79,
+      "wall_seconds": 2.626476,
+      "child_cpu_seconds": 5.05,
+      "peak_child_rss_kib": 417472,
+      "real_router_verification": true
+    }
+  },
+  "reductions_vs_plain_pct": {
+    "selected": {
+      "input_eval": 66.35318704284221,
+      "model_wall": 60.65806652428116
+    },
+    "resolved": {
+      "input_eval": 75.02612330198536,
+      "model_wall": 68.14004968814811
+    }
+  },
+  "evidence": {
+    "runner_sha256": "2c44695bc52398dcacc2bcb086d91ff2a3e00740b08c8d5424365990a4468422",
+    "receipts_sha256": "4c683963c998f2e69a75cace5cc7dd9f2d830cc2661aca32a4a15e2f57b2dfc2",
+    "result_sha256": "92d1e15cf4066612284da4c764dfa821c702da43541e457fce42d60662987633",
+    "stdout_sha256": "6b8ddf67e20a8d0b705ab07943859f98341f57cfa5974890161d02ef0a38620e",
+    "zip_sha256": "8eea463a161ecdf5880e709d786c17ebb99ffe113a4fe06047ff518d62ddb8e0",
+    "zip_bytes": 22296,
+    "manifest_verified": 22
+  },
+  "limitations": [
+    "One scenario only; four related rows are not independent trials. Model receives SDK status in selected and exact deterministic context in resolved. No general performance, reasoning, or security guarantee.",
+    "The four-row grammar is identical across arms and permits incorrect keys, statuses, values and authorization Boolean; conditional schema requires null for unavailable rows. No output repair.",
+    "Context expanded to 2048, output reserve 256; previous single-key series not pooled. Prompt evaluation counts differ by one from R68 standalone tokenization. Eval runs not exact generated-token accounting.",
+    "Wall times measure model subprocess only; exclude fixture creation, context selection, tokenization, verification and admission. Fixed order; no end-to-end speedup claim.",
+    "No new Actions or paid API; original wheels unchanged."
+  ]
+}
