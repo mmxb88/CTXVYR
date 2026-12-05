@@ -1,0 +1,49 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R15 clean installation and interoperability check from exact R12 archive",
+  "archive_sha256": "215a847c6fea68e45fb4d3360d7171782a3bb50cc42b7004aa924a9d93b29d96",
+  "manifest_verified": 9,
+  "guard_sha256": "65e0778a0c8e6d7084759ed21059a484c993f2bb5b3ead8985c1b6b943d784f2",
+  "python": "3.13.5",
+  "architecture": "x86_64",
+  "steps": [
+    {
+      "name": "venv",
+      "exit": 0,
+      "wall_seconds": 3.077,
+      "passed": true
+    },
+    {
+      "name": "install",
+      "exit": 0,
+      "wall_seconds": 0.863,
+      "passed": true
+    },
+    {
+      "name": "pip-check",
+      "exit": 0,
+      "wall_seconds": 0.678,
+      "passed": true
+    },
+    {
+      "name": "assembled-kit",
+      "exit": 0,
+      "wall_seconds": 0.693,
+      "passed": true
+    }
+  ],
+  "model_calls": 0,
+  "official_agent_qualified": false,
+  "original_archive_unchanged": true,
+  "protocol_checks": 13,
+  "databases_unchanged": true,
+  "published_a7_unchanged": true,
+  "passed": true,
+  "limitations": [
+    "One clean Linux installation of the assembled R12 archive; not a new general qualification of the individual components.",
+    "Independent Ruby reference client, not a commercial third-party AI agent.",
+    "Official MCP runtime admission remains blocked; no production or Windows/macOS qualification.",
+    "Elapsed times exclude download, extraction and host preparation; not a customer performance guarantee.",
+    "Candidate archive remains unpublished; no private evidence or customer data uploaded."
+  ]
+}
