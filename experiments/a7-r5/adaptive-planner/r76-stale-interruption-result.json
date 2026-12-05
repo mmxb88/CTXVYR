@@ -1,0 +1,110 @@
+{
+  "schema": "ctxvyr-r76-stale-and-interruption-v1",
+  "scope": "Two fault-injection executions of the six-key synthetic R75 fixture, using actual installed a7, R19, model and R75 atomic coordinator. Four model attempts, three completed outputs; no normal successful response in these fault scenarios.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "R19 0.1.0a1",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "context": 4096,
+    "threads": 2,
+    "batch_threads": 2,
+    "temperature": 0,
+    "seed": 42,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "initial_cpu_cap_seconds": 24,
+    "initial_wall_cap_seconds": 25,
+    "max_supervised_children": 6,
+    "group_sizes": [
+      2,
+      4
+    ],
+    "reserved_tokens": 841
+  },
+  "regression": {
+    "passed": 12,
+    "total": 12,
+    "seconds": 0.001
+  },
+  "stale": {
+    "child_calls": 6,
+    "deadline_seconds": 25,
+    "faults": [],
+    "full_verification": [
+      "rejected"
+    ],
+    "group_sizes": [
+      2,
+      4
+    ],
+    "groups_verified": 2,
+    "intentional_journal_updates": 1,
+    "mode": "stale",
+    "model_attempts": 2,
+    "model_outputs": 2,
+    "output": {
+      "action_authorized": false,
+      "reason": "full_verification",
+      "response": null,
+      "status": "unavailable"
+    },
+    "reserved_tokens": 841,
+    "sqlite_bytes_unchanged_after_last_intentional_write": true,
+    "supervised_cpu_seconds": 10.049195,
+    "supervised_wall_seconds": 5.3771465360005095,
+    "wall_seconds": 5.470097811999949
+  },
+  "timeout": {
+    "child_calls": 6,
+    "deadline_seconds": 2.737488644000223,
+    "faults": [
+      {
+        "child_calls": 6,
+        "error": "wall deadline expired",
+        "group": 1
+      }
+    ],
+    "full_verification": [],
+    "group_sizes": [
+      2,
+      4
+    ],
+    "groups_verified": 1,
+    "intentional_journal_updates": 0,
+    "mode": "timeout",
+    "model_attempts": 2,
+    "model_outputs": 1,
+    "output": {
+      "action_authorized": false,
+      "reason": "budget",
+      "response": null,
+      "status": "unavailable"
+    },
+    "reserved_tokens": 841,
+    "sqlite_bytes_unchanged_after_last_intentional_write": true,
+    "supervised_cpu_seconds": 4.846178000000002,
+    "supervised_wall_seconds": 2.7461695840001994,
+    "wall_seconds": 2.8399777579998045
+  },
+  "provenance": {
+    "r75_zip_sha256": "f82cb64643f498b65ac33fd472130465e0f942d47a5dd87b67cc69c7e641e928",
+    "r75_manifest_verified": 35,
+    "runner_sha256": "a0e99998874a21ce0726c7838d23e66b7c89b220075964ba01ed0d66cbd0c4a0",
+    "stale_result_sha256": "3324dbf51413f492f4e3151decf7b0aa2509e3d9d1a10c8e72acb031f03fb85d",
+    "timeout_result_sha256": "6f3b7efcbc21b5c772a3f05d5d7b262e8d33ffd34b839a3800ed7dcae9381969",
+    "stale_receipts_sha256": "e2298930e5041c0f0560394dc00d0b87afd91a4f258976a9651c414d3ab1d06c",
+    "timeout_receipts_sha256": "6c6727a0cf572509534c87ebd58681141808c8491dcc18cdeed318fe23af2591",
+    "timeout_fault_sha256": "9860c13266f5bf0a5d3d4fa3aea030fee1d1e3f7672a1a5913c2fa3d0e86cf3f",
+    "tests_log_sha256": "b83f7541b335a4fbb5ea0aa8697f41e95221a280af6737e457f65ce672049f17",
+    "zip_sha256": "4820e07cd081afba4c21be74778950a1c643bf71262fbce987ec0b65822ccf15",
+    "zip_bytes": 29521,
+    "manifest_verified": 38
+  },
+  "limitations": [
+    "Stale case uses one intentional sequential journal write after group one, not concurrent writer activity. The old full-scope handle rejects even though both groups passed separately; fresh lookup sees revised k00. SQLite bytes unchanged after intentional write.",
+    "Timeout fault is deliberately injected by shortening the existing wall cap to elapsed time plus 0.5 seconds after the first verified group. Actual second model child was launched and killed by existing supervisor, with no complete second response. Not an unmodified fixed-deadline workload.",
+    "Atomicity only at returned envelope of experimental trusted sequential coordinator. Raw internal diagnostics remain host-side; no API, streaming, concurrent or adversarial callback isolation qualification.",
+    "Same synthetic six-key fixture as R75. R74 sequential supervisor limits still apply, no kernel-enforced aggregate guarantee. Initial setup/admission excluded from supervised time.",
+    "No original engine changes, no new GitHub Actions, no paid API. SDK integration and tokenization optimization not performed in R76."
+  ]
+}
