@@ -1,0 +1,30 @@
+{
+  "schema": "ctxvyr-r53-local-deterministic-v1",
+  "date": "2026-12-05",
+  "scope": "Synthetic development corpus; real installed a7 and R19 router; not an AI inference benchmark",
+  "source_archives": {
+    "alpha_zip_sha256": "98fc3ed55fe201655910f456f542bbaa7af5c21f52a8ecff0f60bc6251698a6e",
+    "r19_zip_sha256": "6998727b1668549e765a110f6402b7b75cf7effce0b75950ee35124d05d3adfc",
+    "wheel_sha256": "0d42f0da3315a4cd34f684c08dfa1df6f36baabdf6ae7817c34c931d75296419",
+    "router_wheel_sha256": "3a1bbf6bbab5855e2daee955677362fc1ddc9f2e31b10ec7a12e878fda97c149"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "install": "fresh venv, pip --no-index --no-deps; pip check passed",
+    "engine_sources_equal_to_wheel": 47,
+    "router_sources_equal_to_wheel": 4,
+    "network": "seccomp socket and network syscall denials; AF_INET, AF_INET6, AF_UNIX socket creation probes denied",
+    "limits": {"cpu_seconds": 30, "address_space_mib": 512, "file_size_mib": 32, "open_files": 128, "wall_timeout_seconds": 45},
+    "journal_database_bytes_unchanged": true
+  },
+  "provenance": {
+    "corpus_git_blob": "0a9f6b7ecaf0deebf3b5111e23253f10c6047543",
+    "corpus_sha256": "f4f570bbbcfa43d0196ba8c7eba19138ae871669bf77d2e7da66448f661a05bb",
+    "local_fixture_adapter_sha256": "cdb6700430f0b6a15060d8cb67499ffed0085ed8d81b0f19334b0ed48d4b6aba",
+    "local_runner_sha256": "bf85dd0da101357bb7f2d90f0c4e1c9cf70b9fe157e578fd604aaf4a80d178ea",
+    "raw_stdout_sha256": "40697079164abe7a987e8ea28017a78eb118295161ed61fbe08fc6c87f81b7f6",
+    "note": "Corpus matches published blob. Local fixture adapter uses R50 functions without test class. Local R53 runner uses installed ctxvyr_router from R19 and is not byte-identical to R51 integration.py."
+  },
+  "result": {"counts": {"conflicting": 50, "expired": 50, "isolation": 50, "missing": 50, "unauthorized": 50, "valid": 50}, "cpu_seconds": 0.789592, "engine_lookup_passed": 250, "error": null, "host_refusal_passed": 50, "model_calls": 0, "network_socket_probes": 3, "passed": 300, "peak_rss_kib": 21280, "status": "completed", "verified_engine_sources": 47, "verified_router_sources": 4, "wall_seconds": 1.510466},
+  "limitations": ["No inference, no token savings measured, no production or general security qualification.", "Wall and memory metrics are for this single local execution, not a comparative benchmark.", "Host refuses unauthorized actions without an engine lookup.", "Database byte comparison covers sqlite3 files, not a complete OS isolation attestation.", "R19 and a7 original archives unchanged; no GitHub Actions or paid calls."]
+}
