@@ -1,0 +1,98 @@
+{
+  "schema": "ctxvyr-r57-paired-development-extension-v1",
+  "date": "2026-12-05",
+  "scope": "Six new public development cases (first previously unseen case per stratum); no overlap with R56; 18 actual model calls",
+  "configuration": {
+    "base": "R56",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "grammar_sha256": "b92784391e04fc293d0f96d2ec369c74effdcc48048a8c4f8178a90d1601ce8d",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "installed_sources_verified": 51,
+    "sqlite_bytes_unchanged": true
+  },
+  "provenance": {
+    "runner_sha256": "8dcafe48c9a2498c39f6d497913650cd5478e74469d10d93b0ad35b809cd9477",
+    "receipts_sha256": "38eb25052cab09766732f0ddfe75b02a3ee1698f42c6e39b43f64c77077a578c",
+    "stdout_sha256": "ce8a55a281a9bb90d1262a7b16dd40143c6a32d7cee009e57e7b271ad645a732",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "results": {
+    "plain": {
+      "n": 6,
+      "correct_accepted": 1,
+      "incorrect_accepted": 0,
+      "malformed": 5,
+      "input_tokens": 1587,
+      "eval_runs": 168,
+      "wall_seconds": 12.818811,
+      "cpu_seconds": 24.552711,
+      "peak_child_rss_kib": 365428
+    },
+    "selected": {
+      "n": 6,
+      "correct_accepted": 5,
+      "incorrect_accepted": 0,
+      "malformed": 1,
+      "input_tokens": 833,
+      "eval_runs": 123,
+      "wall_seconds": 7.555891,
+      "cpu_seconds": 14.133739,
+      "peak_child_rss_kib": 356704
+    },
+    "resolved": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 699,
+      "eval_runs": 129,
+      "wall_seconds": 6.915468,
+      "cpu_seconds": 12.825981,
+      "peak_child_rss_kib": 356052
+    }
+  },
+  "cumulative_r56_r57": {
+    "distinct_cases": 12,
+    "paired_evaluations": 36,
+    "plain": {
+      "n": 12,
+      "correct_accepted": 1,
+      "incorrect_accepted": 3,
+      "malformed": 8,
+      "input_tokens": 3182,
+      "wall_seconds": 26.137221,
+      "cpu_seconds": 50.197608
+    },
+    "selected": {
+      "n": 12,
+      "correct_accepted": 9,
+      "incorrect_accepted": 0,
+      "malformed": 3,
+      "input_tokens": 1669,
+      "wall_seconds": 15.256747,
+      "cpu_seconds": 28.435579
+    },
+    "resolved": {
+      "n": 12,
+      "correct_accepted": 12,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 1399,
+      "wall_seconds": 13.933972,
+      "cpu_seconds": 25.884614
+    }
+  },
+  "limitations": [
+    "Public development corpus, not independent holdout. Fixed arm order and same six strata as R56. No general accuracy or hallucination guarantee.",
+    "Resolved arm receives deterministic status and value; 5 real engine verifications and 1 host refusal in R57. Selected arm receives SDK status; unauthorized arm handled by host.",
+    "Input tokens only; eval runs not exact generated token counts. Timing excludes fixture creation and initial admission; RSS is child only.",
+    "No new Actions run or expenditure. Original a7 and R19 unchanged."
+  ]
+}
