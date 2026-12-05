@@ -1,0 +1,95 @@
+{
+  "schema": "ctxvyr-r105-installed-million-and-interruption-v1",
+  "scope": "Unchanged installed R104 companion wheel, synthetic 1,000,032-event fixture, one completed official SDK session, five independent process-interruption experiments on small disposable fixtures.",
+  "configuration": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "server_wheels": 6,
+    "client_wheels": 29,
+    "server_sources_matched": 75,
+    "client_sources_matched": 691,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "resource_caps_unchanged": true
+  },
+  "fixture": {
+    "events": 1000032,
+    "segments": 32,
+    "creation_seconds": 29.375047268000003,
+    "seal_seconds": 18.36437452100006,
+    "storage_mib": 578.65234375,
+    "max_segment_bytes": 19222528,
+    "manifest_pin": "07663f956f81118f979ccaefb736d06ea0cd8b7cb433ea0c5ba63b09e1d79fab"
+  },
+  "official": {
+    "requests": 9,
+    "exact_rows": 84,
+    "invalid_argument_refusals": 2,
+    "initialization_seconds": 19.460572345999935,
+    "median_ms_by_keys": {
+      "4": 380.70883599993977,
+      "8": 388.7717820000489,
+      "16": 428.0336540000462
+    },
+    "max_ms": 430.08916799999497,
+    "reaped_child_maxrss_kib": 49256,
+    "wall_seconds": 23.036570231999917,
+    "sqlite_and_manifest_unchanged": 33,
+    "model_calls": 0
+  },
+  "tests": {
+    "selected_inherited": 39,
+    "passed": 39,
+    "seconds": 0.423,
+    "discovery_executions_including_duplicates": 96,
+    "discovery_passed": 96,
+    "interruption_cases": 5,
+    "interruption_passed": 5,
+    "child_exit_codes": [
+      -9,
+      -9,
+      -9,
+      -9,
+      -9
+    ],
+    "manifest_visible_after_kill": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "orphan_temp_files": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "recovery_rows": 10,
+    "all_exact": true,
+    "power_loss_tested": false,
+    "pip_check": "No broken requirements found."
+  },
+  "provenance": {
+    "prior_r104_commit": "fd6f59e7c65c1fcea3a58558ade2268089e68bc2",
+    "r104_kit_sha256": "a00b7c81473c558860179b68f177bd3b33154399e3e83943d2e7f20e3579c80e",
+    "r104_evidence_sha256": "730d8ebc4d5b6e4df84c7b894dad48f1612c4e16ea816895ff09727bc645e382",
+    "r101_archive_sha256": "afc3037b3dec555ff827dbed14e29f391926174a66f3a4f324173e09dbae3aac",
+    "archive_sha256": "d709f2d17ed57d952a1a68edb82f30d1f264bb0675c3dae73762690b4091afba",
+    "archive_bytes": 17603,
+    "manifest_entries": 31,
+    "official_result_sha256": "0f640a48d8a8a629c9db2a780b40f2cc844b949b7372f31368f9f3ee71421f67",
+    "interruption_result_sha256": "026c338675ad88d7dffef8fc44aee3323c75d2915650d12dcda58be74d4717cb",
+    "source_commits": [
+      "d39b5c3773b5199e8b1397aec30d8ea668f8433d",
+      "a2750b307328287c0c00705f18a7ff1be39db6d5",
+      "c5c179a8f29374b4279ef78fff7faf6b1a48b533"
+    ]
+  },
+  "limitations": [
+    "First combined sealing and MCP command timed out; only complete standalone run counted. Latency higher than R103 on a different synthetic fixture and environment conditions; no new latency improvement. 84 repeated retrieval rows, not unique facts.",
+    "Five process-kill tests on small fixtures with injected hooks at real filesystem operations. Not power loss, cross-file atomicity, concurrent writer, or ABA protection. Three orphan temporary files remain after kill before cleanup; harness removes disposable test directories. No automatic orphan cleanup added.",
+    "39 targeted regression cases; discovery 96 includes inherited duplicates. Full historical suite not rerun. No new wheel, paid API, GitHub Actions initiated, PyPI or public distribution release."
+  ]
+}
