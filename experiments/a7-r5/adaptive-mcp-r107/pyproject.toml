@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=82"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctxvyr-segmented-mcp"
+version = "0.1.0a2"
+description = "Experimental frozen segmented constraint snapshots for CTXVYR"
+requires-python = ">=3.13,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["ctxvyr==0.1.0a7", "ctxvyr-router==0.1.0a1", "ctxvyr-adaptive-sdk==0.1.0a1", "ctxvyr-adaptive-mcp==0.1.0a1", "ctxvyr-local-mcp==0.1.0a1"]
+
+[project.scripts]
+ctxvyr-segmented-mcp = "ctxvyr_segmented_mcp.segmented_mcp:main"
+ctxvyr-segmented-seal = "ctxvyr_segmented_mcp.seal_snapshot:main"
+
+ctxvyr-segmented-recover = "ctxvyr_segmented_mcp.recovery:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
