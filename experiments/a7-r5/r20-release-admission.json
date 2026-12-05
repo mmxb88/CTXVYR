@@ -1,0 +1,53 @@
+{
+  "schema": "ctxvyr-experimental-summary-v1",
+  "experiment": "R20 clean installation and official SDK interoperability from exact R19 distribution",
+  "archive_sha256": "6998727b1668549e765a110f6402b7b75cf7effce0b75950ee35124d05d3adfc",
+  "binary_sha256": "513ec150383a6f13341a9c4ffc386cba87269e48a61662afe0458dde26edcf3e",
+  "guard_sha256": "65e0778a0c8e6d7084759ed21059a484c993f2bb5b3ead8985c1b6b943d784f2",
+  "manifest_verified": 11,
+  "python": "3.13.5",
+  "architecture": "x86_64",
+  "steps": [
+    {
+      "name": "venv",
+      "exit": 0,
+      "wall_seconds": 3.238,
+      "passed": true
+    },
+    {
+      "name": "install",
+      "exit": 0,
+      "wall_seconds": 0.921,
+      "passed": true
+    },
+    {
+      "name": "pip-check",
+      "exit": 0,
+      "wall_seconds": 0.818,
+      "passed": true
+    },
+    {
+      "name": "assembled-kit",
+      "exit": 0,
+      "wall_seconds": 0.705,
+      "passed": true
+    }
+  ],
+  "model_calls": 0,
+  "official_agent_qualified": false,
+  "original_archive_unchanged": true,
+  "protocol_checks": 5,
+  "databases_unchanged": true,
+  "runtime_sources_verified": 51,
+  "generated_config_consumed_without_argument_rewrite": true,
+  "published_a7_unchanged": true,
+  "passed": true,
+  "release_status": "TECHNICALLY_VALIDATED_WITHIN_TESTED_SCOPE_PENDING_PUBLIC_PILOT_APPROVAL",
+  "limitations": [
+    "One clean Linux x86-64 Python 3.13.5 installation of the exact R19 kit, using an independent reference client built with the official Go MCP SDK.",
+    "No VS Code, Copilot, actual third-party AI agent, Windows/macOS or production qualification.",
+    "Archive remains unpublished; embedded documentation describes earlier R19 evidence and is superseded on clean-install status by this receipt.",
+    "No payment, customer recruitment or live site change performed.",
+    "Times exclude transfer, archive extraction and host preparation. Not a customer performance guarantee."
+  ]
+}
