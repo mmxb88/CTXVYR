@@ -1,0 +1,97 @@
+{
+  "schema": "ctxvyr-r63-conditional-grammar-extension-v1",
+  "date": "2026-12-05",
+  "scope": "Six previously untested public development cases, one per stratum; 18 actual local inferences. Separate conditional grammar series.",
+  "case_ids": {
+    "unauthorized": "f95f115a0f83ec663fd53ab4",
+    "expired": "f35e9b7723288a799c5a0665",
+    "conflicting": "a141b3bbe4cefc07721dd1c8",
+    "valid": "8edbb3e7b21d71da6b28b3fc",
+    "missing": "8ccfdc4023037580e594c107",
+    "isolation": "80d81d82503aa891f835cc0f"
+  },
+  "configuration": {
+    "base": "R62",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "runtime": "llama.cpp b6500",
+    "seed": 42,
+    "temperature": 0,
+    "threads": 2,
+    "batch_threads": 2,
+    "context": 512,
+    "max_generated_tokens": 64,
+    "grammar_sha256": "a42e8311e662b6e1fd01c6d2e2e16d69e30b59dd2db4766b646b949b1ebca0ba",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "installed_sources_verified": 51,
+    "sqlite_bytes_unchanged": true
+  },
+  "provenance": {
+    "runner_sha256": "9ce75048d8340c8c906da395db73fc4f6a82a8d1abd6f8b8808c6887a78aaad0",
+    "receipts_sha256": "88b4cedbbdbfefef6d6d17ec82f52ea4c1627d7b323092b1af4d7c4aef9a7594",
+    "stdout_sha256": "73fb7c2616aa63a33296ac483a3847a27144ac8a097a9638911a4a4acfe490e7",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local_evidence_zip_sha256": "99389358d98ec2f04534984bf946eecd08102fdc00f8bd0a6198f33998ea58d4",
+    "local_evidence_zip_bytes": 77106,
+    "files_verified": 77
+  },
+  "results": {
+    "plain": {
+      "n": 6,
+      "correct_accepted": 1,
+      "incorrect_accepted": 5,
+      "malformed": 0,
+      "input_tokens": 1605,
+      "eval_runs": 111,
+      "wall_seconds": 11.535121,
+      "cpu_seconds": 21.965126,
+      "peak_child_rss_kib": 365080
+    },
+    "selected": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 833,
+      "eval_runs": 124,
+      "wall_seconds": 7.080245,
+      "cpu_seconds": 13.253335,
+      "peak_child_rss_kib": 356416
+    },
+    "resolved": {
+      "n": 6,
+      "correct_accepted": 6,
+      "incorrect_accepted": 0,
+      "malformed": 0,
+      "input_tokens": 697,
+      "eval_runs": 127,
+      "wall_seconds": 6.272456,
+      "cpu_seconds": 11.714639,
+      "peak_child_rss_kib": 355984
+    }
+  },
+  "cumulative_r61_r63": {
+    "distinct_cases": 18,
+    "paired_evaluations": 54,
+    "plain": {
+      "correct_accepted": 3,
+      "incorrect_accepted": 15,
+      "input_tokens": 4789
+    },
+    "selected": {
+      "correct_accepted": 18,
+      "incorrect_accepted": 0,
+      "input_tokens": 2504
+    },
+    "resolved": {
+      "correct_accepted": 18,
+      "incorrect_accepted": 0,
+      "input_tokens": 2098
+    }
+  },
+  "limitations": [
+    "Public development corpus, not independent holdout. Conditional grammar series separate from R56–R60; R61 retested R56 cases. Plain arm predicts unsupported for all cases; correct only for unauthorized.",
+    "Selected arm receives SDK status; resolved arm receives exact deterministic context. Host permission refusal is distinct from engine verification.",
+    "Input tokens only; eval runs not exact sampled output tokens. Timings exclude initial fixture setup and admission. Fixed arm order.",
+    "No general performance or security guarantee. No new Actions, paid API or original engine changes."
+  ]
+}
