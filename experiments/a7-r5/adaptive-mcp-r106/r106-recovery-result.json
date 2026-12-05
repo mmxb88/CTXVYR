@@ -1,0 +1,68 @@
+{
+  "schema": "ctxvyr-r106-offline-recovery-v1",
+  "scope": "Standalone explicit offline cleanup of exact redundant manifest copies after publication or successful reseal. Unchanged installed R104 companion, trusted quiescent synthetic directories only.",
+  "tests": {
+    "new": {
+      "passed": 13,
+      "total": 13,
+      "seconds": 0.191
+    },
+    "inherited": {
+      "passed": 39,
+      "total": 39,
+      "seconds": 0.458
+    },
+    "interruptions": {
+      "passed": 5,
+      "total": 5,
+      "child_exit_codes": [
+        -9,
+        -9,
+        -9,
+        -9,
+        -9
+      ],
+      "orphan_counts": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "removed_counts": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "exact_recovery_rows": 10,
+      "sqlite_and_target_unchanged": true
+    }
+  },
+  "integrity": {
+    "wheels_verified": 6,
+    "installed_sources_matched": 75,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "prior_kit_sha256": "a00b7c81473c558860179b68f177bd3b33154399e3e83943d2e7f20e3579c80e",
+    "prior_r105_archive_sha256": "d709f2d17ed57d952a1a68edb82f30d1f264bb0675c3dae73762690b4091afba"
+  },
+  "provenance": {
+    "archive_sha256": "56faea25ed8d0f2a8fc50c3b33044ceb5000ad291bc7c1c579a43cabad861d52",
+    "archive_bytes": 9734,
+    "manifest_entries": 11,
+    "recovery_sha256": "8ec3479d6f7aefc7ae39feb514127875e0ae0d661397d961182ef0d386b87ed6",
+    "tests_sha256": "697cb89b99dd71650593a4ed7e224f002c41f46012cedad7123219636131bc63",
+    "interruption_sha256": "0f7baf35941cd1018cdebc3209c1fd39fe3005b45289cdae58a2a3d05713b023",
+    "interruption_result_sha256": "90b31314e9d90bb165da7c83b63cec8755b5a435c1749e0893f10b23e04cc3ba",
+    "source_commits": [
+      "905ead9e87051f6e458bdf83a61af05bc91c0197",
+      "1c2bc1fb3f499a3cbc6a91586179cde2735c59a6",
+      "492cc06881996f9f1c465789799c6dceeab09bde"
+    ]
+  },
+  "limitations": [
+    "Offline confirmation is an operator assertion, not a lock or proof of exclusive access. Trusted path and quiescent directory required; not resistant to concurrent malicious replacement or ABA. No automatic cleanup, no deletion of partial/unmatched files, no action if published manifest absent. A directory fsync error after unlink can mean removal occurred without durability confirmation.",
+    "Small synthetic fixtures, actual process SIGKILL, not electrical power loss. No cross-database transaction, new million-event benchmark, latency gain, fresh official MCP replay, new wheel or full historical regression rerun. No real user data touched, no new Actions initiated, paid service, PyPI or public distribution release."
+  ]
+}
