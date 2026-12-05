@@ -1,0 +1,77 @@
+{
+  "schema": "ctxvyr-r89-bounded-publication-v1",
+  "scope": "Experimental Linux stdio transport R88 hardened for bounded response writes and session-cap exhaustion; 25 prior transport tests and 8 new boundary tests, actual model cancellation/recovery replay.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "adaptive_mcp": "0.1.0a1",
+    "protocol": "2025-06-18 subset",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "request_bytes": 8192,
+    "response_bytes": 8192,
+    "session_messages": 32,
+    "write_timeout_seconds": 1,
+    "cpu_cap_seconds": 24,
+    "wall_cap_seconds": 25
+  },
+  "regressions": {
+    "first_run": {
+      "passed": 31,
+      "total": 32,
+      "seconds": 1.743,
+      "failure": "test_completed_cancellation_ignored sent the cancellation before confirming delivery of the first response"
+    },
+    "final_run": {
+      "passed": 33,
+      "total": 33,
+      "seconds": 1.934,
+      "prior": 25,
+      "new": 8
+    }
+  },
+  "integration": {
+    "verified_installed_sources": 61,
+    "active_model_pids": [
+      11478
+    ],
+    "wrong_type_ignored": true,
+    "cancelled_request_id": 2,
+    "cancelled_reply_absent": true,
+    "queued_cancelled_request_id": 3,
+    "queued_reply_absent": true,
+    "model_processes_gone": true,
+    "seconds_to_ping_reply": 0.03635107199988852,
+    "post_cancel_request_id": 4,
+    "post_cancel_correct_rows": 2,
+    "session_exit": 0,
+    "sqlite_bytes_unchanged": true,
+    "wall_seconds": 3.0368209469997964
+  },
+  "provenance": {
+    "prior_r88_archive_sha256": "288fb8bbeb99d057ffd100ad6afc68b0e58e4c3babd03674e4ef5972b6cde0a9",
+    "protocol_cancel_sha256": "27e92d1d2134acfc75496cc6d86b671e19fd2a12bde9f32474db704b66815c28",
+    "test_r89_sha256": "6392612e82ec5eee68ccd5e55df45c13abeded82e799cbd5b53d6ce3d26a2f54",
+    "tests_log_sha256": "a9be38db18624376f09557fe58ef54910261d3e9d8c5e4fa49b3f9d2ad484958",
+    "first_tests_log_sha256": "47618c52500465b3d4e2441810609567bc0661651ae40445359c74665cb0d39d",
+    "result_sha256": "809eec26587b4832ee83dbfe10c69ba751999be383ab8f16d0631d84a9cd5b31",
+    "archive_sha256": "edac07c3fc26b66958a653069c3b778f6f351f7654a4926949d9135698f4964a",
+    "archive_bytes": 18605,
+    "manifest_files_verified": 16,
+    "source_commits": [
+      "ec469ba49a61ab1b2cc8efbb941fda3dfd09c9a5",
+      "0839ff877085974bd638611fdd6e5d9b6d67113b",
+      "df43de575c6e030700bffe124975cdf203622b5d",
+      "b4fde54ecbc13af85cfc84ad6e1608f1b9f18647",
+      "121aa783c09db99f525cee63ab7681d1d50acd9c",
+      "72d7d564fd798762d171939e62a5d7d16d59a6ac",
+      "ddeeac081187fe0756b186cd15ba76c28b40090c"
+    ]
+  },
+  "limitations": [
+    "Cancellation is checked until first successful write, with a remaining race between check and write; cannot retract bytes already transmitted. Partial-frame timeout test observes an incomplete 4096-byte prefix, not atomic physical transport. Session must close; clients must discard incomplete frames. Default write deadline is 1 second; timeout unit tests intentionally shorten to 0.1 seconds. No hard realtime guarantee.",
+    "Fail-closed policy refuses an active response on reaching session cap, even if last admitted request is legitimate. No notification beyond cap is processed. Sequential single-active-request model retained.",
+    "First test failure preserved, corrected by waiting for actual first response; final run also adds partial-frame test and corrects distinction between peer closure and cancellation in send path. 132 historical tests not rerun in R89. Raw client integration only; official MCP module absent in inspected R88 venv. No official client qualification, new wheel or refreshed kit in R89.",
+    "No new GitHub Actions initiated, paid API, PyPI publication or original wheel changes."
+  ]
+}
