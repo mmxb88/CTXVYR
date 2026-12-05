@@ -1,0 +1,71 @@
+# Public infrastructure inspection only. No candidate, SDK, private data or qualification.
+name: CTXVYR - Native runner preflight
+'on':
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Native platform to inspect
+        type: choice
+        required: true
+        options:
+          - windows-x64
+          - macos-arm64
+permissions: {}
+concurrency:
+  group: ctxvyr-native-preflight
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ${{ inputs.target == 'windows-x64' && 'windows-2025' || 'macos-15' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+          architecture: ${{ inputs.target == 'windows-x64' && 'x64' || 'arm64' }}
+      - name: Inspect native runtime and available guard mechanisms
+        shell: python {0}
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          import ctypes, json, os, platform, shutil, sqlite3, sys
+          from pathlib import Path
+          target = os.environ['TARGET']
+          machine = platform.machine().lower()
+          native = ((target == 'windows-x64' and sys.platform == 'win32' and machine in ('amd64', 'x86_64')) or
+                    (target == 'macos-arm64' and sys.platform == 'darwin' and machine == 'arm64'))
+          info = {
+              'status': 'PREFLIGHT_ONLY_NOT_ADMITTED',
+              'target': target, 'native_platform_match': native,
+              'os': platform.system(), 'os_release': platform.release(),
+              'python': platform.python_version(), 'sqlite': sqlite3.sqlite_version,
+              'architecture': machine, 'logical_cpus': os.cpu_count(),
+              'candidate_executed': False, 'sdk_installed': False,
+              'network_isolation_verified': False,
+              'resource_limits_verified': False,
+              'exclusive_slot_verified': False,
+              'qualification_pass': False
+          }
+          if sys.platform == 'win32':
+              kernel = ctypes.windll.kernel32
+              info['job_object_api_available'] = all(hasattr(kernel, x) for x in
+                  ('CreateJobObjectW', 'SetInformationJobObject', 'AssignProcessToJobObject'))
+              info['firewall_cli_available'] = shutil.which('netsh') is not None
+          elif sys.platform == 'darwin':
+              import resource
+              info['resource_limit_api_available'] = hasattr(resource, 'setrlimit')
+              info['sandbox_exec_present'] = Path('/usr/bin/sandbox-exec').is_file()
+          p = Path(os.environ['RUNNER_TEMP']) / 'native-preflight.json'
+          p.write_text(json.dumps(info, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+          print(json.dumps(info, sort_keys=True))
+          if not native or sys.version_info[:3] != (3,12,10):
+              raise SystemExit('Native runtime mismatch')
+      - name: Export public infrastructure facts only
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ctxvyr-native-preflight-${{ inputs.target }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/native-preflight.json
+          if-no-files-found: error
+          retention-days: 1
