@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctxvyr-local-mcp"
+version = "0.1.0a1"
+description = "Experimental local Linux CTXVYR MCP launcher with bounded cancellation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["ctxvyr==0.1.0a7", "ctxvyr-router==0.1.0a1", "ctxvyr-adaptive-sdk==0.1.0a1", "ctxvyr-adaptive-mcp==0.1.0a1"]
+classifiers = ["Development Status :: 3 - Alpha", "Operating System :: POSIX :: Linux"]
+
+[project.scripts]
+ctxvyr-local-mcp = "ctxvyr_local_mcp.unified_launcher:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
