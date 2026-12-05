@@ -1,0 +1,75 @@
+{
+  "schema": "ctxvyr-r83-configurable-launcher-v1",
+  "scope": "Trusted Linux local stdio launcher and offline Python installation kit. Four prior wheels copied unchanged and installed into a new venv under original guard. One new synthetic six-key integration scenario and config checks, plus existing cumulative regressions.",
+  "configuration": {
+    "engine": "0.1.0a7",
+    "router": "0.1.0a1",
+    "adaptive_sdk": "0.1.0a1",
+    "adaptive_mcp": "0.1.0a1",
+    "protocol": "2025-06-18 subset",
+    "model": "SmolLM2-360M-Instruct-Q4_K_M",
+    "model_sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+    "runtime": "llama.cpp b6500",
+    "runtime_archive_sha256": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "max_model_calls": 2,
+    "max_group": 4,
+    "context": 4096,
+    "token_reservation_cap": 1100,
+    "cpu_cap_per_request": 24,
+    "wall_cap_per_request": 25,
+    "max_supervised_children": 8
+  },
+  "regressions": {
+    "distinct_tests": 100,
+    "first_pass": 99,
+    "first_pass_errors": 1,
+    "first_pass_seconds": 10.151,
+    "fixture_recovery_passed": 1,
+    "final_distinct_passed": 100,
+    "new_launcher_tests": 11,
+    "failed_initial_test": "test_historical: missing copied R70 receipt fixture",
+    "repeat_policy": "Only the missing-fixture test repeated after copying original fixture; successful integration not rerun."
+  },
+  "installation": {
+    "wheel_count": 4,
+    "installed_python_sources_verified": 61,
+    "pip_check": "No broken requirements found."
+  },
+  "integration": {
+    "correct_rows": 6,
+    "foreign_project_rejected": true,
+    "sqlite_bytes_unchanged": true,
+    "exit": 0,
+    "reply_count": 4,
+    "model_backend": "pinned llama-cli",
+    "protocol": "2025-06-18"
+  },
+  "provenance": {
+    "r82_archive_sha256": "43b440cfb1db29d53baf1df150de93b8e3651834be471acc9d2bfe5173aed8d4",
+    "launcher_commit": "c748f195bc71877de6afb7e89a3d88ae22991329",
+    "config_commit": "8d6bcbd63eb5ce2846286a7acf9ba5d2fbc57d60",
+    "launcher_sha256": "e94de02649827c0af45c99d75d5d4e2cd8c8299f5770a93fe6d4539d5e06bbdf",
+    "test_launcher_sha256": "a49a9fcf8b82eea01e8ce28316b0f2f710baaec721fb6884dd5ed652e564c5c8",
+    "first_tests_log_sha256": "be9a8681e9685985fe195bafc969accfa1b71468e9efebc27f7d52276c923145",
+    "fixture_recovery_log_sha256": "4295311923a39c9933b2e92ffbc040bfd877e146d78a140ec1897c0346e7a975",
+    "integration_sha256": "06e4c1f69dfa874b8cbfa2f258028f0005867523532642f9e717ccf9c1b5b614",
+    "verification_sha256": "972c4c2b1490c7d376ab925e2dc8e473963ff674e00d6309551afd5d5116103b",
+    "installation_kit": {
+      "sha256": "59c386fc1509358c2235538a9075a577ebcedecb4a6ee28e8aee659f6cf07941",
+      "bytes": 98402,
+      "entries": 10
+    },
+    "evidence": {
+      "sha256": "f5878207d5d9dc531042cf861b2d93ff074ab744bcf2cbaf347af790713966d7",
+      "bytes": 115531,
+      "entries": 31
+    }
+  },
+  "limitations": [
+    "Official MCP SDK absent in both inspected environments; no official client or explicit cancellation notification qualification. Raw stdio client only.",
+    "Kit includes Python wheels, launcher, instructions, example configuration and original test guard; model, runtime and existing journal data must be supplied separately. Plain launcher does not itself enforce seccomp; original guard requires libseccomp and hardcodes test HOME. Trusted immutable runtime/config and host required. No hard aggregate resource guarantee.",
+    "Fixed host as_of, not live freshness. Grammar only supports ASCII letters/digits/underscore/hyphen in strings; two calls with group cap four may refuse more than eight keys. No general accuracy claim or qualification outside Linux CPython 3.13.5. Temporary prompts removed during normal cleanup; no secure erasure claim.",
+    "New launcher integration verifies final response and SQLite integrity; no new latency or interruption measurement. Test sources and docs available in local evidence, launcher and example config published. No new original wheel, GitHub Actions initiated, paid API, PyPI or public release."
+  ]
+}
