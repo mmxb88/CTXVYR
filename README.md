@@ -1,8 +1,16 @@
-# AI Context Optimizer
+# CTXVYR (formerly AI Context Optimizer)
+
+Local-first context continuity and cognitive integrity engine for AI agents. Moteur local de continuité et d'intégrité du contexte pour agents IA.
+
+**Official public documentation, downloads and project status / Documentation, téléchargements et état du projet :** https://github.com/mmxb88/CTXVYR-public
+
+**Latest experimental development / Derniers travaux expérimentaux :** [R192 consolidated Linux preview status](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-preview.md). The R192 full archive upload is pending. The publicly available PyPI alpha and standalone Linux pilots are separate distributions. Development source synchronization is partial; not a production certification.
+
+## Original project scope / Périmètre initial
 
 Moteur local de continuité pour agents IA : conserver l’objectif et les contraintes, séparer faits et hypothèses, et reprendre au dernier état validé. Le moteur complète le modèle; il ne prétend ni remplacer son jugement ni éliminer les hallucinations.
 
-**État : cadrage initial.** Aucun prototype ou gain n’est validé. Le développement commence avec Python et SQLite, hors réseau, sur des données synthétiques et sans dépendance à un fournisseur de modèles.
+**Cadrage initial historique (ne décrit pas l'état actuel).** Le projet a commencé avec Python et SQLite, hors réseau, sur des données synthétiques et sans dépendance à un fournisseur de modèles.
 
 ## Premier lot : V0.1, journal de mémoire
 
