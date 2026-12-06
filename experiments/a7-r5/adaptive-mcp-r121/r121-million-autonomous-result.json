@@ -1,0 +1,99 @@
+{
+  "schema": "ctxvyr-r121-million-autonomous-v1",
+  "scope": "R120 autonomous audit prototype unchanged; exact checkpoint replay on copy of interrupted disposable synthetic fixture under original guard.",
+  "recovery": {
+    "segments": 32,
+    "complete_before": 31,
+    "last_segment_before": 2048,
+    "last_segment_after": 31237,
+    "events_added": 29189,
+    "ranges": [
+      [
+        0,
+        8
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        16,
+        24
+      ],
+      [
+        24,
+        32
+      ]
+    ],
+    "seconds": [
+      3.187988199,
+      2.895995268,
+      2.891412759,
+      3.679163237
+    ],
+    "seal_seconds": 12.68456968,
+    "original_preserved": true
+  },
+  "fixture": {
+    "events": 1000032,
+    "leaves": 1000000,
+    "segments": 32,
+    "source_pin": "07663f956f81118f979ccaefb736d06ea0cd8b7cb433ea0c5ba63b09e1d79fab",
+    "projection_pin": "168b38d7db363ded4f5683c127a26b68723f46fb722c40209f46af2c65215350",
+    "audit_pin": "b95602903bf17182d20a51cf699bebc9696d311f3e7c09e5a418eeeb708d88ef",
+    "build_seconds": 21.078829797,
+    "maxrss_kib": 35456,
+    "index_bytes": 137538839,
+    "pins_match_prior_r109_r115": true
+  },
+  "tests": {
+    "passed": 100,
+    "total": 100,
+    "seconds": 7.43,
+    "new": 0
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "sessions": 4,
+    "requests": 24,
+    "exact_rows": 224,
+    "invalid_refusals": 4,
+    "expired_refusals": 4,
+    "audits": 2,
+    "idle_renewal": true,
+    "audit_interval_seconds": 3,
+    "initialization_seconds": 0.153519612,
+    "median_ms": 4.6876885,
+    "max_ms": 8.139472,
+    "model_calls": 0
+  },
+  "integrity": {
+    "index_files": 65,
+    "source_files": 33,
+    "independent_original_audit": true,
+    "server_wheels": 6,
+    "server_sources": 79,
+    "client_wheels": 29,
+    "client_sources": 691,
+    "r120_archive_sha256": "dafb6fe1fcb063ca658906a171bd76bf069b2638addf740ce68c0b75eb75a89a",
+    "r112_kit_sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e",
+    "client_kit_sha256": "0c218d0e5a1cd26fea74d83fd9c6c0b34eb4f43a87534ab67eadd4def29ea851",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27"
+  },
+  "provenance": {
+    "resume_source_commit": "f2d83f581113cd9af93d7a0d06969bf090ed9d15",
+    "resume_source_sha256": "3c779fa2b4401b6034cc9a1bab44fb2b06631177433f2dbe7f38ec4c2568da25",
+    "verify_source_sha256": "70bc2de68a4f409fdd55fd0e9574dd42532b6cfcefdb62188292b96ae99cd8d9",
+    "official_result_sha256": "963b5e5cd9219a59dd510fa7a1d0f014f2776ac3878f04b9dd03fb3fc75947e6",
+    "tests_log_sha256": "02e940af1e9aa1412e145bf933408e339d5f598d9c4fed36376fb88053b94c9f",
+    "integrity_sha256": "3ac0c8b39e93fc1da7a22b72103428fb3eb93ec169a468699598a40f28f3236d",
+    "archive_sha256": "66e46636d4518b4ff6800ac28dfff3e8442f03aa5fb14a60b1dc72f045b8d87c",
+    "archive_bytes": 59662,
+    "manifest_entries": 51
+  },
+  "limitations": [
+    "Original R121 generation interrupted; checkpoint replay on a copy, not a general recovery procedure for real user journals. R120 code unchanged. Short synthetic workload; expected results from synthetic fixture specification, no busy-window availability measurement, prolonged endurance, or new package. Accepted request latency excludes refused reads. No production speedup guarantee, arbitrary writer protection or continuous integrity. Service stopped after tests. No full historical regression replay, paid API, CI run requested, PyPI or public distribution release."
+  ]
+}
