@@ -1,0 +1,92 @@
+{
+  "schema": "ctxvyr-r122-bounded-audit-wait-v1",
+  "scope": "Separate Linux reader prototype, unchanged R120 auditor and installed a4. Shared lock wait bounded to 750 ms with owner-thread cancellation checks; expiry checked before and after lookup under lock. Original nonblocking admission retained.",
+  "fixture": {
+    "events": 1000032,
+    "leaves": 1000000,
+    "segments": 32,
+    "source_pin": "07663f956f81118f979ccaefb736d06ea0cd8b7cb433ea0c5ba63b09e1d79fab",
+    "audit_pin": "b95602903bf17182d20a51cf699bebc9696d311f3e7c09e5a418eeeb708d88ef"
+  },
+  "tests": {
+    "executions": 156,
+    "passed": 156,
+    "seconds": 12.811,
+    "new_methods": 7,
+    "includes_inherited_and_imported_fixture_executions": true
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "sessions_per_mode": 4,
+    "busy_rounds_per_mode": 3,
+    "regular_rounds_per_mode": 24,
+    "keys_per_request": 4,
+    "baseline": {
+      "busy": {
+        "requests": 12,
+        "accepted": 0,
+        "refused": 12,
+        "max_ms": 2.205272
+      },
+      "regular": {
+        "requests": 96,
+        "accepted": 92,
+        "refused": 4,
+        "exact_rows": 368,
+        "median_accepted_ms": 2.9668835,
+        "max_ms": 17.504568
+      },
+      "audits": 5,
+      "expired_refused": 4
+    },
+    "waiting": {
+      "busy": {
+        "requests": 12,
+        "accepted": 12,
+        "refused": 0,
+        "exact_rows": 48,
+        "median_accepted_ms": 196.09416,
+        "max_ms": 227.212972
+      },
+      "regular": {
+        "requests": 96,
+        "accepted": 96,
+        "refused": 0,
+        "exact_rows": 384,
+        "median_accepted_ms": 3.445546,
+        "max_ms": 93.449144
+      },
+      "audits": 5,
+      "expired_refused": 4
+    },
+    "total_exact_rows": 800,
+    "model_calls": 0
+  },
+  "integrity": {
+    "index_files": 65,
+    "source_files": 33,
+    "server_sources": 79,
+    "client_sources": 691,
+    "before_after_identical": true,
+    "independent_original_audit": true,
+    "prior_archive_sha256": "66e46636d4518b4ff6800ac28dfff3e8442f03aa5fb14a60b1dc72f045b8d87c",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27"
+  },
+  "provenance": {
+    "source_commit": "a96fce2aa8d358fd40a93844e3a2f4cb454aa711",
+    "source_sha256": "0a6a7f623a59160d20ed0ba4211acc4b890e9d78f9989cdafa4a11158f551bf1",
+    "test_sha256": "c7a902fdff2561832f115986949ad5901c767a0bdcfe857b3400c468b4b3c8ca",
+    "harness_sha256": "1286354f07c8615d62b07eb21f18f64b4e1bedfc29cc087d245dc67cffdb40d3",
+    "baseline_sha256": "98106c455e8e4e627eb14f340859d7bc7a2c21cce580f1047f0b9193ddc9e5de",
+    "waiting_sha256": "2512f7ec51011383f1bb1a57cbf0511754bc4a309e64fd42f0063ef75d4fcc19",
+    "tests_log_sha256": "f9154ed18cf22338742bd70399847d2b2e4362156912a60a9115838496145195",
+    "archive_sha256": "5b40812f5b9cf0519417e842f97c930fd5e285139595cac1abb7ca1f0c87bd21",
+    "archive_bytes": 43021,
+    "manifest_entries": 35
+  },
+  "limitations": [
+    "Initial 160-round workload closed a session, consistent with unchanged 32-message cap, not independently instrumented. Final 24 paced rounds per session; short sequential paired comparison only, not prolonged endurance or production availability guarantee. Lock wait bound is not hard end-to-end latency. Local cancellation tests, no new official cancellation replay. No restart supervisor, new wheel, full historical regression replay, paid calls, new CI requested, PyPI or public distribution release. Source and receipt published; tests and harness in archive. No service left running."
+  ]
+}
