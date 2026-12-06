@@ -1,0 +1,89 @@
+{
+  "checks": [
+    "durable checkpoint matches live owner and daemon",
+    "second supervisor excluded",
+    "four live sessions exact before death",
+    "supervisor SIGKILL observed",
+    "parent death killed all checkpointed daemons",
+    "four sessions fail closed while engine dead",
+    "budgets unchanged after owner death",
+    "tampered approval refused",
+    "expired approval refused",
+    "tampered checkpoint refused",
+    "live lease prevents restart",
+    "standby lease prevents restart",
+    "invalid requests did not reserve recovery",
+    "second engine failure refused",
+    "no partial checkpoint published",
+    "group and individual reservations persisted",
+    "same approval cannot retry",
+    "only first engine charged",
+    "first replacement stopped",
+    "all sessions remain fail closed",
+    "no separate route manifest",
+    "snapshot integrity unchanged"
+  ],
+  "exact_rows": 992,
+  "budgets_before": [
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    },
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    }
+  ],
+  "budgets_after": [
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    },
+    {
+      "worker": {
+        "starts": 2,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 2,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 2,
+        "limit": 16
+      }
+    }
+  ],
+  "files": 16,
+  "elapsed": 9.394980132
+}
