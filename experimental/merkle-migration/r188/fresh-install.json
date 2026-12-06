@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "wrong pin refused before reservation",
+    "foreign project refused",
+    "onboarding succeeds",
+    "12 constraints admitted",
+    "two separately provisioned engines",
+    "existing project refused",
+    "agent cannot read input",
+    "launcher ready",
+    "only cognitive tool",
+    "MCP accepted",
+    "all imported values exact",
+    "no action authorization",
+    "clean shutdown",
+    "clean stop receipt present"
+  ],
+  "rows": 12,
+  "elapsed": 7.1632895010006905
+}
