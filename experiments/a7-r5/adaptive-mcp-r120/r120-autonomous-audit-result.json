@@ -1,0 +1,61 @@
+{
+  "schema": "ctxvyr-r120-autonomous-local-audit-v1",
+  "scope": "Separate Linux prototype, unchanged installed a4, trusted R119 local audit epoch and frozen source/index. Dedicated foreground audit process polls every 50ms and refreshes at half the configured interval. MCP readers hold shared coordinator lock, refuse busy/stale/expired/failed state and never perform audits.",
+  "fixture": {
+    "events": 100032,
+    "leaves": 100000,
+    "segments": 32,
+    "source_files_verified": 33,
+    "index_files_verified": 65
+  },
+  "tests": {
+    "passed": 100,
+    "total": 100,
+    "inherited": 90,
+    "new": 10,
+    "seconds": 6.027,
+    "actual_idle_renewal": true,
+    "actual_idle_corruption_detection": true,
+    "graceful_sigterm": true
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "sessions": 4,
+    "requests": 24,
+    "exact_rows": 224,
+    "invalid_refusals": 4,
+    "expired_refusals": 4,
+    "audit_interval_seconds": 3,
+    "initial_audit_count": 1,
+    "idle_renewal_count": 2,
+    "final_audit_count": 2,
+    "initialization_seconds": 0.15765931400005684,
+    "median_ms": 4.6963194999999995,
+    "max_ms": 8.338632,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_sources": 79,
+    "independent_original_audit": true,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "prior_r119_archive_sha256": "a035e329b0b89da5c9912e906e33ea8f2dee5eb5df4a8d886b839a2579b72fca",
+    "r112_kit_sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e"
+  },
+  "provenance": {
+    "source_commit": "f71933506d5f4e9fbb156c5d30a24ae54f567076",
+    "source_sha256": "a164c152f8968b9ccc11e70bdcd8dd13448748661789f2b33247fbc9b2af469b",
+    "test_sha256": "595552a0b4bbcc45da56c50923388ccfee1281cb527956284c0bb62514f7eb50",
+    "harness_sha256": "86039e22d463006c174695ad71652e1fd26bf7c8ba212a73bb5381e06dd9eb1a",
+    "official_result_sha256": "687e48200044a8e28708316d3302e1d40088718c7a3f5aad166c1cf25dd7728e",
+    "tests_log_sha256": "58d17f05b4ae67344e2dfd6136d9beaa58ff73081bd585b8a514590ae5ce20be",
+    "integrity_sha256": "718dc66dc4d8f3452587bb9e4c38dfb5e9906a95db28e89d318e628c61c7fd64",
+    "archive_sha256": "dafb6fe1fcb063ca658906a171bd76bf069b2638addf740ce68c0b75eb75a89a",
+    "archive_bytes": 48857,
+    "manifest_entries": 41
+  },
+  "limitations": [
+    "Successful request latency excludes audit blocking/refusal; no uninterrupted availability, no comparative speedup claim. A stopped service's last ready state can remain valid until expiry. Conflicting maintenance can stop the service; no automatic supervisor. Trusted stable local directories; no arbitrary state writer, hostile replacement, cross-host, power-loss or continuous integrity guarantee. No hard maximum detection time. Small synthetic fixture, short workload, no million-event replay, fresh package, full historical suite, or new client source reauthentication. Main source and receipt published; test and harness in evidence ZIP. No process left running, paid API, CI run requested, PyPI or public distribution release."
+  ]
+}
