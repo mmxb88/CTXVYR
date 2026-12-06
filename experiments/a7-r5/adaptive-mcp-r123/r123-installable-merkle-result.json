@@ -1,0 +1,83 @@
+{
+  "schema": "ctxvyr-r123-installable-merkle-v1",
+  "package": {
+    "name": "ctxvyr-merkle-mcp",
+    "version": "0.1.0a1",
+    "platform": "Linux CPython 3.13",
+    "dependency": "ctxvyr-segmented-mcp==0.1.0a4",
+    "modules": 12,
+    "entrypoints": [
+      "ctxvyr-merkle-mcp",
+      "ctxvyr-merkle-audit",
+      "ctxvyr-merkle-build"
+    ],
+    "wheel": "ctxvyr_merkle_mcp-0.1.0a1-py3-none-any.whl",
+    "wheel_sha256": "b0d8fcfa44021a059aece6e718e4bd28a4aaa9952818f3c61d1859c55b364701",
+    "identical_builds": 2,
+    "setuptools": "82.0.1",
+    "source_date_epoch": 1767225600,
+    "offline_install": true,
+    "pip_check": "No broken requirements found."
+  },
+  "tests": {
+    "installed_inherited_executions": 156,
+    "passed": 156,
+    "seconds": 11.74,
+    "builder_module_executions": 14,
+    "builder_passed": 14,
+    "builder_seconds": 0.374,
+    "builder_new_methods": 1,
+    "builder_receipt_exact": true
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "sessions": 4,
+    "events": 1000032,
+    "leaves": 1000000,
+    "requests": 108,
+    "accepted": 108,
+    "exact_rows": 432,
+    "busy": {
+      "requests": 12,
+      "accepted": 12,
+      "median_ms": 162.307419,
+      "max_ms": 177.396672
+    },
+    "regular": {
+      "requests": 96,
+      "accepted": 96,
+      "median_ms": 3.077205,
+      "max_ms": 60.850696
+    },
+    "audits": 5,
+    "expired_refusals": 4,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_wheels": 7,
+    "server_sources": 91,
+    "client_wheels": 29,
+    "client_sources": 691,
+    "index_files": 65,
+    "source_files": 33,
+    "independent_full_audit": true,
+    "prior_r122_archive_sha256": "5b40812f5b9cf0519417e842f97c930fd5e285139595cac1abb7ca1f0c87bd21",
+    "r112_kit_sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e"
+  },
+  "provenance": {
+    "metadata_commit": "cbcdf0cf1b4c3328b6d8d8acffa6a80679309a61",
+    "metadata_sha256": "5549eee4919c2a5180571339bf60a2792540322cc89ce52a3de149342a7ca890",
+    "prepare_sha256": "c57d264a11a990076315f7e71a71a4cd674543cf60b1f7344ef13cda956c69c9",
+    "official_result_sha256": "f49157cc39b7561b80fc63a00ce8b1556c14aa63e8ab1923e74118dcb84f09aa",
+    "tests_log_sha256": "088e2efe25d3ce2996c1902a13dcc14345426edf8451f25771cd26aafbf31dbd",
+    "builder_test_log_sha256": "5ceec5b54e902f9cd4105f52d525623f5fc4b1629024eee7ad60d8551df82651",
+    "integrity_sha256": "e432ded8a4cdbf22fd279e3357ddfc1cbe39e0a6e8b0558bb3f30c3a94b0e4b6",
+    "kit_sha256": "68f1130088c8440b589dacb26fd76385c4cc6a5c9e4992b65da1e6906d3984d3",
+    "kit_bytes": 181191,
+    "manifest_entries": 50
+  },
+  "limitations": [
+    "Only metadata and receipt committed in R123; complete source, wheel, tests and logs in local installation kit. No Windows/macOS qualification, long-duration endurance, session rotation, restart supervisor, production SLA, full historical regression or continuous integrity guarantee. Builder tested on small independent fixture, official installed reader on existing million-event fixture. Test counts include inherited/duplicate fixture executions. Trusted frozen source and coordinator required. No PyPI or public distribution release, paid model calls or new Actions requested. Original a4 wheel unchanged."
+  ]
+}
