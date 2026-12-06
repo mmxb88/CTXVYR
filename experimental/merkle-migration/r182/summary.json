@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "kit_files": 94,
+  "packages": 41,
+  "pip_check": "PASS",
+  "regressions": 117,
+  "installer_tests": 10,
+  "integration_checks": 91,
+  "exact_rows": 3720,
+  "completed_integration_trials": 2,
+  "interrupted_trials_excluded": 1,
+  "watchdog_sha256": "feabdcd59e8d6c20c25dc142825328c06cbb0f155722c0d89885400c93cbfaa8",
+  "kit_manifest_sha256": "b5aea9e4d14f66f77ac2beda9afc4848131a3cdacd43580d616badb318f211e8",
+  "receipts": {
+    "isolation.json": "76fcfc13b58fe4cc44f54b871ee6a366353cea68e08ac8aa2bfacf50a28cf5ac",
+    "recovery.json": "ff87a6fc84ea0f347ac7b1ffd2e761aa83a36469993d6a7afcc3e5838b819c5f",
+    "regression.log": "79630a9f1ab9b917086ecbd1155e366670ae3d02ac7682e14d6238d193f785af",
+    "installer-tests.log": "85716f3373b33498783ae932a1aac8de3a7eecbc4221011b9a06d4a1bd4a969b",
+    "install.log": "5affbc43fdda2be7075bed20b2d48dfe1d528b3c835c44adc6e2d80dd8915724",
+    "recovery-interrupted.log": "420dfcc1a552fe588b5c2ec5fd549982ffae40e844b83cefe6c63c4f093e23c1"
+  }
+}
