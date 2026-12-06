@@ -1,0 +1,76 @@
+{
+  "schema": "ctxvyr-r118-in-process-singleflight-v1",
+  "scope": "Separate in-process prototype on unchanged a4, same fixed scope explicitly shared by four threads. New 100032-event synthetic fixture; no cross-process or official MCP integration.",
+  "fixture": {
+    "events": 100032,
+    "leaves": 100000,
+    "segments": 32,
+    "source_pin": "6d361a20df79b3b5c1c816a153f58c6f4f79032516561dfc942c419e645dac60",
+    "projection_pin": "d1900cb30cf6962ac1284d79d813bc2b09637a4c33f8fa042f551c85ed6dd684",
+    "audit_pin": "9daec80b0c7deabbc269429da2456a6ca8b027e2c9fe8688e1d29ef4b898e756",
+    "creation_seconds": 2.7475644769999974,
+    "seal_seconds": 1.3526790260000041,
+    "index_build_seconds": 2.000464437000005,
+    "source_files_verified": 33,
+    "index_files_verified": 65
+  },
+  "tests": {
+    "passed": 68,
+    "total": 68,
+    "inherited": 50,
+    "replayed_against_shared_gate": 13,
+    "new": 5,
+    "seconds": 0.713,
+    "resource_warnings_in_final_log": 0,
+    "initial_expiry_failure_corrected": true
+  },
+  "benchmark": {
+    "rounds_per_mode": 6,
+    "concurrent_threads": 4,
+    "keys_per_request": 4,
+    "requests": 48,
+    "exact_rows": 192,
+    "shared": {
+      "audits": 6,
+      "median_ms": 34.1059105,
+      "max_ms": 37.139653
+    },
+    "independent": {
+      "audits": 24,
+      "median_ms": 173.486495,
+      "max_ms": 204.841292
+    },
+    "audit_reduction_percent": 75,
+    "median_reduction_percent": 80.34088445904679,
+    "oracle": "installed InterruptibleSnapshot",
+    "initial_16_key_attempts_failed": true,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_wheels": 6,
+    "server_sources": 79,
+    "independent_original_audit": true,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "r117_evidence_sha256": "b369e53176e1878e8b6abd2d9a2c383347d71b1d884d7fb1c63e5df522ddda5e",
+    "r112_kit_sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e",
+    "r109_evidence_sha256": "4602efbc610d7b2f18837b34ef8575b82b115d3d418cbbed2371099a6cbf1c20",
+    "r115_evidence_sha256": "86bdd7eed05bd8f75d3fc7a5ca6cbcbc548edaa745f46c5eb343efda9f327855"
+  },
+  "provenance": {
+    "source_commit": "f0d423a848d82475cd908557ef4a88ea9740e1f9",
+    "test_commit": "33d2483c2badf5d5753dced68b7f3fe949eaa798",
+    "source_sha256": "8c18c7320a55627ab185250f4a84bf658a23330d2937d90765d7fce5a125ff7e",
+    "test_sha256": "e237d80cda8d8a063b14df2f30c5e0c7c7e27ff11cdeaed62958a47a8e11ef04",
+    "test_disk_sha256": "70bf3b411b4667cd94bfad9e12d5d7384130aae33c956eec79d1093869a2b40d",
+    "compare_sha256": "2302e89cbc76f18f7efbdd52c44b46546de7be4cd9dee3ebc8e30c477ad9968c",
+    "compare_result_sha256": "89d9e4df9596ed5c138036ca090883d83e5037a2ca01e35fe5e724aa9221ad41",
+    "tests_log_sha256": "ff601adf4f068b4b0db8ff49aca91e0f8c4bbfc79d539c9c8c403070ff7b6457",
+    "archive_sha256": "6d26e9f0d69a1c826c69f9a62537103e13b6de08c3404b7050ac5ab9e5892c9f",
+    "archive_bytes": 32445,
+    "manifest_entries": 32
+  },
+  "limitations": [
+    "In-process coordination only, no autonomous audit, no cross-process coordination, no new package or official MCP replay. Trusted shared object, fixed scope and cooperative stable directories required; no immediate unrelated corruption detection or equivalent whole-file guarantee.",
+    "Synthetic clock forces expiry, short benchmark repeated four keys, not production or million-event result. Initial 16-key independent gate requests denied; exact cause not established; reduced keys to four without changing guard. Initial test expiry failure corrected. Two test-only SQLite connections explicitly closed. Initial mistaken build path failed without source fixture mutation. Full historical regression suite not rerun. No paid API, CI run requested, PyPI or public release."
+  ]
+}
