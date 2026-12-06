@@ -1,0 +1,31 @@
+{
+  "checks": [
+    "three rendered controls",
+    "worker completed",
+    "cancel leaves fresh layout",
+    "changed preview denied",
+    "worker completed",
+    "confirmed import succeeded",
+    "confirmation bound to exact input",
+    "worker completed",
+    "dashboard reads admitted state",
+    "no private values displayed",
+    "worker completed",
+    "repeat import refused",
+    "worker completed",
+    "missing renewal input refused",
+    "real launcher ready",
+    "worker completed",
+    "owner present displayed",
+    "worker completed",
+    "live renewal refused",
+    "clean stop",
+    "worker completed",
+    "confirmed renewal succeeded",
+    "worker completed",
+    "new head and stopped state",
+    "controls restored",
+    "agent UID refused administration"
+  ],
+  "count": 26
+}
