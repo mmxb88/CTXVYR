@@ -1,0 +1,90 @@
+{
+  "checks": [
+    "durable checkpoint matches live owner and daemon",
+    "second supervisor excluded",
+    "four live sessions exact before death",
+    "forward promotion committed before supervisor death",
+    "same four sessions exact V2 before owner death",
+    "promotion used no additional starts",
+    "supervisor SIGKILL observed",
+    "parent death killed all checkpointed daemons",
+    "four sessions fail closed while engine dead",
+    "budgets unchanged after owner death",
+    "tampered approval refused",
+    "expired approval refused",
+    "tampered checkpoint refused",
+    "live lease prevents restart",
+    "invalid requests did not reserve recovery",
+    "new owned daemon and supervisor checkpoint",
+    "original budgets charged exactly once",
+    "same four sessions recover exact context",
+    "reservation persisted",
+    "old approval cannot be replayed",
+    "all recovered daemons clean exit",
+    "no separate route manifest",
+    "snapshot integrity unchanged"
+  ],
+  "exact_rows": 2976,
+  "budgets_before": [
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    },
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    }
+  ],
+  "budgets_after": [
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    },
+    {
+      "worker": {
+        "starts": 2,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 2,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 2,
+        "limit": 16
+      }
+    }
+  ],
+  "files": 16,
+  "elapsed": 10.31593831699999
+}
