@@ -1,0 +1,1 @@
+{"mode": "fault", "checks": ["initial ready", "exact context", "expected initial exit", "broker endpoint absent", "checkpoint unchanged", "receipt only after clean stop", "fault restart refused", "no new budget charge"], "rows": 248, "elapsed": 6.696186277999914}
