@@ -1,0 +1,58 @@
+{
+  "checks": [
+    "four official sessions",
+    "four V1 requests exact",
+    "four overlap requests launched",
+    "stale in-flight context refused",
+    "overlap outcomes exact or refused",
+    "old daemon retired after overlap drain",
+    "same four MCP sessions read V2",
+    "replay rejected",
+    "raw tool not exposed",
+    "budgets unchanged",
+    "snapshot files unchanged",
+    "clean daemon stop"
+  ],
+  "rows_by_generation": [
+    992,
+    992
+  ],
+  "overlap": [
+    "refused",
+    "refused",
+    "refused",
+    "refused"
+  ],
+  "files": 16,
+  "budgets": [
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    },
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    }
+  ],
+  "elapsed": 5.079480609998427
+}
