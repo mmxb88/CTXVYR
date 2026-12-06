@@ -1,0 +1,63 @@
+{
+  "mode": "normal",
+  "checks": [
+    "two owned engines checkpointed",
+    "live active engine cannot be promoted away",
+    "four sessions and only cognitive tool",
+    "V1 exact",
+    "active daemon SIGKILL",
+    "no automatic fallback",
+    "tampered approval",
+    "expired approval",
+    "wrong payload",
+    "old target refused",
+    "active lease blocks promotion",
+    "standby lease blocks promotion",
+    "legacy cutover refused",
+    "signed old catalog refused",
+    "registry remains V1 before promotion",
+    "approved promotion succeeded",
+    "single registry includes new checkpoint",
+    "same four sessions exact V2",
+    "old approval cannot be replayed",
+    "no new starts and original budgets unchanged",
+    "all snapshot bytes unchanged",
+    "owned standby stopped normally"
+  ],
+  "exact_rows": [
+    992,
+    992
+  ],
+  "budgets": [
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    },
+    {
+      "worker": {
+        "starts": 1,
+        "limit": 8
+      },
+      "reader": {
+        "starts": 1,
+        "limit": 64
+      },
+      "auditor": {
+        "starts": 1,
+        "limit": 16
+      }
+    }
+  ],
+  "files": 16,
+  "elapsed": 5.193794003000221
+}
