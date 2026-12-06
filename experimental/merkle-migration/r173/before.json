@@ -1,0 +1,56 @@
+{
+  "checks": [
+    "durable checkpoint matches live owner and daemon",
+    "second supervisor excluded",
+    "four live sessions exact before death",
+    "supervisor SIGKILL observed",
+    "parent death killed old daemon",
+    "four sessions fail closed while engine dead",
+    "budgets unchanged after owner death",
+    "tampered approval refused",
+    "expired approval refused",
+    "tampered checkpoint refused",
+    "live lease prevents restart",
+    "invalid requests did not reserve recovery",
+    "publication error refused",
+    "checkpoint publication is old or complete new",
+    "published engine is dead",
+    "reservation persisted",
+    "same approval cannot retry",
+    "failed publication charged exactly one start",
+    "all sessions remain fail closed",
+    "no separate route manifest",
+    "snapshot integrity unchanged"
+  ],
+  "exact_rows": 992,
+  "budgets_before": {
+    "worker": {
+      "starts": 1,
+      "limit": 8
+    },
+    "reader": {
+      "starts": 1,
+      "limit": 64
+    },
+    "auditor": {
+      "starts": 1,
+      "limit": 16
+    }
+  },
+  "budgets_after": {
+    "worker": {
+      "starts": 2,
+      "limit": 8
+    },
+    "reader": {
+      "starts": 2,
+      "limit": 64
+    },
+    "auditor": {
+      "starts": 2,
+      "limit": 16
+    }
+  },
+  "files": 8,
+  "elapsed": 4.99986093500047
+}
