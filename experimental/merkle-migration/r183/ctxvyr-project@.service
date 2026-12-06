@@ -1,0 +1,17 @@
+[Unit]
+Description=CTXVYR experimental project %i (first start only)
+
+[Service]
+Type=exec
+User=ctxvyr-%i
+Group=ctxvyr-%i
+ExecStart=/opt/ctxvyr-r182/venv/bin/python -B /opt/ctxvyr-r182/app/launch_project.py /var/lib/ctxvyr/%i/private/launch.json
+Restart=no
+KillMode=mixed
+TimeoutStopSec=45s
+NoNewPrivileges=yes
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/ctxvyr/%i/private /var/lib/ctxvyr/%i/endpoint
+RestrictAddressFamilies=AF_UNIX
