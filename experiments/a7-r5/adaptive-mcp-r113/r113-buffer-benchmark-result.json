@@ -1,0 +1,59 @@
+{
+  "schema": "ctxvyr-r113-reusable-buffer-benchmark-v1",
+  "scope": "Separate experimental prototype, unchanged installed a4 and same frozen synthetic R109 fixture; full SHA256 before and after retrieval, four workers and original cancellation block size.",
+  "fixture": {
+    "events": 1000032,
+    "segments": 32,
+    "unchanged_sqlite_and_manifest": 33
+  },
+  "tests": {
+    "passed": 8,
+    "total": 8,
+    "seconds": 0.116
+  },
+  "probe": {
+    "passes": 12,
+    "passes_per_mode": 3,
+    "all_digests_exact": true,
+    "medians_ms": {
+      "baseline": 122.77487399978781,
+      "reuse256": 115.42108200001167,
+      "reuse1024": 115.47371100004966,
+      "reuse64": 120.27740199982873
+    }
+  },
+  "benchmark": {
+    "requests": 12,
+    "exact_rows": 112,
+    "requests_per_mode": 6,
+    "admission_seconds": 12.674439366000115,
+    "baseline_median_ms": 235.692341999993,
+    "buffered_median_ms": 233.07048849983403,
+    "reduction_percent": 1.1124050437578692,
+    "lookup_wall_seconds": 2.8443848319998324,
+    "process_maxrss_kib": 27868
+  },
+  "decision": "Retain a4; no new package. Small sample and negligible full lookup gain. Sub-100ms goal not achieved.",
+  "integrity": {
+    "server_wheels": 6,
+    "server_sources": 79,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "r112_kit_sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e",
+    "r112_evidence_sha256": "fd8e9a03e3c05302af502680bf9e3d1e14fc20c78c2e1af1f2247aa5c832e773"
+  },
+  "provenance": {
+    "source_commit": "9f912496b7f917bd95279989ca4bcd7eef8ea285",
+    "source_sha256": "763cac4f61bab630a34b5c85e579d84c5e3131ad71a6b565a6d9e1b9b5e15055",
+    "probe_source_sha256": "527535d585349120e5f06c29ca1af1453c745eaa93474ee66b5bd0de502daaa7",
+    "benchmark_source_sha256": "796f7078bb7e2adc347ba729726a93f26884aeda20d51e3d943a9467d807fcc0",
+    "test_source_sha256": "c54929d217458192e43b0b2dba67361d0aa5fabf00bfd174c00d4131f02ab0c1",
+    "benchmark_result_sha256": "cb1b28450ed41c74f4482a306b8104522f3781c753321f385dcfaa8cbd7a7c27",
+    "probe_result_sha256": "e830e6f47db86c1d031a35c974a6721c596cf86dd5c029c8f64226cb0c03f6c5",
+    "archive_sha256": "04ad9b2899bc29f7520c00babfa2f885d9b33e473bbc38b0a68507d784b0dbe2",
+    "archive_bytes": 11044,
+    "manifest_entries": 16
+  },
+  "limitations": [
+    "Paired in-process benchmark deliberately shares admitted state across classes; excludes MCP transport and separate admission. Six requests per mode, repeated synthetic constraints, rotating order but no production speedup guarantee. Single-pass probes are not full requests. No sustained load, official SDK cancellation replay, historical regression replay, new wheel, paid API, GitHub Actions initiated, PyPI or public distribution release. Prototype source and receipt published; probes and tests included in evidence archive."
+  ]
+}
