@@ -1,0 +1,66 @@
+--- watchdog.py.original
++++ watchdog.py
+@@ -33,27 +33,51 @@
+             time.sleep(.01)
+         raise RecoveryRefused('child budget reservation timeout')
+     def connect(self):
+-        # Admission must not overlap an exclusive audit. Never reset the epoch.
+-        deadline=time.monotonic()+self.timeout
+-        while time.monotonic()<deadline:
++        # One bounded admission window, never beyond the authenticated audit freshness.
++        # Keep the shared audit lock throughout both handshakes; no retry after spawn.
++        outer=time.monotonic()+self.timeout
++        window=min(1.25,self.c['audit_interval_seconds']*.75)
++        while time.monotonic()<outer:
++            acquired=False
+             try:
+                 with shared_state(self.root):
++                    acquired=True
+                     state=self.probe.state()
+                     if state['status'] in ('failed','running'):
+                         raise RecoveryRefused('unsafe audit state at admission')
+-                    if state['status']=='ready' and time.monotonic_ns()-state['completed_ns']<self.c['audit_interval_seconds']*10**9:
+-                        saved=self.timeout
+-                        try:
+-                            # Two handshake calls and a bounded child reservation.
+-                            self.timeout=min(saved,.5)
+-                            super().connect()
+-                            self.reader.timeout=saved
++                    if state['status']=='ready':
++                        expiry=state['completed_ns']/1e9+self.c['audit_interval_seconds']
++                        now=time.monotonic()
++                        remaining=expiry-now
++                        # Wait for a new audit rather than begin too near expiry.
++                        if remaining>=window:
++                            deadline=min(outer,now+window,expiry)
++                            self._admit_reader(deadline)
+                             return
+-                        finally:self.timeout=saved
+             except BlockingIOError:
+-                pass
++                if acquired:raise
+             time.sleep(.005)
+         raise RecoveryRefused('audit admission wait exhausted')
++    def _admit_reader(self,deadline):
++        saved=self.timeout;s=None
++        def left():
++            remaining=deadline-time.monotonic()
++            if remaining<=0:raise TimeoutError('reader admission deadline')
++            return remaining
++        try:
++            self.timeout=left()
++            command=[*self.child_prefix('reader'),sys.executable,'-B','-m','ctxvyr_merkle_mcp',*self.common,'--role','read']
++            s=Session(command,left())
++            s.timeout=left();s.initialize('2025-06-18')
++            s.timeout=left();r=s.call('tools/list')
++            if r.get('nextCursor') or [t['name'] for t in r['tools']]!=['adaptive_lookup']:raise RecoveryRefused('unexpected inventory')
++            left()
++            state=self.probe.state()
++            if state['status']!='ready' or time.monotonic_ns()-state['completed_ns']>=self.c['audit_interval_seconds']*10**9:raise RecoveryRefused('audit expired during admission')
++            s.timeout=saved;self.reader=s;self.reader_starts+=1;self.reader_calls=0;s=None
++        finally:
++            self.timeout=saved
++            if s is not None:s.close()
+     def rotate_reader(self):
+         if self.reader is None or self.reader.p.poll() is not None or self.reader_calls!=28:
+             self.drop_reader();self.connect();return
