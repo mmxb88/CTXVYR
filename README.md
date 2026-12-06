@@ -4,7 +4,7 @@ Local-first context continuity and cognitive integrity engine for AI agents. Mot
 
 **Official public documentation, downloads and project status / Documentation, téléchargements et état du projet :** https://github.com/mmxb88/CTXVYR-public
 
-**Latest experimental development / Derniers travaux expérimentaux :** [R192 consolidated Linux preview status](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-preview.md). The R192 full archive upload is pending. The publicly available PyPI alpha and standalone Linux pilots are separate distributions. Development source synchronization is partial; not a production certification.
+**Latest experimental development / Derniers travaux expérimentaux :** [R192 consolidated Linux preview status](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/r192-preview.md). The lightweight R192 experimental Linux distribution is now published: [download ZIP](https://github.com/mmxb88/CTXVYR-public/releases/download/r192-linux-preview/CTXVYR-R192-distribution-preview.zip) · [public prerelease](https://github.com/mmxb88/CTXVYR-public/releases/tag/r192-linux-preview). The original bundled offline archive remains local; live acquisition of pinned third-party wheels is not yet qualified. The publicly available PyPI alpha and standalone Linux pilots are separate distributions. Development source synchronization is partial; not a production certification.
 
 ## Original project scope / Périmètre initial
 
