@@ -1,0 +1,85 @@
+{
+  "schema": "ctxvyr-r116-request-driven-audited-merkle-mcp-v1",
+  "scope": "Separate experimental local MCP mode using unchanged installed R112 a4, R115 disk-backed projection and pinned audit receipt. Request-driven full audit on admission and at interval boundaries; sticky audit failure within session; fresh SQLite connections per query. Original full-file mode retained.",
+  "fixture": {
+    "events": 1000032,
+    "leaves": 1000000,
+    "segments": 32,
+    "audit_pin": "b95602903bf17182d20a51cf699bebc9696d311f3e7c09e5a418eeeb708d88ef",
+    "source_files_verified": 33,
+    "index_and_receipt_files_verified": 65
+  },
+  "tests": {
+    "passed": 45,
+    "total": 45,
+    "new": 13,
+    "inherited": 32,
+    "seconds": 0.263
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "sessions": 2,
+    "requests": 12,
+    "exact_rows": 112,
+    "invalid_refusals": 4,
+    "overlapping_request_rounds": 6,
+    "audit_interval_seconds": 3,
+    "initialization_seconds": 1.3935253750000811,
+    "median_ms": {
+      "initial_window": 6.352501,
+      "first_after_idle": 507.886857,
+      "later_after_idle": 3.0849605
+    },
+    "max_ms": {
+      "initial_window": 7.26069,
+      "first_after_idle": 516.018494,
+      "later_after_idle": 3.658933
+    },
+    "fault_fixture": {
+      "passed": 5,
+      "total": 5,
+      "accepted": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "unrelated_corruption_before_due_detected": false,
+      "due_audit_failed_closed": true,
+      "restoration_same_session_still_refused": true,
+      "new_session_readmitted": true,
+      "all_fixture_files_restored": true
+    },
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_wheels": 6,
+    "server_sources": 79,
+    "client_wheels": 29,
+    "client_sources": 691,
+    "original_guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "prior_r115_archive_sha256": "86bdd7eed05bd8f75d3fc7a5ca6cbcbc548edaa745f46c5eb343efda9f327855",
+    "r112_kit_sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e",
+    "client_archive_sha256": "0c218d0e5a1cd26fea74d83fd9c6c0b34eb4f43a87534ab67eadd4def29ea851"
+  },
+  "provenance": {
+    "source_commit": "c899eb3e10ce60fd9dae782c70d97bdd371972b0",
+    "source_sha256": "63f71c051c72e7b81b2de4bf0ef744654c150c024a97a639ebbb942859a0afd9",
+    "official_dual_sha256": "63c893633fece0660d15a0bada5a5ba30b9b59b36a4b3ff200e90765b49c0a56",
+    "official_fault_sha256": "08255ed596b5ae1d8353df59aa2192776685918142f5c36b358e27f2bb923e7f",
+    "test_gate_sha256": "0e46f0ecb0a6fc36110799b57eac81657de0d3c208790c14f7adc0f40316e47a",
+    "official_result_sha256": "2cb3a5a1093d5c4588dfa31f3a83c66cfb0a1a97a0f35b24b0bcbb7792c2c2f3",
+    "fault_result_sha256": "34b70c7564f17d66328f89f85858f0ef938a3911b95fea72b42465aa443849bc",
+    "tests_log_sha256": "2f15c63748d2323883ae9280744d3138f004db4d8f0da443fabb41d2ee9d8f2b",
+    "archive_sha256": "0b018684031382306527271ddc529fcd05aada644f2de395b8f501cd014f1406",
+    "archive_bytes": 27723,
+    "manifest_entries": 26
+  },
+  "limitations": [
+    "Request-driven audits only, not autonomous background work; interval 1–300 seconds is measured from completed audit, not hard maximum detection delay. Full audit blocks and may delay cancellation. Unrelated corruption between audits can remain undetected; not equivalent to a4. Trusted builder and externally pinned receipt, stable immutable directories and cooperative maintenance required. No arbitrary writer, ABA, live freshness, or crash-safe index publication guarantee. Failed proof refuses request; only audit failures latch.",
+    "First unit test invocation lacked copied benchmark dependency; corrected and reran 45 cases. Twelve synthetic requests in two sessions, repeated keys, not unique facts; no prolonged load or new official cancellation replay. No new wheel, full historical regression replay, paid API, new GitHub Actions initiated, PyPI or public distribution release. New main source and receipt published; full reproduction scripts in evidence archive."
+  ]
+}
