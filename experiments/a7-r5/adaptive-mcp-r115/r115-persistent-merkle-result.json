@@ -1,0 +1,87 @@
+{
+  "schema": "ctxvyr-r115-persistent-merkle-projection-v1",
+  "scope": "Separate frozen disk-backed Merkle projection experiment on unchanged installed R112 a4, previously admitted R109 synthetic snapshot, R114 proof format and exact matching projection roots. No change to original full-file mode.",
+  "fixture": {
+    "events": 1000032,
+    "leaves": 1000000,
+    "segments": 32,
+    "projection_pin": "168b38d7db363ded4f5683c127a26b68723f46fb722c40209f46af2c65215350",
+    "audit_pin": "b95602903bf17182d20a51cf699bebc9696d311f3e7c09e5a418eeeb708d88ef",
+    "source_files_unchanged": 33,
+    "index_files": 64,
+    "receipt_files": 1
+  },
+  "build": {
+    "seconds": 17.489893037,
+    "maxrss_kib": 35508,
+    "storage_bytes": 137538839
+  },
+  "tests": {
+    "new_passed": 14,
+    "new_total": 14,
+    "combined_passed": 32,
+    "combined_total": 32,
+    "combined_seconds": 0.063,
+    "inherited_merkle_projection": 18
+  },
+  "benchmark": {
+    "oracle_requests": 60,
+    "requests": 1200,
+    "exact_rows": 11200,
+    "median_ms": 0.2361945,
+    "p95_ms": 0.576666,
+    "max_ms": 4.735668,
+    "wall_seconds": 0.385835171,
+    "maxrss_kib": 24528,
+    "audit_before_seconds": 0.632678402,
+    "audit_after_seconds": 0.502945434,
+    "index_openings": 2
+  },
+  "short_stress": {
+    "oracle_requests": 60,
+    "requests": 30000,
+    "exact_rows": 280000,
+    "median_ms": 0.230045,
+    "p95_ms": 0.49938,
+    "max_ms": 6.564085,
+    "wall_seconds": 8.507690796,
+    "maxrss_kib": 31180,
+    "audit_before_seconds": 0.503020449,
+    "audit_after_seconds": 0.540153237,
+    "index_openings": 2
+  },
+  "total": {
+    "requests": 31200,
+    "exact_rows": 291200,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_wheels": 6,
+    "server_sources": 79,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "prior_r114_archive_sha256": "b34b59754fd35363ddfbc39fc37770b1b850a7ddbfe16c6c6c13dd575639cc7d",
+    "r112_kit_sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e"
+  },
+  "provenance": {
+    "source_commit": "55586dfd10f5fc55eb41decef15f654c0365b527",
+    "source_sha256": "7c090d31ae200fc1d0d1f9a8e88bfd197c671cf9ceb9dcf76b8ef367aef539ed",
+    "build_source_sha256": "9f5e546b1f2316931c0bf51b842e0276c6212e9742a94df085602c828135658e",
+    "benchmark_source_sha256": "78a07232db1f8edb5b6916c97ba4644458f0580d38b15f2bf9454c587f3a5b65",
+    "stress_source_sha256": "c065e85e4d3656d8faa317b98083003240494e56a70dabb3bd077e2d42e6b57f",
+    "test_source_sha256": "a4fe8cb190c5bdc3b24eef39f40d103b4de4e8ffb9764c9d42d57fab6dca8611",
+    "build_result_sha256": "55c4adb6db0cf4ce77322a737c1cbc6de06e5d290dd3af5ea57f5537acdbcde2",
+    "benchmark_result_sha256": "0f4f304bf88c0b87a34d098ceea76ee934e76117f8f0e9d1b4f23d221384db0f",
+    "stress_result_sha256": "0abc9d039c7cea68ceb18ae0fff843c7aff548bdbf535fcb54800f8845016303",
+    "combined_tests_sha256": "31045970fcd264aaa78a4a96cec55cbd106e2745c25357515acca3ed14b85b61",
+    "integrity_sha256": "383f629cad944333b2412008a5b947da419a66fc0b9a8b2aadc705999d513e20",
+    "archive_sha256": "86bdd7eed05bd8f75d3fc7a5ca6cbcbc548edaa745f46c5eb343efda9f327855",
+    "archive_bytes": 170298,
+    "manifest_entries": 25
+  },
+  "decision": "Retain a4 whole-file mode; disk Merkle remains separate research.",
+  "limitations": [
+    "Trusted builder, externally pinned manifest and audit receipt, stable quiescent local host and immutable SQLite projection files required. Valid proofs authenticate requested rows or absence, not unrequested bytes or freshness. Unrelated corruption detection occurs during explicit full audits, not continuously; concurrent mutation, hostile paths, malicious executable provider, crash-safe publication and power loss not qualified.",
+    "RSS per process, not filesystem cache or system total. R114 comparison is unpaired and different measurement phases. Short sequential workload lasted 8.51 seconds, repeated synthetic keys, not 280000 unique facts, no long-duration endurance, cold-disk comparison, concurrent readers or MCP qualification. Audits before/after excluded from lookup latency.",
+    "No new package, official SDK replay, full historical regression rerun, new GitHub Actions initiated, paid API, PyPI or public release. Main prototype and receipt published; full scripts, logs and hash receipt included in evidence archive, not index/source database contents."
+  ]
+}
