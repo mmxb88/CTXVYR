@@ -1,0 +1,84 @@
+{
+  "schema": "ctxvyr-r117-interruptible-audit-v1",
+  "scope": "Separate experimental request-driven Merkle audit gate on unchanged installed a4. Full audit uses four existing interruptible SHA256 workers and request-owner checkpoints, both cooperative directory locks held. Cancellation neither advances deadline nor increments audit count; audit failures latch.",
+  "fixture": {
+    "events": 1000032,
+    "leaves": 1000000,
+    "segments": 32,
+    "index_and_receipt_files_verified": 65,
+    "source_files_verified": 33
+  },
+  "tests": {
+    "passed": 50,
+    "total": 50,
+    "inherited": 45,
+    "new": 5,
+    "seconds": 0.341,
+    "resource_warning": "Two unclosed SQLite connection warnings during inherited fixture tests; no test failure."
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "cancelled_calls": 3,
+    "cancelled_replies": 0,
+    "recovery_exact_rows": 48,
+    "ping_ms": [
+      2.1722009996665292,
+      2.2889669999131,
+      2.012330999605183
+    ],
+    "retry_ms": [
+      154.7816590000366,
+      151.03410499978054,
+      185.35769200025243
+    ],
+    "trace_messages": 23,
+    "four_sessions": {
+      "requests": 24,
+      "exact_rows": 224,
+      "invalid_refusals": 8,
+      "overlap_rounds": 6,
+      "initialization_seconds": 0.6087931909996769,
+      "median_ms": {
+        "initial_window": 4.229544499999999,
+        "first_after_idle": 550.4103115,
+        "later_after_idle": 4.863298
+      },
+      "max_ms": {
+        "initial_window": 4.866109,
+        "first_after_idle": 559.919371,
+        "later_after_idle": 7.888558
+      }
+    },
+    "model_calls": 0
+  },
+  "integrity": {
+    "installed_server_sources_matched": 79,
+    "independent_original_audit": true,
+    "prior_r116_archive_sha256": "0b018684031382306527271ddc529fcd05aada644f2de395b8f501cd014f1406",
+    "r112_kit_sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e",
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27"
+  },
+  "provenance": {
+    "source_commits": [
+      "322d29bd434dc682070c68447bcb1a17916d02e8",
+      "a7476cd9d47742006baccafc8ad981d5ba3f3b79"
+    ],
+    "audit_source_sha256": "a97d741a01af7ec1d1ec6e165689c4256741a66c76b1344df4ad163d4d95d03a",
+    "gate_source_sha256": "83e7e4c00513d8bea214413d4c3b8905946b5af6ad2f34c844b6a2533e4d8bb3",
+    "test_source_sha256": "9930c7a6d3739de4e3e94cdc2e72b93db198e57615f62470b6ddf92785bd1a60",
+    "cancel_harness_sha256": "74a83e3fe7f09d92bf29f6ba5dd8e2ddad41e46f3034cb278d3e12df55ef9337",
+    "four_harness_sha256": "2202b5f81daa701da2c3e8db06582d54b9727b6bf896d1ac053cf20fb9f136b0",
+    "cancel_result_sha256": "02101f5c54e54d0ac08387eb640cabcee4f8538e92c214452ba9c37045ad9774",
+    "four_result_sha256": "fa8db9b6a5c8aa3d1c958ba9e95f89ddc5b18ae58f5421d17d545e0cfe6546a7",
+    "tests_sha256": "a09275ce9228f40f0b0eccedc6b279722ea1439174cfc7d33e81203f494919f1",
+    "integrity_sha256": "718dc66dc4d8f3452587bb9e4c38dfb5e9906a95db28e89d318e628c61c7fd64",
+    "archive_sha256": "b369e53176e1878e8b6abd2d9a2c383347d71b1d884d7fb1c63e5df522ddda5e",
+    "archive_bytes": 30363,
+    "manifest_entries": 28
+  },
+  "limitations": [
+    "Official cancellation after expiry with real shared lock observed for 20ms, not direct worker-phase instrumentation. Ping latency is not exact release timestamp or guaranteed maximum. Blocking file reads are not preemptible. No equivalent whole-file guarantee between audits, no autonomous audit, no arbitrary writer protection. Four-session workload short, repeated synthetic keys. No comparative speedup claim, fresh package, client source reauthentication, historical regression replay or official corruption fixture replay. Tests and SDK harnesses in archive; two main source files and receipt on development branch. No new Actions initiated, paid API, PyPI or public distribution release."
+  ]
+}
