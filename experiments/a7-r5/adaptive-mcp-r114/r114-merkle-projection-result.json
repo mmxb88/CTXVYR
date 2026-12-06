@@ -1,0 +1,56 @@
+{
+  "schema": "ctxvyr-r114-static-merkle-projection-v1",
+  "scope": "Separate in-memory authenticated sorted constraint projection of the previously admitted frozen synthetic R109 fixture, at fixed as_of. a4 unchanged; original full-file checks not replaced.",
+  "fixture": {
+    "events": 1000032,
+    "segments": 32,
+    "leaves": 1000000,
+    "source_manifest_sha256": "07663f956f81118f979ccaefb736d06ea0cd8b7cb433ea0c5ba63b09e1d79fab",
+    "source_admission_seconds": 12.812293967000187,
+    "unchanged_sqlite_and_manifest": 33
+  },
+  "tests": {
+    "passed": 18,
+    "total": 18,
+    "seconds": 0.016,
+    "merkle": 14,
+    "projection": 4,
+    "unrelated_corruption_not_detected_negative_capability_test": true
+  },
+  "benchmark": {
+    "projection_seconds": 15.3766375780001,
+    "projection_pin": "168b38d7db363ded4f5683c127a26b68723f46fb722c40209f46af2c65215350",
+    "distinct_oracle_requests": 12,
+    "requests": 120,
+    "exact_rows": 1120,
+    "median_ms": 0.1476915,
+    "max_ms": 0.469845,
+    "maxrss_kib": 432536,
+    "model_calls": 0
+  },
+  "integrity": {
+    "installed_sources_matched": 79,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "r112_kit_sha256": "80b3865cca17e8121d0ee5d22395d69d937abf2fdc33b0153e777041670dcd9e",
+    "r113_archive_sha256": "04ad9b2899bc29f7520c00babfa2f885d9b33e473bbc38b0a68507d784b0dbe2"
+  },
+  "provenance": {
+    "source_commit": "7b18396af60e83046f99c03d2f5e95534387442b",
+    "source_sha256": "ffad1105cc1ef71e125d8ccc19ff36979983c2bf3d89c582105a83aa5aabc991",
+    "benchmark_sha256": "46f9c3b38e2370c14a68e89817887e4e41e17063b32f36ef2b590bae18f7ee3b",
+    "test_merkle_sha256": "4c31ec853e1cf1203b40e2442938cfdfa46d93f0e11fbe38406485189a8e5588",
+    "test_projection_sha256": "f2f1215fd218ee97f9658f4c3f900a06e8e51873cba92e6905f1eac431fe3acc",
+    "admit_sha256": "3e137bae4c493ecc1831fffcce0227f599003e064b6126adcab8c2812b6f85b0",
+    "admission_result_sha256": "84860728886a6b580fb06c322d55ffa0b11015e3498d04922b98ca759b394e4d",
+    "benchmark_result_sha256": "31a5a15474cbd1a8afdd62efaabe5905f627b2dd6e387a0538292bea0f38e3af",
+    "tests_log_sha256": "3a1fa8d01acb6052e49782e9340deff6cde989f09b0a66bfc57f3aa2095fab5b",
+    "archive_sha256": "b34b59754fd35363ddfbc39fc37770b1b850a7ddbfe16c6c6c13dd575639cc7d",
+    "archive_bytes": 15405,
+    "manifest_entries": 18
+  },
+  "decision": "Retain a4 and full-file integrity. Separate authenticated projection research only.",
+  "limitations": [
+    "Trusted sorted-map builder and pinned manifest, trusted quiescent source; untrusted proof data not adversarial in-process executable code. A valid proof does not prove unrequested file or leaf integrity or freshness. No equivalent whole-file guarantee. No arbitrary event types or cross-evidence, no persisted index, proof serialization, MCP, live writes, or prolonged load qualification.",
+    "In-memory proof generation and verification timing only, not end-to-end latency or equivalent-security comparison to a4. High memory use. 12 distinct oracle requests repeated ten times; no exhaustive retrieval equivalence claim. Full historical regression suite not rerun. Prototype and receipt published; tests and benchmark included in evidence archive. No paid service, new GitHub Actions initiated, PyPI or new wheel/public distribution release."
+  ]
+}
