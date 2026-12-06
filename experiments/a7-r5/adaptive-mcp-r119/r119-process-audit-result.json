@@ -1,0 +1,86 @@
+{
+  "schema": "ctxvyr-r119-cross-process-audit-v1",
+  "scope": "Separate Linux experimental process-coordination prototype on unchanged installed a4, R118 synthetic 100032-event frozen fixture and pinned disk Merkle projection. Trusted explicit audit epoch directory; atomic state replacement, flock, monotonic clock and same boot scope. No network.",
+  "fixture": {
+    "events": 100032,
+    "leaves": 100000,
+    "segments": 32,
+    "source_files_verified": 33,
+    "index_files_verified": 65
+  },
+  "tests": {
+    "explicit_passed": 90,
+    "explicit_total": 90,
+    "seconds": 1.347,
+    "new_passed": 9,
+    "new_total": 9,
+    "includes_inherited_scenarios": true,
+    "module_discovery_executions": 116,
+    "resource_warning_in_final_log": false
+  },
+  "official": {
+    "sdk": "1.30.0",
+    "protocol": "2025-06-18",
+    "sessions_per_mode": 4,
+    "requests_per_mode": 24,
+    "exact_rows_per_mode": 224,
+    "invalid_refusals_per_mode": 8,
+    "overlap_rounds_per_mode": 6,
+    "shared": {
+      "completed_audits": 2,
+      "initialization_seconds": 0.8920605889999251,
+      "median_ms": {
+        "initial": 10.40175,
+        "expiry": 51.6853805,
+        "later": 5.8912445
+      },
+      "max_ms": {
+        "initial": 14.293149,
+        "expiry": 54.3826,
+        "later": 7.461489
+      }
+    },
+    "independent": {
+      "initialization_seconds": 0.20291384399990875,
+      "median_ms": {
+        "initial": 6.0765995,
+        "expiry": 63.7747915,
+        "later": 4.342938
+      },
+      "max_ms": {
+        "initial": 8.420985,
+        "expiry": 64.682154,
+        "later": 5.359275
+      }
+    },
+    "expiry_median_reduction_percent": 18.95641007309291,
+    "total_exact_rows": 448,
+    "model_calls": 0
+  },
+  "integrity": {
+    "server_sources": 79,
+    "client_sources": 691,
+    "client_wheels": 29,
+    "client_fresh_offline_install": true,
+    "independent_original_audit": true,
+    "guard_sha256": "af36b54eea9335ddef0c48a9fb2302ada8293e8afbd0ca61cac256bae222232c",
+    "client_guard_sha256": "ec425db2e62ca67ebd6edc86a2d0ea4c3734a2522659a686375e4af990b2ad27",
+    "prior_r118_archive_sha256": "6d26e9f0d69a1c826c69f9a62537103e13b6de08c3404b7050ac5ab9e5892c9f",
+    "client_kit_sha256": "0c218d0e5a1cd26fea74d83fd9c6c0b34eb4f43a87534ab67eadd4def29ea851"
+  },
+  "provenance": {
+    "source_commit": "964dd1a9d8c8c37b2b5c39bae2c26c5d309e05ef",
+    "source_sha256": "2efb9555edd67060d6b15b38744a495e91ba6feea5d5b0c1f16211e195d667d5",
+    "test_sha256": "cbf2af4cce63d8306e374c50bda58e4bc81a442343ce22b13191ad058f9d8e86",
+    "official_harness_sha256": "1408687a27480938c603024380176c94a65a3c6cfb21ea51816daf4fffcbda55",
+    "official_result_sha256": "668aa27df5eeaa5a80335272668e26933576ee0754f4f199f9254f84d54752ba",
+    "baseline_result_sha256": "ceb9e9b702f8631016146787f95b0c107eb27172bda8fe672cec1d997b813958",
+    "explicit_tests_sha256": "63892c777e9d3320877155350abe49ecee1b7b0eb21fccd8bad48a093c046592",
+    "archive_sha256": "a035e329b0b89da5c9912e906e33ea8f2dee5eb5df4a8d886b839a2579b72fca",
+    "archive_bytes": 39137,
+    "manifest_entries": 37
+  },
+  "limitations": [
+    "Trusted same-host coordinator directory and cooperative immutable source/index; no defense against malicious state edits or directory replacement, no power loss or cross-host guarantee. No autonomous audit; unrelated corruption may remain undetected between audits. Single sequential paired workload, small synthetic fixture, no million-event replay or production speedup claim. Ordinary queries slower. Owner death test kills a process holding the running marker, not an actual hashing worker; new explicit epoch needed after abandonment. Cancellation tests use local injected checkpoints, no new official cancellation replay. Full historical regression not rerun. Main source and receipt published; test/harness/logs in evidence ZIP. No new package, public distribution release, PyPI, paid API or new Actions requested."
+  ]
+}
