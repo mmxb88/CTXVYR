@@ -1,0 +1,1 @@
+{"mode": "fault", "checks": ["launcher ready", "two owned engine pins", "duplicate refused", "only cognitive tool", "exact context", "no action authorization", "expected launcher exit", "broker endpoint removed", "both engine processes stopped", "checkpoint retained", "unapproved restart refused"], "rows": 248, "elapsed": 7.139478451999821}
