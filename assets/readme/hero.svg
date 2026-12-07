@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 270" role="img" aria-labelledby="title desc">
+<title id="title">CTXVYR — Context engineering for AI agents</title><desc id="desc">A local-first research engine for context continuity, evidence and verification.</desc>
+<rect width="1000" height="270" rx="14" fill="#111820"/>
+<path d="M36 40H964M36 230H964" stroke="#344451" stroke-width="1"/>
+<g font-family="system-ui, sans-serif" fill="#e8eef3">
+<text x="52" y="28" font-size="11" letter-spacing="2.6" fill="#9aacb9">CONTEXT ENGINEERING / RESEARCH SOFTWARE</text>
+<text x="948" y="28" text-anchor="end" font-size="11" letter-spacing="1.5" fill="#9aacb9">LOCAL-FIRST · MIT</text>
+<text x="52" y="112" font-size="69" font-weight="650" letter-spacing="5">CTX<tspan fill="#8fb6cb">VYR</tspan></text>
+<text x="54" y="153" font-size="23" font-weight="500">Context continuity for AI agents.</text>
+<text x="54" y="182" font-size="16" fill="#aebfca">Preserve constraints. Retrieve evidence. Verify responses.</text>
+<text x="54" y="251" font-size="11" letter-spacing="1.6" fill="#9aacb9">EXPERIMENTAL SOFTWARE · REPRODUCIBLE EVIDENCE</text></g>
+<g transform="translate(725 58)" stroke="#68889c" stroke-width="1.5" fill="none"><rect x="0" y="0" width="205" height="145" rx="6"/><path d="M20 32H185M20 72H185M20 112H185" stroke="#344451"/>
+<circle cx="32" cy="32" r="7" fill="#8fb6cb"/><circle cx="102" cy="72" r="7" fill="#8fb6cb"/><circle cx="172" cy="112" r="7" fill="#8fb6cb"/><path d="M39 32H65L95 72M109 72H135L165 112" stroke="#8fb6cb"/><path d="M32 39V112H165M102 79V112" stroke-dasharray="3 5"/></g></svg>
