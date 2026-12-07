@@ -7,6 +7,10 @@ CTXVYR (anciennement AI Context Optimizer) est un projet d'ingénierie locale et
 
 Ce dépôt contient les travaux de développement et une synchronisation partielle des sources. Les distributions et preuves reproductibles sont disponibles dans le [dépôt produit](https://github.com/mmxb88/CTXVYR-public).
 
+## Priorité actuelle
+
+Plugiciel MCP distant pour ChatGPT, Claude et les assistants compatibles. Développement de l'exécutable Windows suspendu. Réutiliser le moteur existant, qualifier le transport distant, l'isolation des utilisateurs et les clients avant soumission aux répertoires. Aucun connecteur distant ni approbation à ce jour. [Critères de publication](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-plugin-roadmap.md).
+
 ## Commencer
 
 Pour utiliser CTXVYR plutôt que consulter le code, choisissez un parcours dans le dépôt produit :
