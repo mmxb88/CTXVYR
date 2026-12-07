@@ -9,7 +9,9 @@ Ce dépôt contient les travaux de développement et une synchronisation partiel
 
 ## Priorité actuelle
 
-Plugiciel MCP distant pour ChatGPT, Claude et les assistants compatibles. Développement de l'exécutable Windows suspendu. Réutiliser le moteur existant, qualifier le transport distant, l'isolation des utilisateurs et les clients avant soumission aux répertoires. Aucun connecteur distant ni approbation à ce jour. [Critères de publication](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-plugin-roadmap.md).
+Plugiciel MCP distant pour ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM, ERNIE et les assistants compatibles. Développement de l'exécutable Windows suspendu. Réutiliser le moteur existant, qualifier le transport distant, l'isolation des utilisateurs et les clients avant soumission aux répertoires. Aucun connecteur distant ni approbation à ce jour. [Critères de publication](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-plugin-roadmap.md).
+
+[Matrice des plateformes ciblées](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-platform-matrix.md).
 
 ## Commencer
 

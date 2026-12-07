@@ -4,6 +4,8 @@
 
 L'expérience cible est un plugiciel intégré aux assistants IA, sans exécutable Windows. Les jalons de recherche ci-dessous restent historiques; les critères actuels de livraison et de sécurité sont centralisés dans la [feuille de route MCP distant](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-plugin-roadmap.md). Le développement Windows est suspendu; conserver les preuves et les distributions existantes. Aucun hébergement payant sans accord, aucune exposition des journaux locaux, aucun changement de licence ou de visibilité.
 
+Cibles explicites : ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM et ERNIE. [Matrice de qualification](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-platform-matrix.md) : distinguer connecteurs natifs, adaptateurs API et approbations de répertoires.
+
 ## V0.1 : noyau vérifiable avant tout adaptateur IA
 
 Python standard et SQLite, un journal par projet, CLI locale minimale. Chaque entrée porte un identifiant stable, un projet, un type, un horodatage UTC, une provenance, une version et, si applicable, l'identifiant de l'entrée remplacée. Les corrections sont append-only. Les points de reprise ne référencent que des écritures engagées et vérifiables. Une preuve peut être interne ou externe : son empreinte atteste l'intégrité du contenu, pas sa vérité.

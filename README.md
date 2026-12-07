@@ -9,7 +9,9 @@ This repository contains development material and partial source synchronization
 
 ## Current priority
 
-Hosted MCP plugin for ChatGPT, Claude and compatible assistants; Windows executable work suspended. Reuse the existing engine, establish remote transport and tenant isolation, then qualify client interoperability and submit for directory review. No hosted connector or directory approval yet. [Release gates](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-plugin-roadmap.md).
+Hosted MCP plugin for ChatGPT, Claude, Gemini, Qwen, DeepSeek, Kimi, GLM, ERNIE and compatible assistants; Windows executable work suspended. Reuse the existing engine, establish remote transport and tenant isolation, then qualify client interoperability and submit for directory review. No hosted connector or directory approval yet. [Release gates](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-plugin-roadmap.md).
+
+[Cross-platform integration matrix](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/agent-platform-matrix.md).
 
 ## Start here
 
