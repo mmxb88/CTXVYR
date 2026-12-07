@@ -7,6 +7,16 @@ CTXVYR (anciennement AI Context Optimizer) est un projet d'ingénierie locale et
 
 Ce dépôt contient les travaux de développement et une synchronisation partielle des sources. Les distributions et preuves reproductibles sont disponibles dans le [dépôt produit](https://github.com/mmxb88/CTXVYR-public).
 
+## Commencer
+
+Pour utiliser CTXVYR plutôt que consulter le code, choisissez un parcours dans le dépôt produit :
+
+- [Démonstration graphique Windows](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/start-here.fr.md#démonstration-graphique-windows) — trois scénarios synthétiques.
+- [Préversion Linux R192](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/start-here.fr.md#préversion-linux-r192) — préparation et installation contrôlées.
+- [Pilote MCP](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/start-here.fr.md#pilote-mcp) · [Alpha PyPI](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/start-here.fr.md#alpha-pypi).
+
+[Guide pas à pas](https://github.com/mmxb88/CTXVYR-public/blob/main/docs/start-here.fr.md). Les instructions d'utilisation sont centralisées dans le dépôt produit pour éviter les divergences.
+
 ## 01 — Objectifs scientifiques et techniques
 
 - Préserver les objectifs et contraintes sans transformer les hypothèses en faits.
